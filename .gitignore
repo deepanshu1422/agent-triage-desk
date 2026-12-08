@@ -1,0 +1,11 @@
+node_modules
+.mastra
+dist
+*.db
+*.db-*
+.env
+web/node_modules
+web/dist
+.DS_Store
+.cache
+local_cache

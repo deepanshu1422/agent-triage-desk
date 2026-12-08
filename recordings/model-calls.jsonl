@@ -1,0 +1,5 @@
+{"id":"dev-0001","at":"2026-12-08T00:00:00.000Z","label":"dev:cli-smoke-test (manual, before adapter existed)","model":"claude-sonnet-5-5","durationMs":10894,"kind":"final"}
+{"id":"dev-0002","at":"2026-12-08T00:01:00.000Z","label":"dev:cli-smoke-test (manual, before adapter existed)","model":"claude-sonnet-5-5","durationMs":4645,"inputTokens":596,"outputTokens":9,"costUsd":0.0001534,"kind":"final"}
+{"id":"0f2e78d0-cf6c-45db-a08d-daa8e8e098f1","at":"2026-12-08T12:23:47.762Z","label":"record:T-1003","model":"claude-sonnet-5-5","durationMs":2920,"inputTokens":1631,"outputTokens":142,"costUsd":0.007940000000000001,"kind":"final"}
+{"id":"39753a5b-b83f-4f81-9955-714c852568a4","at":"2026-12-08T12:23:51.660Z","label":"record:T-1003","model":"claude-sonnet-5-5","durationMs":3184,"inputTokens":4413,"outputTokens":146,"costUsd":0.019108,"kind":"tool_calls","toolNames":["lookupCustomer","searchKnowledgeBase","searchKnowledgeBase"]}
+{"id":"447d0c59-62f4-45cb-9d65-f864656d4326","at":"2026-12-08T12:23:55.053Z","label":"record:T-1003","model":"claude-sonnet-5-5","durationMs":13709,"inputTokens":8491,"outputTokens":1855,"costUsd":0.0453808,"kind":"final"}

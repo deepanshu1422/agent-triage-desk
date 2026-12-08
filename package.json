@@ -1,0 +1,45 @@
+{
+  "name": "agent-triage-desk",
+  "version": "1.0.0",
+  "description": "Support-ticket triage agent built with Mastra: RAG, tools, workflow with guardrails + human approval, memory, evals, tracing, and a replay UI.",
+  "scripts": {
+    "dev": "mastra dev",
+    "build": "mastra build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "record": "tsx scripts/record.ts",
+    "eval": "tsx scripts/eval.ts",
+    "index-kb": "tsx scripts/index-kb.ts",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web ci && npm --prefix web run build"
+  },
+  "author": "Deepanshu Udhwani",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@ai-sdk/provider": "^3.0.19",
+    "@mastra/core": "^1.87.0",
+    "@mastra/evals": "^1.10.13",
+    "@mastra/fastembed": "^1.4.0",
+    "@mastra/libsql": "^1.33.0",
+    "@mastra/loggers": "^1.3.12",
+    "@mastra/memory": "^1.42.0",
+    "@mastra/observability": "^1.24.4",
+    "@mastra/rag": "^2.8.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "mastra": "^1.41.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "onnxruntime-node@1.30.0": true,
+    "esbuild@0.28.2": true
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

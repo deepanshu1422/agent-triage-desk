@@ -1,0 +1,242 @@
+[
+  {
+    "id": "L-001",
+    "subject": "No events in any dashboard since 14:00 UTC",
+    "body": "Hi, sorry to bother you. Since around 14:00 UTC none of our projects are showing new events, on web or mobile. Live events is completely empty and our SDKs are logging successful sends. We have checked our own deploys and nothing changed today. Our support team uses these dashboards to monitor checkout errors, so we are effectively blind right now. Would you mind taking a look when you can? Thank you.",
+    "label": { "category": "outage", "severity": "critical", "sentiment": "positive" }
+  },
+  {
+    "id": "L-002",
+    "subject": "Dashboards returning 503 for the whole team",
+    "body": "Every dashboard in our workspace returns 'Service unavailable (503)' and the app home page will not load for anyone on the team. The API also returns 503 on /v2/query. Status page still says all systems operational. We have a product review in two hours that depends on these numbers.",
+    "label": { "category": "outage", "severity": "critical", "sentiment": "negative" }
+  },
+  {
+    "id": "L-003",
+    "subject": "This is unacceptable - ingestion down AGAIN",
+    "body": "Third time this quarter. Our events stopped showing up at 6am and your status page says 'investigating' like that helps. We pay for Enterprise so that this DOES NOT HAPPEN. I want the root cause in writing today, and I am cc'ing our VP Engineering. If this keeps happening we will move to a competitor at renewal.",
+    "label": { "category": "outage", "severity": "critical", "sentiment": "angry" }
+  },
+  {
+    "id": "L-004",
+    "subject": "Dashboards very slow today",
+    "body": "Dashboards across our workspace are taking 30-40 seconds to load this morning, and a few tiles time out before loading on refresh. I can see the status page lists degraded performance for Dashboards in the EU region. Data seems to be up to date once it loads. Just flagging in case it helps, and asking whether there is an estimate for when it will be back to normal.",
+    "label": { "category": "outage", "severity": "medium", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-005",
+    "subject": "Events accepted but not processed - US region",
+    "body": "The ingestion endpoint is returning 200 for our batches, but nothing has appeared in Beacon for the past 50 minutes across all four of our projects. Two other companies in a Slack community I am in are reporting the same thing. Can you confirm whether there is a wider issue and whether the data will be processed later?",
+    "label": { "category": "outage", "severity": "critical", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-006",
+    "subject": "Funnel shows 0% conversion on step 3",
+    "body": "Our signup funnel suddenly shows 0% conversion from step 2 to step 3 since Monday, but I can see 'Workspace Created' events in Live events with the right user IDs. Other funnels look normal. I recreated the funnel from scratch and get the same result. Is something wrong with how step 3 is being matched?",
+    "label": { "category": "bug", "severity": "medium", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-007",
+    "subject": "Android SDK crashes app on startup after 4.6.1 update",
+    "body": "After updating to analytics-android 4.6.1 our app crashes on launch on Android 10 devices with java.lang.NoSuchMethodError in io.beacon.internal.Uploader. Android 12+ devices are fine. We had to pull the release from Play Store and roll back to 4.5.3. Can you confirm whether API 29 is still supported and when a fix will ship?",
+    "label": { "category": "bug", "severity": "high", "sentiment": "negative" }
+  },
+  {
+    "id": "L-008",
+    "subject": "Date picker shows wrong month label",
+    "body": "Small thing: in the date range picker on the retention chart, the month header shows 'November' when you scroll to December. Selecting dates works fine and the chart uses the right range, it is just the label. Thought you would want to know.",
+    "label": { "category": "bug", "severity": "low", "sentiment": "positive" }
+  },
+  {
+    "id": "L-009",
+    "subject": "Invoice PDF download gives an error",
+    "body": "I have been trying for two days to download our November invoice for our finance team and the Download PDF button just shows 'Something went wrong (500)'. Older invoices download fine. Our accounts payable team will not pay without the PDF, so please sort this out. Honestly a bit frustrating for something this basic.",
+    "label": { "category": "bug", "severity": "medium", "sentiment": "negative" }
+  },
+  {
+    "id": "L-010",
+    "subject": "CSV export missing the breakdown column",
+    "body": "When I export a funnel with a breakdown by country to CSV, the file has one row per step but no country column, so all the values are summed. The chart in the app shows the breakdown correctly. Exporting the same funnel without a breakdown works as expected. For now I am copying numbers by hand.",
+    "label": { "category": "bug", "severity": "medium", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-011",
+    "subject": "Cohort sync to BigQuery writes empty table",
+    "body": "Our scheduled export includes the 'Power users' cohort, but the cohort_members table in BigQuery has had zero rows for the last week. The cohort itself shows 4,180 members in Beacon. Events and users tables are exporting fine. We use this table to drive our lifecycle emails, which have now stopped going out to that segment entirely.",
+    "label": { "category": "bug", "severity": "high", "sentiment": "negative" }
+  },
+  {
+    "id": "L-012",
+    "subject": "Your SDK is garbage - duplicate page views",
+    "body": "I have spent all week on this. Your JS SDK is sending every page view TWICE on our Next.js app, which doubled all of our traffic numbers and made our marketing team look like idiots in a board deck. We followed your docs exactly. Fix it or we are ripping Beacon out.",
+    "label": { "category": "bug", "severity": "medium", "sentiment": "angry" }
+  },
+  {
+    "id": "L-013",
+    "subject": "Python SDK drops events with non-ASCII property values",
+    "body": "Events sent from beacon-analytics 3.2 (Python) with property values containing characters like 'é' or 'ü' never arrive. Events with ASCII-only values from the same process arrive normally. No error is raised by the client. We have customers in France and Germany, so this affects a meaningful share of our backend events.",
+    "label": { "category": "bug", "severity": "medium", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-014",
+    "subject": "Question about proration on our invoice",
+    "body": "Hi, our December invoice has a line 'Seat overage (prorated) 4 x $12' for $31.20 and I could not work out how that number was calculated. We added four people on the 9th of November. Could you explain how the proration works so I can explain it to our finance team? Thanks!",
+    "label": { "category": "billing", "severity": "medium", "sentiment": "positive" }
+  },
+  {
+    "id": "L-015",
+    "subject": "Charged twice this month",
+    "body": "Our card was charged $499 twice on December 1, two separate transactions a few seconds apart. Only one invoice shows in the billing page. Please refund the duplicate charge. Attaching a screenshot of the bank statement.",
+    "label": { "category": "billing", "severity": "medium", "sentiment": "negative" }
+  },
+  {
+    "id": "L-016",
+    "subject": "Downgrade to Starter",
+    "body": "We would like to move from Growth to Starter at the end of our current billing period. Before we do, what happens to SSO and our second workspace, and will we lose access to data older than a year straight away or only after the change?",
+    "label": { "category": "billing", "severity": "medium", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-017",
+    "subject": "Ridiculous overage charges",
+    "body": "You charged us for 9 extra seats last month. Half of those people were contractors who left weeks ago. Nobody warned us that removing users does not refund anything. This feels like a cash grab and I expect the overage charges reversed. If this is how Beacon treats small customers we are done.",
+    "label": { "category": "billing", "severity": "medium", "sentiment": "angry" }
+  },
+  {
+    "id": "L-018",
+    "subject": "Need VAT ID on invoices",
+    "body": "Can you add our VAT ID (DE 314 159 265) to our invoices, including the last three, which went out without it? Our accounting team cannot reclaim VAT on them as they are.",
+    "label": { "category": "billing", "severity": "medium", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-019",
+    "subject": "SLA credit for last week's EU incident",
+    "body": "We are an Enterprise customer in the EU region. During INC-2244 on November 10 our dashboards were unusable for nearly two hours. Under our contract we believe this qualifies for a service credit. Please let us know what we need to provide to request it.",
+    "label": { "category": "billing", "severity": "medium", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-020",
+    "subject": "Card declined - will we lose data?",
+    "body": "Got an email saying our payment failed. Our company card was replaced after a fraud alert and I am waiting on the new one, which should arrive Friday. Will our workspace stop collecting events in the meantime? Really disappointed there is no way to pay by invoice on Growth.",
+    "label": { "category": "billing", "severity": "medium", "sentiment": "negative" }
+  },
+  {
+    "id": "L-021",
+    "subject": "How do I set up a retention chart by week?",
+    "body": "Hi there, I am new to Beacon and want to see what percentage of users who signed up in a given week come back in the following weeks. Which chart type should I use and what settings? Thanks so much for the help!",
+    "label": { "category": "how-to", "severity": "low", "sentiment": "positive" }
+  },
+  {
+    "id": "L-022",
+    "subject": "Why is it so hard to share a dashboard???",
+    "body": "I have been clicking around for 20 minutes and I still cannot figure out how to share a dashboard with our sales lead who is not in Beacon. This UI is a maze. Is there a public link option or not? Just tell me where it is.",
+    "label": { "category": "how-to", "severity": "low", "sentiment": "angry" }
+  },
+  {
+    "id": "L-023",
+    "subject": "Verifying webhook signatures in Python",
+    "body": "We are adding a webhook endpoint in a Flask app. What exactly is signed in the Beacon-Signature header, and how should we compare it in Python? Do we need to handle multiple v1 values?",
+    "label": { "category": "how-to", "severity": "low", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-024",
+    "subject": "Tracking events from AWS Lambda",
+    "body": "We want to send 'Invoice Paid' events from a Node Lambda function. Is there anything special we need to do so events are not lost when the function finishes? Example code would be great.",
+    "label": { "category": "how-to", "severity": "low", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-025",
+    "subject": "Exporting more than a million rows",
+    "body": "I tried to export three months of raw events and the file was cut off at 1,000,000 rows. I need the full dataset for an analysis due next week. What is the best way to get all of it? A little annoying that the limit was not more obvious.",
+    "label": { "category": "how-to", "severity": "low", "sentiment": "negative" }
+  },
+  {
+    "id": "L-026",
+    "subject": "Setting up OIDC with Google Workspace",
+    "body": "We use Google Workspace rather than Okta. Does Beacon support Google for SSO, and if so what redirect URI and scopes do we need to configure in the Google Cloud console?",
+    "label": { "category": "how-to", "severity": "low", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-027",
+    "subject": "Deleting a user's data for a GDPR request",
+    "body": "We received an erasure request from one of our end users under GDPR. What is the process for deleting their data from Beacon, how long does it take, and do we get confirmation when it is done? We need to respond to them within the month.",
+    "label": { "category": "how-to", "severity": "low", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-028",
+    "subject": "Event naming for multiple platforms",
+    "body": "Hello! We are about to instrument iOS, Android and web at the same time. Do you have recommendations on naming events and properties so they line up in funnels across platforms? Want to get it right from the start. Appreciate any pointers.",
+    "label": { "category": "how-to", "severity": "low", "sentiment": "positive" }
+  },
+  {
+    "id": "L-029",
+    "subject": "Can't log in - account locked",
+    "body": "I'm getting 'Too many failed attempts. Try again in 15 minutes' and I am fairly sure I typed my password correctly. I have a client demo in 30 minutes and need to get into the workspace before then. Can you unlock it now?",
+    "label": { "category": "account-access", "severity": "high", "sentiment": "negative" }
+  },
+  {
+    "id": "L-030",
+    "subject": "Invite email never arrived",
+    "body": "My manager invited me to our company's Beacon workspace yesterday but I have not received the invitation email. I have checked spam. Could you resend it or let me know another way to join? Thanks.",
+    "label": { "category": "account-access", "severity": "medium", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-031",
+    "subject": "Whole team blocked after enabling Require SSO",
+    "body": "We turned on Require SSO this morning and now nobody except me can sign in. Everyone gets 'Domain not verified'. We are on Enterprise and 60 analysts are blocked from their dashboards. Please help urgently.",
+    "label": { "category": "account-access", "severity": "high", "sentiment": "negative" }
+  },
+  {
+    "id": "L-032",
+    "subject": "Viewer role can't open shared dashboard",
+    "body": "A colleague shared a dashboard with me but I get 'You do not have access to this dashboard' when I open the link. I am a Viewer in the workspace. Is there something on my side I need to do? No rush, I can get the numbers from a screenshot for now.",
+    "label": { "category": "account-access", "severity": "medium", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-033",
+    "subject": "Locked out of 2FA, only owner",
+    "body": "I'm the only Owner on our workspace and I replaced my phone without moving my authenticator app. I don't have recovery codes. Nobody else can reset my 2FA. What do you need from me to verify my identity? Payroll reporting is due tomorrow morning and it pulls from our Beacon dashboards.",
+    "label": { "category": "account-access", "severity": "high", "sentiment": "negative" }
+  },
+  {
+    "id": "L-034",
+    "subject": "Feature request: annotations on charts",
+    "body": "It would be really useful to add annotations to charts, like marking the date of a release or a marketing campaign, so everyone looking at a dashboard understands why a line moved. Is this on the roadmap? Thanks for considering it!",
+    "label": { "category": "feature-request", "severity": "low", "sentiment": "positive" }
+  },
+  {
+    "id": "L-035",
+    "subject": "Need Microsoft Teams digests",
+    "body": "Our company does not use Slack. Scheduled digests only support email and Slack. Please add Microsoft Teams. Without it most of our stakeholders will not see dashboards at all, which makes it hard to justify the Growth plan.",
+    "label": { "category": "feature-request", "severity": "low", "sentiment": "negative" }
+  },
+  {
+    "id": "L-036",
+    "subject": "SCIM on Growth plan?",
+    "body": "We are on Growth and would like SCIM provisioning so we can manage users from Okta. Your docs say it is Enterprise only. Is there any plan to offer SCIM on Growth, perhaps as an add-on?",
+    "label": { "category": "feature-request", "severity": "low", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-037",
+    "subject": "Custom roles please",
+    "body": "Owner/Admin/Analyst/Viewer is not granular enough for us. We need a role that can edit dashboards but cannot export data. Would love to see custom roles or per-permission toggles. Happy to share our use case in more detail.",
+    "label": { "category": "feature-request", "severity": "low", "sentiment": "positive" }
+  },
+  {
+    "id": "L-038",
+    "subject": "Personal token posted in public Slack community",
+    "body": "One of our analysts pasted a curl command including their personal API token (bk_pat_...) into a public Slack community channel about an hour ago while asking for help. The message has been deleted but the channel has 9,000 members. The token has admin scope. What should we do?",
+    "label": { "category": "security", "severity": "critical", "sentiment": "negative" }
+  },
+  {
+    "id": "L-039",
+    "subject": "Logins from an unknown country",
+    "body": "Our audit log shows three successful logins to an Admin account from an IP in a country where we have no staff, between 02:10 and 02:40 UTC today. The account owner was asleep and did not log in. A new export destination was also created during that window. Please advise urgently.",
+    "label": { "category": "security", "severity": "critical", "sentiment": "neutral" }
+  },
+  {
+    "id": "L-040",
+    "subject": "Responsible disclosure: stored XSS in dashboard titles",
+    "body": "Hello, I am a security researcher. I found that dashboard titles are not escaped in the public link view, so a title containing a script tag executes for anyone opening the public link. I have a proof of concept and have not shared it publicly. Who should I send details to? Thank you for running a disclosure program.",
+    "label": { "category": "security", "severity": "critical", "sentiment": "positive" }
+  }
+]

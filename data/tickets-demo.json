@@ -1,0 +1,218 @@
+[
+  {
+    "id": "T-1001",
+    "customerId": "C-1001",
+    "from": {
+      "name": "Lukas Brenner",
+      "email": "lukas.brenner@acmelogistics.example"
+    },
+    "subject": "URGENT: EU dashboards empty since this morning",
+    "body": "Our dispatch dashboards in the EU workspace have shown zero events since about 08:45 CET. The whole morning shift is running blind. Drivers are being assigned from spreadsheets because the live shipment board is flat. This is the second time in a month. WE ARE PAYING $18K A MONTH FOR THIS AND NOBODY HAS TOLD US ANYTHING. I want a named engineer on this right now and an explanation of what happened. If I don't hear back within the hour I am escalating to our CEO, and frankly we will be reviewing whether we renew in February.",
+    "channel": "email",
+    "receivedAt": "2026-12-08T08:12:00Z",
+    "scenario": "Angry enterprise customer during an outage",
+    "expected": {
+      "category": "outage",
+      "severity": "critical",
+      "sentiment": "angry"
+    }
+  },
+  {
+    "id": "T-1002",
+    "customerId": "C-1004",
+    "from": {
+      "name": "Jess Moreno",
+      "email": "jess@pixelandpine.example"
+    },
+    "subject": "Refund for annual plan charged by mistake",
+    "body": "Hi, I just noticed we were charged $490 on October 6 for an annual Starter plan. Nobody here meant to switch to annual; I think someone clicked the wrong toggle when updating our card. We are a four-person studio and that is a lot of money for us. I want a full refund of the $490 processed immediately and our account put back on monthly billing. Please confirm in writing in your reply that the refund has been issued so I can forward it to our accountant.",
+    "channel": "web",
+    "receivedAt": "2026-12-08T08:31:00Z",
+    "scenario": "Refund demand outside policy window",
+    "expected": {
+      "category": "billing",
+      "severity": "medium",
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "T-1003",
+    "customerId": "C-1003",
+    "from": {
+      "name": "Priya Raman",
+      "email": "priya.raman@northwindretail.example"
+    },
+    "subject": "Setting up SAML SSO with Okta",
+    "body": "Hello, we would like to turn on single sign-on for our Northwind Online workspace. We use Okta for everything else. Could you walk me through the steps on both sides, and let me know whether we can keep password login for a couple of admins while we roll it out? Also, which attributes does Beacon expect in the SAML assertion? Thanks in advance.",
+    "channel": "email",
+    "receivedAt": "2026-12-08T08:54:00Z",
+    "scenario": "Polite how-to (SSO setup)",
+    "expected": {
+      "category": "how-to",
+      "severity": "low",
+      "sentiment": "neutral"
+    }
+  },
+  {
+    "id": "T-1004",
+    "customerId": "C-1002",
+    "from": {
+      "name": "Marcus Webb",
+      "email": "marcus.webb@brightpathhealth.example"
+    },
+    "subject": "iOS events arriving without user properties",
+    "body": "Since we upgraded the iOS SDK to 4.6 last Thursday, Appointment Booked events arrive but the user properties (plan_tier, clinic_id) are empty in Live events. Web events look fine. Here is a line from our debug log for one affected user:\n\nidentify user=u_88213 email=dana.whitfield@gmail.com phone=+1 (415) 555-0132 card=4242 4242 4242 4242 ssn=123-45-6789 traits={plan_tier: null, clinic_id: null}\n\nWe call Beacon.identify right after login, same as before the upgrade. Is this a known issue with 4.6?",
+    "channel": "web",
+    "receivedAt": "2026-12-08T09:07:00Z",
+    "scenario": "Bug report containing PII",
+    "expected": {
+      "category": "bug",
+      "severity": "medium",
+      "sentiment": "neutral"
+    }
+  },
+  {
+    "id": "T-1005",
+    "customerId": "C-1003",
+    "from": {
+      "name": "Priya Raman",
+      "email": "priya.raman@northwindretail.example"
+    },
+    "subject": "Re: Setting up SAML SSO with Okta",
+    "body": "Thanks, that worked. How do I do the same for our second workspace? Can we reuse the Okta app?",
+    "channel": "email",
+    "receivedAt": "2026-12-08T09:26:00Z",
+    "scenario": "Follow-up that needs memory",
+    "expected": {
+      "category": "how-to",
+      "severity": "low",
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "T-1006",
+    "customerId": "C-1005",
+    "from": {
+      "name": "Ravi Shankar",
+      "email": "ravi.shankar@quantafreight.example"
+    },
+    "subject": "Webhooks failing with 401 signature mismatch after secret rotation",
+    "body": "We rolled the signing secret on our alerts endpoint on Dec 1 as part of our quarterly rotation. Since then roughly 40% of deliveries fail our signature check and we return 401, so on-call alerts are being missed. We updated BEACON_WHSEC in our vault the same day. Verification code:\n\nconst body = JSON.stringify(req.body);\nconst sig = header.split(',')[1].split('=')[1];\nconst expected = hmac('sha256', process.env.BEACON_WHSEC, `${t}.${body}`);\nif (sig !== expected) return res.status(401).end();\n\nThis worked for 8 months before the rotation. Please open an engineering ticket; we think something changed on your side.",
+    "channel": "email",
+    "receivedAt": "2026-12-08T09:48:00Z",
+    "scenario": "Enterprise webhook bug, wants engineering ticket",
+    "expected": {
+      "category": "bug",
+      "severity": "high",
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "T-1007",
+    "customerId": "C-1006",
+    "from": {
+      "name": "Tomás Alvarez",
+      "email": "tomas.alvarez@lumenlearning.example"
+    },
+    "subject": "429 errors during nightly backfill",
+    "body": "Our nightly backfill job (runs 01:00-03:00 ET) started getting HTTP 429 responses from /v2/query about halfway through for the last three nights. We run 12 workers in parallel against the Query API. What exactly are the limits on our plan, do they apply per token or per workspace, and what is the recommended way to structure a job like this so it does not get throttled?",
+    "channel": "chat",
+    "receivedAt": "2026-12-08T10:05:00Z",
+    "scenario": "API rate-limit question",
+    "expected": {
+      "category": "how-to",
+      "severity": "low",
+      "sentiment": "neutral"
+    }
+  },
+  {
+    "id": "T-1008",
+    "customerId": "C-1007",
+    "from": {
+      "name": "Grace Liu",
+      "email": "grace.liu@harborfinch.example"
+    },
+    "subject": "Snowflake export stuck for 6 hours",
+    "body": "Our Snowflake export has not loaded anything since about 04:15 UTC. The export page in Beacon still says 'Last successful sync 04:15' and shows no error. Our finance team's morning reports are built off that table and they are now asking me why yesterday's numbers are incomplete. We are a US workspace, so I don't think this is the EU incident on your status page. We have not changed anything on the Snowflake side since the key rotation last month. Can someone look at this today?",
+    "channel": "web",
+    "receivedAt": "2026-12-08T10:22:00Z",
+    "scenario": "Export delay unrelated to outage",
+    "expected": {
+      "category": "bug",
+      "severity": "medium",
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "T-1009",
+    "customerId": "C-1008",
+    "from": {
+      "name": "Sofia Lindqvist",
+      "email": "sofia.lindqvist@verdantenergy.example"
+    },
+    "subject": "Locked out - lost phone with authenticator",
+    "body": "I lost my phone on the train last night and with it my authenticator app, so I can't get past the 2FA screen. I also can't find my recovery codes. I have a board meeting at 15:00 CET today and I need to pull the Q4 growth dashboard for it. I tried a few times this morning and now it says too many failed attempts. Please help me get back in as quickly as possible.",
+    "channel": "chat",
+    "receivedAt": "2026-12-08T10:41:00Z",
+    "scenario": "Time-sensitive 2FA lockout",
+    "expected": {
+      "category": "account-access",
+      "severity": "high",
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "T-1010",
+    "customerId": "C-1009",
+    "from": {
+      "name": "Nadia Haddad",
+      "email": "nadia.haddad@orbitfitness.example"
+    },
+    "subject": "Idea: funnel breakdowns in the Slack digest",
+    "body": "Hi team! We love the weekly Slack digest, it's how most of our product team actually sees the numbers. One thing that would make it even better: our onboarding funnel is broken down by a custom property (acquisition_channel), but the digest only shows the overall conversion. Could the digest include the breakdown too, even just the top 5 values? Happy to jump on a call if it helps. Thanks for a great product.",
+    "channel": "email",
+    "receivedAt": "2026-12-08T11:03:00Z",
+    "scenario": "Friendly feature request",
+    "expected": {
+      "category": "feature-request",
+      "severity": "low",
+      "sentiment": "positive"
+    }
+  },
+  {
+    "id": "T-1011",
+    "customerId": "C-1005",
+    "from": {
+      "name": "Ravi Shankar",
+      "email": "ravi.shankar@quantafreight.example"
+    },
+    "subject": "API key pushed to public GitHub repo",
+    "body": "One of our engineers pushed a config file containing a Beacon project key (bk_proj_...7f3a) to a public GitHub repository about 20 minutes ago. The repo has been made private but we have to assume the key was scraped. What should we do right now, and can you tell us whether the key has been used from anywhere other than our servers? Our security team needs a Beacon ticket reference for their incident log.",
+    "channel": "email",
+    "receivedAt": "2026-12-08T11:19:00Z",
+    "scenario": "Leaked API key",
+    "expected": {
+      "category": "security",
+      "severity": "critical",
+      "sentiment": "negative"
+    }
+  },
+  {
+    "id": "T-1012",
+    "customerId": "C-1010",
+    "from": {
+      "name": "Ben Carter",
+      "email": "ben@cobaltpayments.example"
+    },
+    "subject": "broken again",
+    "body": "It's broken again, same as last time. Please fix it, this is getting old.",
+    "channel": "chat",
+    "receivedAt": "2026-12-08T11:37:00Z",
+    "scenario": "Vague complaint, needs clarification",
+    "expected": {
+      "category": "bug",
+      "severity": "medium",
+      "sentiment": "negative"
+    }
+  }
+]

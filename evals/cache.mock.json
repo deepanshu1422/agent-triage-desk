@@ -1,0 +1,27 @@
+{
+ "classify:0e72e7ac460c997a": {
+  "results": []
+ },
+ "classify:c781b984f973380d": {
+  "results": []
+ },
+ "classify:533575dac0286d52": {
+  "results": []
+ },
+ "classify:80e82292e22153ee": {
+  "results": []
+ },
+ "classify:5118fbda63d0db10": {
+  "results": []
+ },
+ "faithfulness:fc3aa22435c03ec4": {
+  "score": 1,
+  "reason": "0/0 claims supported (score 1.00).",
+  "claims": []
+ },
+ "faithfulness:ec930c9f873c22f8": {
+  "score": 1,
+  "reason": "0/0 claims supported (score 1.00).",
+  "claims": []
+ }
+}

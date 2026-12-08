@@ -1,0 +1,231 @@
+[
+  {
+    "id": "C-1001",
+    "company": "Acme Logistics",
+    "plan": "enterprise",
+    "mrrUsd": 18500,
+    "seats": 150,
+    "seatsUsed": 138,
+    "region": "eu",
+    "csm": "Hannah Okafor",
+    "healthScore": 62,
+    "renewalDate": "2027-02-15",
+    "ssoEnabled": true,
+    "workspaces": 4,
+    "primaryContact": {
+      "name": "Lukas Brenner",
+      "email": "lukas.brenner@acmelogistics.example"
+    },
+    "notes": "Largest EU account. Renewal in Feb 2027 is at risk after two ingestion incidents this year; exec sponsor is the COO. Ops team relies on the live shipment dashboard during morning dispatch (06:00-10:00 CET).",
+    "recentTickets": [
+      "2026-11-12: Asked for post-incident report for INC-2244 (EU dashboard latency)",
+      "2026-10-02: SCIM group mapping not applying Analyst role",
+      "2026-08-19: Requested temporary API limit increase for warehouse migration"
+    ]
+  },
+  {
+    "id": "C-1002",
+    "company": "Brightpath Health",
+    "plan": "growth",
+    "mrrUsd": 643,
+    "seats": 37,
+    "seatsUsed": 37,
+    "region": "us",
+    "csm": null,
+    "healthScore": 74,
+    "renewalDate": "2027-05-01",
+    "ssoEnabled": true,
+    "workspaces": 1,
+    "primaryContact": {
+      "name": "Marcus Webb",
+      "email": "marcus.webb@brightpathhealth.example"
+    },
+    "notes": "Patient-scheduling app, iOS and web. 12 overage seats on Growth. Compliance-sensitive: has asked twice about keeping PHI out of event properties.",
+    "recentTickets": [
+      "2026-11-20: Question about purging an email property sent by mistake",
+      "2026-09-03: iOS SDK 4.4 crash on launch (fixed in 4.4.2)"
+    ]
+  },
+  {
+    "id": "C-1003",
+    "company": "Northwind Retail",
+    "plan": "growth",
+    "mrrUsd": 499,
+    "seats": 25,
+    "seatsUsed": 19,
+    "region": "us",
+    "csm": null,
+    "healthScore": 81,
+    "renewalDate": "2027-08-10",
+    "ssoEnabled": true,
+    "workspaces": 2,
+    "primaryContact": {
+      "name": "Priya Raman",
+      "email": "priya.raman@northwindretail.example"
+    },
+    "notes": "Two workspaces: 'Northwind Online' (main) and 'Northwind Stores' (in-store kiosks, created Nov 2026). Uses Okta. SSO rollout on the main workspace in progress this week.",
+    "recentTickets": [
+      "2026-11-26: Asked how many workspaces Growth includes",
+      "2026-10-14: Funnel conversion window question"
+    ]
+  },
+  {
+    "id": "C-1004",
+    "company": "Pixel & Pine Studio",
+    "plan": "starter",
+    "mrrUsd": 49,
+    "seats": 5,
+    "seatsUsed": 4,
+    "region": "us",
+    "csm": null,
+    "healthScore": 48,
+    "renewalDate": "2027-10-06",
+    "ssoEnabled": false,
+    "workspaces": 1,
+    "primaryContact": {
+      "name": "Jess Moreno",
+      "email": "jess@pixelandpine.example"
+    },
+    "notes": "Four-person design studio. Billing switched from monthly to annual on 2026-10-06 (invoice INV-2026-10-48213, $490). Low product usage: 2 dashboards, last login 9 days ago.",
+    "recentTickets": [
+      "2026-07-22: How to export a funnel as CSV"
+    ]
+  },
+  {
+    "id": "C-1005",
+    "company": "Quanta Freight",
+    "plan": "enterprise",
+    "mrrUsd": 9200,
+    "seats": 80,
+    "seatsUsed": 71,
+    "region": "us",
+    "csm": "Daniel Reyes",
+    "healthScore": 70,
+    "renewalDate": "2027-06-30",
+    "ssoEnabled": true,
+    "workspaces": 2,
+    "primaryContact": {
+      "name": "Ravi Shankar",
+      "email": "ravi.shankar@quantafreight.example"
+    },
+    "notes": "Heavy webhook user: alert webhooks feed their on-call tooling. Security team requires all incidents involving credentials to be logged with a Beacon ticket ID.",
+    "recentTickets": [
+      "2026-12-01: Rotated webhook signing secrets as part of quarterly key rotation",
+      "2026-10-28: Asked for SOC 2 Type II report",
+      "2026-09-15: Snowflake export permission error after role change"
+    ]
+  },
+  {
+    "id": "C-1006",
+    "company": "Lumen Learning Co",
+    "plan": "growth",
+    "mrrUsd": 535,
+    "seats": 28,
+    "seatsUsed": 28,
+    "region": "us",
+    "csm": null,
+    "healthScore": 77,
+    "renewalDate": "2027-03-22",
+    "ssoEnabled": false,
+    "workspaces": 1,
+    "primaryContact": {
+      "name": "Tomás Alvarez",
+      "email": "tomas.alvarez@lumenlearning.example"
+    },
+    "notes": "Ed-tech platform. Data engineering team runs nightly jobs against the Query API. 3 overage seats.",
+    "recentTickets": [
+      "2026-11-04: Asked whether the bulk export API counts toward rate limits"
+    ]
+  },
+  {
+    "id": "C-1007",
+    "company": "Harbor & Finch Insurance",
+    "plan": "enterprise",
+    "mrrUsd": 6400,
+    "seats": 60,
+    "seatsUsed": 44,
+    "region": "us",
+    "csm": "Hannah Okafor",
+    "healthScore": 66,
+    "renewalDate": "2027-09-01",
+    "ssoEnabled": true,
+    "workspaces": 1,
+    "primaryContact": {
+      "name": "Grace Liu",
+      "email": "grace.liu@harborfinch.example"
+    },
+    "notes": "Snowflake export every 15 min feeds their finance and actuarial reporting. Snowflake warehouse BEACON_WH has auto-suspend at 5 minutes.",
+    "recentTickets": [
+      "2026-11-18: Snowflake export failed after their key-pair rotation (resolved)",
+      "2026-08-07: Requested 2-year backfill to Snowflake"
+    ]
+  },
+  {
+    "id": "C-1008",
+    "company": "Verdant Energy",
+    "plan": "growth",
+    "mrrUsd": 499,
+    "seats": 25,
+    "seatsUsed": 21,
+    "region": "eu",
+    "csm": null,
+    "healthScore": 83,
+    "renewalDate": "2027-04-14",
+    "ssoEnabled": false,
+    "workspaces": 1,
+    "primaryContact": {
+      "name": "Sofia Lindqvist",
+      "email": "sofia.lindqvist@verdantenergy.example"
+    },
+    "notes": "Two workspace Owners: Sofia Lindqvist (Head of Growth) and Erik Holm (CTO). Password login with 2FA required for all members.",
+    "recentTickets": [
+      "2026-10-30: Asked how to share a dashboard with the board via public link"
+    ]
+  },
+  {
+    "id": "C-1009",
+    "company": "Orbit Fitness",
+    "plan": "growth",
+    "mrrUsd": 499,
+    "seats": 25,
+    "seatsUsed": 16,
+    "region": "us",
+    "csm": null,
+    "healthScore": 91,
+    "renewalDate": "2027-01-19",
+    "ssoEnabled": true,
+    "workspaces": 1,
+    "primaryContact": {
+      "name": "Nadia Haddad",
+      "email": "nadia.haddad@orbitfitness.example"
+    },
+    "notes": "Happy, engaged account. Product team uses weekly Slack digests heavily. Has referred one customer.",
+    "recentTickets": [
+      "2026-11-09: Feature request: annotations on retention charts",
+      "2026-09-21: Slack digest stopped after installer left (reconnected)"
+    ]
+  },
+  {
+    "id": "C-1010",
+    "company": "Cobalt Payments",
+    "plan": "starter",
+    "mrrUsd": 79,
+    "seats": 7,
+    "seatsUsed": 7,
+    "region": "us",
+    "csm": null,
+    "healthScore": 39,
+    "renewalDate": "2026-12-28",
+    "ssoEnabled": false,
+    "workspaces": 1,
+    "primaryContact": {
+      "name": "Ben Carter",
+      "email": "ben@cobaltpayments.example"
+    },
+    "notes": "Small fintech, 2 overage seats on Starter. Several frustrated tickets; renewal at end of month.",
+    "recentTickets": [
+      "2026-11-27: Funnel dashboard tiles showing 'Query timed out' (cleared after cache refresh)",
+      "2026-11-06: Events from Node SDK missing in AWS Lambda (fixed by adding flush())"
+    ]
+  }
+]

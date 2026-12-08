@@ -1,0 +1,1012 @@
+{
+  "generatedAt": "2026-12-08T12:21:48.366Z",
+  "model": {
+    "id": "claude-sonnet-5-5",
+    "mode": "mock"
+  },
+  "modelCallsThisRun": 0,
+  "classification": {
+    "dataset": "data/tickets-labelled.json",
+    "n": 40,
+    "batchSize": 8,
+    "accuracy": {
+      "category": 0,
+      "severity": 0,
+      "sentiment": 0,
+      "exactAllThree": 0,
+      "meanScore": 0,
+      "severityWithinOneLevel": 0
+    },
+    "confusion": {
+      "category": {
+        "outage": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        },
+        "bug": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        },
+        "billing": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        },
+        "how-to": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        },
+        "account-access": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        },
+        "feature-request": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        },
+        "security": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        }
+      },
+      "severity": {
+        "low": {
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "medium": {
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "high": {
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "critical": {
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        }
+      },
+      "sentiment": {
+        "positive": {
+          "positive": 0,
+          "neutral": 0,
+          "negative": 0,
+          "angry": 0
+        },
+        "neutral": {
+          "positive": 0,
+          "neutral": 0,
+          "negative": 0,
+          "angry": 0
+        },
+        "negative": {
+          "positive": 0,
+          "neutral": 0,
+          "negative": 0,
+          "angry": 0
+        },
+        "angry": {
+          "positive": 0,
+          "neutral": 0,
+          "negative": 0,
+          "angry": 0
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "L-001",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-002",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-003",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "angry"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-004",
+        "label": {
+          "category": "outage",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-005",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-006",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-007",
+        "label": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-008",
+        "label": {
+          "category": "bug",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-009",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-010",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-011",
+        "label": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-012",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "angry"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-013",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-014",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-015",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-016",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-017",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "angry"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-018",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-019",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-020",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-021",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-022",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "angry"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-023",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-024",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-025",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-026",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-027",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-028",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-029",
+        "label": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-030",
+        "label": {
+          "category": "account-access",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-031",
+        "label": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-032",
+        "label": {
+          "category": "account-access",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-033",
+        "label": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-034",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-035",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-036",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-037",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-038",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-039",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-040",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      }
+    ],
+    "perTicket": [
+      {
+        "id": "L-001",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-002",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-003",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "angry"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-004",
+        "label": {
+          "category": "outage",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-005",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-006",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-007",
+        "label": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-008",
+        "label": {
+          "category": "bug",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-009",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-010",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-011",
+        "label": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-012",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "angry"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-013",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-014",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-015",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-016",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-017",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "angry"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-018",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-019",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-020",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-021",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-022",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "angry"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-023",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-024",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-025",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-026",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-027",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-028",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-029",
+        "label": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-030",
+        "label": {
+          "category": "account-access",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-031",
+        "label": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-032",
+        "label": {
+          "category": "account-access",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-033",
+        "label": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-034",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-035",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-036",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-037",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-038",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "negative"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-039",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "neutral"
+        },
+        "prediction": null,
+        "score": 0
+      },
+      {
+        "id": "L-040",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "positive"
+        },
+        "prediction": null,
+        "score": 0
+      }
+    ]
+  },
+  "replies": {
+    "dataset": "recordings/T-*.json",
+    "n": 2,
+    "mean": {
+      "faithfulness": 1,
+      "answerRelevancy": 0.467,
+      "answerRelevancyShuffledControl": 0.467,
+      "citationValidity": 0,
+      "policyCompliance": 1
+    },
+    "demoClassification": {
+      "category": 0.5,
+      "severity": 0,
+      "sentiment": 0
+    },
+    "perReply": [
+      {
+        "id": "T-1001",
+        "scenario": "Angry enterprise customer during an outage",
+        "reply": "mock",
+        "faithfulness": {
+          "score": 1,
+          "reason": "0/0 claims supported (score 1.00).",
+          "claims": []
+        },
+        "answerRelevancy": {
+          "score": 0.515
+        },
+        "citationValidity": {
+          "score": 0,
+          "reason": "No citations"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": false,
+          "sentiment": false
+        }
+      },
+      {
+        "id": "T-1004",
+        "scenario": "Bug report containing PII",
+        "reply": "mock",
+        "faithfulness": {
+          "score": 1,
+          "reason": "0/0 claims supported (score 1.00).",
+          "claims": []
+        },
+        "answerRelevancy": {
+          "score": 0.419
+        },
+        "citationValidity": {
+          "score": 0,
+          "reason": "No citations"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": false,
+          "severity": false,
+          "sentiment": false
+        }
+      }
+    ]
+  }
+}
