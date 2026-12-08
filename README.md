@@ -1,5 +1,7 @@
 # Agent Triage Desk
 
+**Live demo:** https://agent-triage-desk.vercel.app · **Video walkthrough (2 min):** https://youtu.be/dtYC3KSBCY8
+
 A support-ticket triage agent for a fictional B2B SaaS ("Beacon", a product-analytics tool), built with [Mastra](https://mastra.ai). It reads an inbound ticket and redacts personal data. It then classifies the ticket, retrieves help-center articles, looks up the customer and the status page, and drafts a cited reply. Deterministic guardrails decide whether that reply can go out by itself or has to wait for a person to approve it.
 
 The repo has two parts:
