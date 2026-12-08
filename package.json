@@ -12,7 +12,9 @@
     "index-kb": "tsx scripts/index-kb.ts",
     "web:dev": "npm --prefix web run dev",
     "web:build": "npm --prefix web ci && npm --prefix web run build",
-    "sync-web": "tsx scripts/sync-web-data.ts"
+    "sync-web": "tsx scripts/sync-web-data.ts",
+    "smoke": "MODEL_MODE=mock MASTRA_DB_URL=file::memory: tsx scripts/smoke.ts",
+    "reapply-guardrails": "tsx scripts/reapply-guardrails.ts"
   },
   "author": "Deepanshu Udhwani",
   "license": "MIT",

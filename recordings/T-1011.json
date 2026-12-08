@@ -490,5 +490,95 @@
     "inputTokens": 9920,
     "outputTokens": 2019
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.765,
+      "reason": "13/17 claims supported (score 0.76). Not supported: \"The customer's ticket reference for the security log is T-1011.\" (unsupported); \"A webhook signing secret can be rolled under Settings > Webhooks > [endpoint] > Roll secret.\" (unsupported); \"Support cannot see key usage or source locations.\" (unsupported); \"The issue is being handed to the security team, who will follow up on the ticket and can tell the customer what they are able to review.\" (unsupported)",
+      "claims": [
+        {
+          "claim": "The customer's ticket reference for the security log is T-1011.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "To revoke a project key, go to Settings > API keys (or Settings > Projects > Keys), find the key and click Revoke.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Revocation takes effect globally within 60 seconds.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "For a leaked project key, you may create the new key first and revoke the old one within minutes, but should not leave the old one active.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "After creating the new key, update apps, CI secrets and secret manager.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Project keys are write-only and cannot read data.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Personal tokens (bk_pat_) and service tokens (bk_svc_) can read data, so if in the file they should be revoked immediately.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Beacon auto-revokes personal and service tokens found in public repos.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer should confirm the auto-revocation in Settings > API keys.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "A webhook signing secret can be rolled under Settings > Webhooks > [endpoint] > Roll secret.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "Remove the key from git history, for example with git filter-repo.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Forks and caches may already have copied the key, so making the repo private is not enough on its own.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Enabling Settings > API keys > Secret scanning alerts means Admins are emailed if a key is found in a public repo.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "A leaked project key could be used by someone to send junk events into the project.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Support cannot see key usage or source locations.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The issue is being handed to the security team, who will follow up on the ticket and can tell the customer what they are able to review.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "Revoking the key stops any further use.",
+          "verdict": "supported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.858
+    },
+    "citationValidity": {
+      "score": 0.667,
+      "reason": "valid: kb-018, kb-016; invalid: kb-019"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": false
+    }
+  }
 }

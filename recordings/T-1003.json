@@ -714,5 +714,107 @@
     "inputTokens": 13882,
     "outputTokens": 1956
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.95,
+      "reason": "19/20 claims supported (score 0.95). Not supported: \"The support agent will help track down the issue if the customer sends the error code.\" (unsupported)",
+      "claims": [
+        {
+          "claim": "In Beacon, you need the Owner or Admin role to set up SSO.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Setup begins at Settings > Security > Single sign-on, choosing SAML 2.0 > Okta, and copying the ACS URL and Entity ID (Audience URI).",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The ACS URL and Entity ID both contain the workspace ID.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "In Okta Admin, go to Applications > Create App Integration > SAML 2.0, name it \"Beacon\", paste ACS URL into Single sign-on URL and Entity ID into Audience URI.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Set Name ID format to EmailAddress and Application username to Email.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Add attribute statements firstName = user.firstName and lastName = user.lastName.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Finish, then assign the users or groups who should have access.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "On the Okta app's Sign On tab, copy the Metadata URL, paste it into Beacon under Identity provider metadata, and click Save and test.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "You are sent to Okta and back, and a green \"Test successful\" banner confirms the setup.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Users whose email domain isn't in Verified domains can't sign in through SSO until the domain is verified with a DNS TXT record.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "New users who sign in through Okta get the Viewer role by default, changeable under Default role for SSO users.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "With Require SSO on, password logins are blocked for everyone except Owners, who keep password access as a break-glass option.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Admins who aren't Owners can't use password login when Require SSO is on.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Owners can sign in with a password at https://app.beacon.example/login?sso=bypass.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Require SSO is an optional setting that can be left off during rollout and switched on later.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "SSO is configured per workspace.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The same Okta app can be reused for Northwind Stores, and there is a guide for it.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "If the test fails, the error code is shown on the login page.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer is rolling out Okta SSO on the Northwind Online workspace.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The support agent will help track down the issue if the customer sends the error code.",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.909
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-008, kb-010, kb-013; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": false
+    }
+  }
 }

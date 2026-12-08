@@ -422,5 +422,83 @@
     "inputTokens": 12529,
     "outputTokens": 1343
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.714,
+      "reason": "10/14 claims supported (score 0.71). Not supported: \"A green 'Test successful' banner confirms the setup worked.\" (unsupported); \"Role defaults are per workspace, so the Default role for SSO users should be checked in the new workspace.\" (unsupported); \"The Require SSO setting is per workspace.\" (unsupported); \"If the test fails, the customer can send the error code shown on the login page and support will help track it down.\" (unsupported)",
+      "claims": [
+        {
+          "claim": "You can reuse the same Okta app for the new workspace (Northwind Stores).",
+          "verdict": "supported"
+        },
+        {
+          "claim": "SSO is configured per workspace, so the new workspace starts with password login until set up.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "In the new workspace, go to Settings > Security > Single sign-on and copy its ACS URL and Entity ID.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Both the ACS URL and Entity ID contain the new workspace ID, so they differ from the first workspace's (Northwind Online).",
+          "verdict": "supported"
+        },
+        {
+          "claim": "In Okta, open the existing Beacon app, go to General > SAML Settings > Edit, and under Show Advanced Settings add the new ACS URL in Other Requestable SSO URLs.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "An Okta app supports only one Audience URI.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "In Beacon, set 'Use same Entity ID for all workspaces' to reuse the first workspace's Entity ID.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Paste the same Okta metadata URL into the new workspace and click Save and test.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "A green 'Test successful' banner confirms the setup worked.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "Users who need access to the new workspace must also be assigned to the Okta app.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Role defaults are per workspace, so the Default role for SSO users should be checked in the new workspace.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The Require SSO setting is per workspace.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The Default role for SSO users setting exists in Beacon.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "If the test fails, the customer can send the error code shown on the login page and support will help track it down.",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.865
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-013, kb-008; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": true
+    }
+  }
 }

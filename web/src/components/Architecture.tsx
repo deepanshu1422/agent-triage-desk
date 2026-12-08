@@ -60,8 +60,8 @@ export function Architecture({ screenshots }: { screenshots: Array<{ src: string
           <Arrow d="M612,112 C636,112 636,142 658,142" />
           <Arrow d="M790,74 C820,74 820,100 848,100" />
           <Arrow d="M790,142 C820,142 820,112 848,112" />
-          <text x={622} y={64} className="arch-note">needsHuman</text>
-          <text x={622} y={160} className="arch-note">else</text>
+          <text x={548} y={66} className="arch-note">needsHuman</text>
+          <text x={560} y={160} className="arch-note">else</text>
 
           {/* Agents */}
           <Box x={110} y={232} w={170} h={58} title="classifierAgent" sub="structured output, no tools" kind="agent" />
@@ -77,22 +77,21 @@ export function Architecture({ screenshots }: { screenshots: Array<{ src: string
           <Box x={580} y={372} w={150} h={44} title="escalateToHuman" sub="requireApproval" kind="danger" />
           <Arrow d="M440,290 L440,318" />
           <Arrow d="M550,272 C600,272 640,290 650,318" dashed />
-          <Arrow d="M910,134 C910,250 780,342 732,342" dashed />
-          <text x={790} y={250} className="arch-note">finalize runs approved action</text>
+          <Arrow d="M870,134 C800,200 780,330 732,342" dashed />
+          <text x={770} y={318} className="arch-note">finalize runs the approved action</text>
 
           {/* Memory + vector */}
           <Box x={110} y={320} w={170} h={44} title="Memory" sub="thread per customer" kind="store" />
           <Arrow d="M330,262 C300,262 290,330 282,338" dashed />
           <Box x={110} y={440} w={250} h={56} title="LibSQLVector + FastEmbed" sub="30 articles · 172 chunks · bge-small" kind="store" />
           <Arrow d="M440,416 C440,440 380,466 362,466" />
-          <Arrow d="M318,134 C318,300 240,400 236,438" dashed />
+          <Arrow d="M305,134 L305,438" dashed />
 
           {/* Storage + obs */}
           <Box x={400} y={440} w={250} h={56} title="LibSQLStore" sub="memory · workflow snapshots · traces" kind="store" />
           <Box x={690} y={440} w={280} h={56} title="Observability → Studio" sub="MastraStorageExporter · SensitiveDataFilter" kind="obs" />
-          <Box x={760} y={232} w={210} h={58} title="Scorers" sub="faithfulness · relevancy · citations · policy · classification" kind="obs" />
+          <Box x={800} y={232} w={180} h={58} title="Scorers" sub="5 scorers · npm run eval" kind="obs" />
           <Arrow d="M650,468 L688,468" />
-          <Arrow d="M725,186 L725,186" />
         </svg>
         <div className="legend">
           <span><i className="lg lg-model" /> model call</span>

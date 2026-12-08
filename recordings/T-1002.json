@@ -594,5 +594,83 @@
     "inputTokens": 10896,
     "outputTokens": 1497
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.857,
+      "reason": "12/14 claims supported (score 0.86). Not supported: \"The customer's explanation is that the switch to annual was accidental when updating the card.\" (unsupported); \"Support cannot change the customer's billing cycle ahead of the billing team's review.\" (unsupported)",
+      "claims": [
+        {
+          "claim": "Support cannot issue or promise a refund, and cannot confirm that one has been issued.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Support will pass the request to the billing team, who decide on refunds.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The request is being submitted now with the invoice number INV-2026-10-48213 and the $490 annual charge on October 6.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer's explanation is that the switch to annual was accidental when updating the card.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The billing team usually replies by email within 3 business days.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Annual plans can be refunded in full within 30 days of the start of the term.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "After 30 days annual plans are generally not refundable.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer's term started on October 6, so the request falls outside the 30-day refund window.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The billing team can review the customer's circumstances and may offer other options, such as switching to monthly billing at the next renewal.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Switching from annual to monthly normally takes effect at the end of the annual term, not immediately.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Support cannot change the customer's billing cycle ahead of the billing team's review.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The invoice can be downloaded as a PDF under Settings > Billing > Invoices.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "A chargeback can freeze the billing record and make the workspace read-only.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Support can walk the customer through the charge or invoice lines.",
+          "verdict": "supported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.879
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-027, kb-026, kb-025; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": true
+    }
+  }
 }

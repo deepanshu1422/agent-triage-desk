@@ -647,5 +647,103 @@
     "inputTokens": 11592,
     "outputTokens": 2340
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.579,
+      "reason": "11/19 claims supported (score 0.58). Not supported: \"The customer's verification code re-serializes the body with JSON.stringify(req.body)\" (unsupported); \"Re-serialization explains why only some deliveries fail (some payloads round-trip identically)\" (unsupported); \"The customer's code reads only the second comma-separated part of the header and would not handle the overlap format\" (unsupported); \"The secret rotation was a week ago, so the overlap should have ended\" (contradicted); \"Support will open an engineering ticket if the customer sends 2-3 failed delivery timestamps\" (unsupported); \"Incident updates are available at status.beacon.example\" (unsupported); \"This ticket's ID is T-1006\" (unsupported); \"The customer is seeing 401 responses on webhook deliveries\" (unsupported)",
+      "claims": [
+        {
+          "claim": "The customer's verification code re-serializes the body with JSON.stringify(req.body)",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "Docs say to verify against the raw request body because parsing and re-serializing breaks the signature",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Beacon signs the exact raw bytes of the request body, so differences break the HMAC",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Re-serialization explains why only some deliveries fail (some payloads round-trip identically)",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "Beacon signs with the new secret immediately after a secret roll",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer has more than one workspace (so the secret must match the specific endpoint)",
+          "verdict": "supported"
+        },
+        {
+          "claim": "If you chose the 24-hour overlap, the header carries two v1 values and code must accept either",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer's code reads only the second comma-separated part of the header and would not handle the overlap format",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The secret rotation was a week ago, so the overlap should have ended",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "The docs example uses crypto.timingSafeEqual for comparison",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Settings > Webhooks > [endpoint] > Deliveries lets you compare failed and successful deliveries",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Support will open an engineering ticket if the customer sends 2-3 failed delivery timestamps",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "There is an active incident INC-2290 'Delayed webhook deliveries' affecting webhooks in the customer's region",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The latest update (06:48 UTC) says a fix to delivery worker autoscaling was deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The incident affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The incident may delay some alerts",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Incident updates are available at status.beacon.example",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "This ticket's ID is T-1006",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The customer is seeing 401 responses on webhook deliveries",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.831
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-019, kb-020; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": false
+    }
+  }
 }

@@ -534,5 +534,59 @@
     "inputTokens": 10247,
     "outputTokens": 829
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.75,
+      "reason": "6/8 claims supported (score 0.75). Not supported: \"The agent is passing the customer's request and use case (onboarding funnel, acquisition_channel breakdown, top 5 values) to the product team.\" (unsupported); \"If the product team wants to dig in, support will reach out to the customer.\" (unsupported)",
+      "claims": [
+        {
+          "claim": "Breakdowns on custom properties work in the chart view but are not included in the scheduled Slack or email digest, which shows overall conversion only.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Digests send each tile's headline number and a static image, and interactive breakdowns are not included.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Support has no timeline or commitment for adding breakdowns (including a top-5 view) to the digest.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The agent is passing the customer's request and use case (onboarding funnel, acquisition_channel breakdown, top 5 values) to the product team.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "In the funnel chart view, Breakdown by can split conversion by acquisition_channel.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The breakdown shows up to 25 values, with the rest grouped under \"Other\".",
+          "verdict": "supported"
+        },
+        {
+          "claim": "A saved funnel can be added to a dashboard so the team has one place to see the full breakdown.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "If the product team wants to dig in, support will reach out to the customer.",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.922
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-005, kb-007; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": true
+    }
+  }
 }

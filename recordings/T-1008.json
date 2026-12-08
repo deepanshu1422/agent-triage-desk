@@ -756,5 +756,83 @@
     "inputTokens": 10730,
     "outputTokens": 1681
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.786,
+      "reason": "11/14 claims supported (score 0.79). Not supported: \"The ticket is being passed to the on-call team now so an engineer can look at the export.\" (unsupported); \"The customer's last sync was at 04:15 UTC today.\" (unsupported); \"Support will update the customer as soon as the cause is known.\" (unsupported)",
+      "claims": [
+        {
+          "claim": "INC-2291 (event ingestion delays) affects EU workspaces only.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The one active US incident, INC-2290, covers delayed webhook deliveries.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "INC-2290 doesn't involve Exports.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Both incidents can be followed at status.beacon.example.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Nothing on the status page explains a stalled Snowflake export in the customer's US workspace.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "An export that shows no error and hasn't synced for more than 3 intervals is something support investigates directly.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The ticket is being passed to the on-call team now so an engineer can look at the export.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The export ID can be found in Settings > Exports.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer's last sync was at 04:15 UTC today.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The customer's Snowflake warehouse is named BEACON_WH.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "If AUTO_RESUME is off on a suspended warehouse, loads can queue silently on the customer's side with no error shown in Beacon.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Once the export is running again, it catches up automatically from the last successful sync and no data is skipped.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "A large gap can take several runs to clear.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Support will update the customer as soon as the cause is known.",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.872
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-022; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": false
+    }
+  }
 }

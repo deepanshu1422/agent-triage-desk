@@ -620,5 +620,103 @@
     "inputTokens": 10654,
     "outputTokens": 2031
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.789,
+      "reason": "15/19 claims supported (score 0.79). Not supported: \"The agent is checking how long the customer's lock lasts\" (unsupported); \"The agent has asked the account-recovery team to start identity verification now as a backup\" (unsupported); \"Live status is at status.beacon.example\" (unsupported); \"The customer has a 15:00 CET meeting / board dashboard presentation\" (unsupported)",
+      "claims": [
+        {
+          "claim": "Erik Holm is also a workspace Owner (co-Owner)",
+          "verdict": "supported"
+        },
+        {
+          "claim": "A workspace Owner can open Settings > Members, select the account and choose Reset 2FA",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The Owner reset is the fastest route (when no recovery codes)",
+          "verdict": "supported"
+        },
+        {
+          "claim": "After the reset, the user will be asked to enrol a new device at next login",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Recovery codes should be saved somewhere other than the phone (new recovery codes are issued)",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Beacon locks an account after 5 failed attempts within 10 minutes",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Failed 2FA codes count toward the lockout limit",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The agent is checking how long the customer's lock lasts",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The agent has asked the account-recovery team to start identity verification now as a backup",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "Identity verification usually takes up to one business day",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Verification requires a request from the account email, workspace ID, last four digits of card on file or latest invoice number, and confirmation from a second workspace member",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Support will never ask for the password or a current authenticator code",
+          "verdict": "supported"
+        },
+        {
+          "claim": "There is an active incident INC-2291 'Event ingestion delays in EU region' affecting EU ingestion, dashboards and exports",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The failing broker has been removed and processing is recovering",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The next incident update is due by 10:35 UTC",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Live status is at status.beacon.example",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The customer's Q4 numbers may be incomplete until the incident clears",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer has a 15:00 CET meeting / board dashboard presentation",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.84
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-014, kb-015; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": false
+    }
+  }
 }

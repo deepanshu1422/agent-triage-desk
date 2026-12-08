@@ -639,5 +639,83 @@
     "inputTokens": 10812,
     "outputTokens": 1819
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.857,
+      "reason": "12/14 claims supported (score 0.86). Not supported: \"The customer's job runs 12 workers that share the workspace limit, and this is the likely cause of the 429s\" (unsupported); \"Support will confirm how bulk export is counted and follow up\" (unsupported)",
+      "claims": [
+        {
+          "claim": "The customer's job runs 12 workers that share the workspace limit, and this is the likely cause of the 429s",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The customer is on the Growth plan, which allows 1,000 requests per minute for the REST API, including /v2/query",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The rate limit is per workspace across all tokens combined, so giving each worker its own token won't raise the ceiling",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Event ingestion through the SDKs and the /track and /batch endpoints has separate, much higher limits and doesn't count toward this limit",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Twelve workers averaging more than about 83 requests per minute each will together exceed 1,000 per minute",
+          "verdict": "supported"
+        },
+        {
+          "claim": "If 429s occur well below the documented limit, another script or teammate may be sharing the workspace limit, and Settings > API keys > Usage shows requests by token",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Use one shared token bucket set to about 80% of the limit (roughly 800 requests/min, about 65 per worker if split evenly across 12)",
+          "verdict": "supported"
+        },
+        {
+          "claim": "On a 429, wait for the Retry-After time before retrying, because tight retry loops keep you throttled",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Use exponential backoff with jitter for transient errors such as 500, 502 and 503",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Use the bulk export endpoints instead of paging through query results, and /v2/batch takes up to 1,000 events per request",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Stagger the start and spread the work across the window rather than starting everything at once",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer asked in November whether the bulk export API counts toward rate limits",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The article recommends bulk export for jobs like this but doesn't say how it is counted toward the limit",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Support will confirm how bulk export is counted and follow up",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.87
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-017; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": false,
+      "sentiment": true
+    }
+  }
 }

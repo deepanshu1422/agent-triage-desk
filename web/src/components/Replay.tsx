@@ -126,7 +126,7 @@ export function Replay({ rec, bundle }: { rec: Recording; bundle: Bundle }) {
         <Stat label="Model calls" value={String(rec.totals.modelCalls)} />
         <Stat label="Tool calls" value={String(rec.toolCalls.length)} />
         <Stat label="Tokens in / out" value={`${(rec.totals.inputTokens / 1000).toFixed(1)}k / ${(rec.totals.outputTokens / 1000).toFixed(1)}k`} />
-        <Stat label="Wall time (live)" value={fmtMs(rec.totals.wallMs - (rec.approval as any).resumedAfterMs || rec.totals.wallMs)} />
+        <Stat label="Live run time" value={fmtMs(rec.totals.wallMs)} />
         {rec.scores && <Stat label="Faithfulness" value={rec.scores.faithfulness.score.toFixed(2)} />}
         {rec.scores && <Stat label="Citations valid" value={rec.scores.citationValidity.score.toFixed(2)} />}
       </div>

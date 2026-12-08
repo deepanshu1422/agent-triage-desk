@@ -822,5 +822,55 @@
     "inputTokens": 12456,
     "outputTokens": 1742
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.571,
+      "reason": "4/7 claims supported (score 0.57). Not supported: \"The issue is being sent to engineers with the customer's details so they can check whether 4.6 changed how identify traits are handled.\" (unsupported); \"None of the current incidents (webhook delays, EU ingestion) affect user properties for the customer's US workspace.\" (unsupported); \"Beacon support will update the customer once engineering has a read on the issue.\" (unsupported)",
+      "claims": [
+        {
+          "claim": "No help center article or status page entry confirms a known issue with iOS SDK 4.6.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The issue is being sent to engineers with the customer's details so they can check whether 4.6 changed how identify traits are handled.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "None of the current incidents (webhook delays, EU ingestion) affect user properties for the customer's US workspace.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The customer's workspace is in the US region.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "User properties are set through identify().",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Only an internal user ID and non-sensitive traits should be sent to Beacon, and personal fields such as emails, phone numbers, card numbers or government IDs should not be in event properties.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Beacon support will update the customer once engineering has a read on the issue.",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.848
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-004; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": true
+    }
+  }
 }

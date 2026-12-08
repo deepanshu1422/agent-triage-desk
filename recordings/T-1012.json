@@ -554,5 +554,75 @@
     "inputTokens": 9674,
     "outputTokens": 1377
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.833,
+      "reason": "10/12 claims supported (score 0.83). Not supported: \"The incident can be followed at status.beacon.example.\" (unsupported); \"Support will send the issue to engineering if it is a bug that can be reproduced.\" (unsupported)",
+      "claims": [
+        {
+          "claim": "The account has an earlier ticket about Node SDK events missing in AWS Lambda.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The Node SDK/Lambda issue was fixed by adding client.flush() before the function exits.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "If it's the same symptom, check that flush is still awaited on every code path.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The account has an earlier ticket about Funnel dashboard tiles showing 'Query timed out'.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The Funnel dashboard tiles issue cleared after a cache refresh.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "There is an active incident, INC-2290, with delayed webhook deliveries.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Delays are now under 3 minutes.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The team is still monitoring the incident.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The incident affects delivery timing only; signatures and payloads are unchanged.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The incident can be followed at status.beacon.example.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "Support will send the issue to engineering if it is a bug that can be reproduced.",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.694
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-003; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": true
+    }
+  }
 }

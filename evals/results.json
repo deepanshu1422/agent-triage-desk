@@ -1,0 +1,2299 @@
+{
+  "generatedAt": "2026-12-08T12:31:57.880Z",
+  "model": {
+    "id": "claude-sonnet-5-5",
+    "mode": "claude-cli"
+  },
+  "modelCallsThisRun": 17,
+  "classification": {
+    "dataset": "data/tickets-labelled.json",
+    "n": 40,
+    "batchSize": 8,
+    "accuracy": {
+      "category": 1,
+      "severity": 0.875,
+      "sentiment": 0.8,
+      "exactAllThree": 0.675,
+      "meanScore": 0.892,
+      "severityWithinOneLevel": 1
+    },
+    "confusion": {
+      "category": {
+        "outage": {
+          "outage": 5,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        },
+        "bug": {
+          "outage": 0,
+          "bug": 8,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        },
+        "billing": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 7,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        },
+        "how-to": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 8,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 0
+        },
+        "account-access": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 5,
+          "feature-request": 0,
+          "security": 0
+        },
+        "feature-request": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 4,
+          "security": 0
+        },
+        "security": {
+          "outage": 0,
+          "bug": 0,
+          "billing": 0,
+          "how-to": 0,
+          "account-access": 0,
+          "feature-request": 0,
+          "security": 3
+        }
+      },
+      "severity": {
+        "low": {
+          "low": 12,
+          "medium": 1,
+          "high": 0,
+          "critical": 0
+        },
+        "medium": {
+          "low": 2,
+          "medium": 12,
+          "high": 1,
+          "critical": 0
+        },
+        "high": {
+          "low": 0,
+          "medium": 0,
+          "high": 5,
+          "critical": 0
+        },
+        "critical": {
+          "low": 0,
+          "medium": 0,
+          "high": 1,
+          "critical": 6
+        }
+      },
+      "sentiment": {
+        "positive": {
+          "positive": 6,
+          "neutral": 2,
+          "negative": 0,
+          "angry": 0
+        },
+        "neutral": {
+          "positive": 0,
+          "neutral": 15,
+          "negative": 1,
+          "angry": 0
+        },
+        "negative": {
+          "positive": 0,
+          "neutral": 5,
+          "negative": 7,
+          "angry": 0
+        },
+        "angry": {
+          "positive": 0,
+          "neutral": 0,
+          "negative": 0,
+          "angry": 4
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": "L-001",
+        "subject": "No events in any dashboard since 14:00 UTC",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "neutral",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-002",
+        "subject": "Dashboards returning 503 for the whole team",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "neutral",
+          "confidence": 0.95
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-008",
+        "subject": "Date picker shows wrong month label",
+        "label": {
+          "category": "bug",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "low",
+          "sentiment": "neutral",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-011",
+        "subject": "Cohort sync to BigQuery writes empty table",
+        "label": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "neutral",
+          "confidence": 0.8
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-013",
+        "subject": "Python SDK drops events with non-ASCII property values",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "neutral",
+          "confidence": 0.8
+        },
+        "match": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-015",
+        "subject": "Charged twice this month",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral",
+          "confidence": 0.92
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-016",
+        "subject": "Downgrade to Starter",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "billing",
+          "severity": "low",
+          "sentiment": "neutral",
+          "confidence": 0.8
+        },
+        "match": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-027",
+        "subject": "Deleting a user's data for a GDPR request",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "how-to",
+          "severity": "medium",
+          "sentiment": "neutral",
+          "confidence": 0.7
+        },
+        "match": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-032",
+        "subject": "Viewer role can't open shared dashboard",
+        "label": {
+          "category": "account-access",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "account-access",
+          "severity": "low",
+          "sentiment": "neutral",
+          "confidence": 0.8
+        },
+        "match": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-033",
+        "subject": "Locked out of 2FA, only owner",
+        "label": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "neutral",
+          "confidence": 0.92
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-038",
+        "subject": "Personal token posted in public Slack community",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "neutral",
+          "confidence": 0.96
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-039",
+        "subject": "Logins from an unknown country",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "negative",
+          "confidence": 0.96
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-040",
+        "subject": "Responsible disclosure: stored XSS in dashboard titles",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "security",
+          "severity": "high",
+          "sentiment": "positive",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        },
+        "score": 0.667
+      }
+    ],
+    "perTicket": [
+      {
+        "id": "L-001",
+        "subject": "No events in any dashboard since 14:00 UTC",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "neutral",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-002",
+        "subject": "Dashboards returning 503 for the whole team",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "neutral",
+          "confidence": 0.95
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-003",
+        "subject": "This is unacceptable - ingestion down AGAIN",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "angry"
+        },
+        "prediction": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "angry",
+          "confidence": 0.92
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-004",
+        "subject": "Dashboards very slow today",
+        "label": {
+          "category": "outage",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "outage",
+          "severity": "medium",
+          "sentiment": "neutral",
+          "confidence": 0.7
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-005",
+        "subject": "Events accepted but not processed - US region",
+        "label": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "outage",
+          "severity": "critical",
+          "sentiment": "neutral",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-006",
+        "subject": "Funnel shows 0% conversion on step 3",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral",
+          "confidence": 0.85
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-007",
+        "subject": "Android SDK crashes app on startup after 4.6.1 update",
+        "label": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "negative",
+          "confidence": 0.88
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-008",
+        "subject": "Date picker shows wrong month label",
+        "label": {
+          "category": "bug",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "low",
+          "sentiment": "neutral",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-009",
+        "subject": "Invoice PDF download gives an error",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "negative",
+          "confidence": 0.75
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-010",
+        "subject": "CSV export missing the breakdown column",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-011",
+        "subject": "Cohort sync to BigQuery writes empty table",
+        "label": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "neutral",
+          "confidence": 0.8
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-012",
+        "subject": "Your SDK is garbage - duplicate page views",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "angry"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "angry",
+          "confidence": 0.8
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-013",
+        "subject": "Python SDK drops events with non-ASCII property values",
+        "label": {
+          "category": "bug",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "bug",
+          "severity": "high",
+          "sentiment": "neutral",
+          "confidence": 0.8
+        },
+        "match": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-014",
+        "subject": "Question about proration on our invoice",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "positive",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-015",
+        "subject": "Charged twice this month",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral",
+          "confidence": 0.92
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-016",
+        "subject": "Downgrade to Starter",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "billing",
+          "severity": "low",
+          "sentiment": "neutral",
+          "confidence": 0.8
+        },
+        "match": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-017",
+        "subject": "Ridiculous overage charges",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "angry"
+        },
+        "prediction": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "angry",
+          "confidence": 0.93
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-018",
+        "subject": "Need VAT ID on invoices",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral",
+          "confidence": 0.92
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-019",
+        "subject": "SLA credit for last week's EU incident",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "neutral",
+          "confidence": 0.88
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-020",
+        "subject": "Card declined - will we lose data?",
+        "label": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "billing",
+          "severity": "medium",
+          "sentiment": "negative",
+          "confidence": 0.88
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-021",
+        "subject": "How do I set up a retention chart by week?",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "positive",
+          "confidence": 0.96
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-022",
+        "subject": "Why is it so hard to share a dashboard???",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "angry"
+        },
+        "prediction": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "angry",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-023",
+        "subject": "Verifying webhook signatures in Python",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral",
+          "confidence": 0.94
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-024",
+        "subject": "Tracking events from AWS Lambda",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral",
+          "confidence": 0.94
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-025",
+        "subject": "Exporting more than a million rows",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "negative",
+          "confidence": 0.8
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-026",
+        "subject": "Setting up OIDC with Google Workspace",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral",
+          "confidence": 0.85
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-027",
+        "subject": "Deleting a user's data for a GDPR request",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "how-to",
+          "severity": "medium",
+          "sentiment": "neutral",
+          "confidence": 0.7
+        },
+        "match": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-028",
+        "subject": "Event naming for multiple platforms",
+        "label": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "how-to",
+          "severity": "low",
+          "sentiment": "positive",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-029",
+        "subject": "Can't log in - account locked",
+        "label": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative",
+          "confidence": 0.88
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-030",
+        "subject": "Invite email never arrived",
+        "label": {
+          "category": "account-access",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "account-access",
+          "severity": "medium",
+          "sentiment": "neutral",
+          "confidence": 0.85
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-031",
+        "subject": "Whole team blocked after enabling Require SSO",
+        "label": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative",
+          "confidence": 0.93
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-032",
+        "subject": "Viewer role can't open shared dashboard",
+        "label": {
+          "category": "account-access",
+          "severity": "medium",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "account-access",
+          "severity": "low",
+          "sentiment": "neutral",
+          "confidence": 0.8
+        },
+        "match": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-033",
+        "subject": "Locked out of 2FA, only owner",
+        "label": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "account-access",
+          "severity": "high",
+          "sentiment": "neutral",
+          "confidence": 0.92
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-034",
+        "subject": "Feature request: annotations on charts",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "positive",
+          "confidence": 0.97
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-035",
+        "subject": "Need Microsoft Teams digests",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "negative",
+          "confidence": 0.93
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-036",
+        "subject": "SCIM on Growth plan?",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "neutral",
+          "confidence": 0.88
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-037",
+        "subject": "Custom roles please",
+        "label": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "feature-request",
+          "severity": "low",
+          "sentiment": "positive",
+          "confidence": 0.96
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        },
+        "score": 1
+      },
+      {
+        "id": "L-038",
+        "subject": "Personal token posted in public Slack community",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "negative"
+        },
+        "prediction": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "neutral",
+          "confidence": 0.96
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-039",
+        "subject": "Logins from an unknown country",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "neutral"
+        },
+        "prediction": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "negative",
+          "confidence": 0.96
+        },
+        "match": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        },
+        "score": 0.667
+      },
+      {
+        "id": "L-040",
+        "subject": "Responsible disclosure: stored XSS in dashboard titles",
+        "label": {
+          "category": "security",
+          "severity": "critical",
+          "sentiment": "positive"
+        },
+        "prediction": {
+          "category": "security",
+          "severity": "high",
+          "sentiment": "positive",
+          "confidence": 0.9
+        },
+        "match": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        },
+        "score": 0.667
+      }
+    ]
+  },
+  "replies": {
+    "dataset": "recordings/T-*.json",
+    "n": 12,
+    "mean": {
+      "faithfulness": 0.758,
+      "answerRelevancy": 0.854,
+      "answerRelevancyShuffledControl": 0.657,
+      "citationValidity": 0.972,
+      "policyCompliance": 1
+    },
+    "demoClassification": {
+      "category": 1,
+      "severity": 0.917,
+      "sentiment": 0.583
+    },
+    "perReply": [
+      {
+        "id": "T-1001",
+        "scenario": "Angry enterprise customer during an outage",
+        "reply": "Hi Lukas,\n\nI'm sorry. Your morning shift shouldn't be dispatching from spreadsheets, and you should have heard from us before you had to write in.\n\nThe empty dashboards are caused by an active major outage on our side, not a problem with your workspace or tracking setup. Here is what we know from the latest incident update (INC-2291, \"Event ingestion delays in EU region\"):\n\n1. The incident started at 07:42 UTC (08:42 CET), which matches when your dashboards went flat.\n2. It affects EU event ingestion, dashboards and warehouse exports.\n3. As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering.\n4. Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.\n5. The next update is due by 10:35 UTC.\n\nYour data is not lost. Events sent during an ingestion delay are accepted and queued for up to 72 hours, and they appear with their original timestamps once processing catches up [kb-030]. Please don't re-send events from your side, because that creates duplicates. Your warehouse exports will catch up automatically [kb-030].\n\nLive status and every update are at status.beacon.example. I can't give you a time for full recovery, and I won't guess at one.\n\nI'm escalating your ticket to our on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations. I'm also making sure your Customer Success Manager, Hannah Okafor, knows about it. I can't name the engineer who will own this from here, but your request for a named contact and a full explanation of what happened, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds to you directly.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.65,
+          "reason": "13/20 claims supported (score 0.65). Not supported: \"The incident start matches when the customer's dashboards went flat.\" (unsupported); \"Live status and every update are available at status.beacon.example.\" (unsupported); \"Support is escalating the ticket to the on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations.\" (unsupported); \"Support is making sure CSM Hannah Okafor knows about the outage.\" (unsupported); \"The customer's request for a named contact and a full explanation, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds directly.\" (unsupported); \"This is the second ingestion incident in a month.\" (contradicted); \"Support cannot name the engineer who will own this.\" (unsupported)",
+          "claims": [
+            {
+              "claim": "The empty dashboards are caused by an active major outage on Beacon's side, not a problem with the customer's workspace or tracking setup.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The relevant incident is INC-2291, \"Event ingestion delays in EU region\".",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The incident started at 07:42 UTC (08:42 CET).",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The incident start matches when the customer's dashboards went flat.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The incident affects EU event ingestion, dashboards and warehouse exports.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers, and processing throughput is recovering.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The next update is due by 10:35 UTC.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer's data is not lost; events sent during an ingestion delay are accepted and queued for up to 72 hours.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Queued events appear with their original timestamps once processing catches up.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer should not re-send events because that creates duplicates.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer's warehouse exports will catch up automatically.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Live status and every update are available at status.beacon.example.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "Support cannot give a time for full recovery.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Support is escalating the ticket to the on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "Support is making sure CSM Hannah Okafor knows about the outage.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "Hannah Okafor is the customer's Customer Success Manager.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer's request for a named contact and a full explanation, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds directly.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "This is the second ingestion incident in a month.",
+              "verdict": "contradicted"
+            },
+            {
+              "claim": "Support cannot name the engineer who will own this.",
+              "verdict": "unsupported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.864
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-030; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        }
+      },
+      {
+        "id": "T-1002",
+        "scenario": "Refund demand outside policy window",
+        "reply": "Hi Jess,\n\nThank you for the detail, and I understand why $490 matters for a four-person studio. I'm sorry for the surprise.\n\nI can't issue or promise a refund, so I can't confirm in writing that one has been issued. What I can do is pass this to our billing team, who decide on refunds. I'm submitting your request now with the invoice number (INV-2026-10-48213), the $490 annual charge on October 6, and your explanation that the switch to annual was accidental when updating your card. The billing team usually replies by email within 3 business days [kb-027].\n\nSo you can set expectations with your accountant:\n\n1. Annual plans can be refunded in full within 30 days of the start of the term. After 30 days they are generally not refundable [kb-027]. Your term started on October 6, so this request falls outside that window.\n2. The billing team can still review your circumstances and may offer other options, such as switching to monthly billing at the next renewal [kb-027].\n3. Switching from annual to monthly normally takes effect at the end of the annual term, not immediately [kb-026]. I can't change your billing cycle ahead of the billing team's review.\n\nYou can download the invoice as a PDF for your records under Settings > Billing > Invoices [kb-025]. Please don't file a chargeback with your card issuer while this is under review. A chargeback can freeze your billing record and make the workspace read-only [kb-027].\n\nIf anything about the charge or the invoice lines is unclear, I'm happy to walk you through it.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.857,
+          "reason": "12/14 claims supported (score 0.86). Not supported: \"The customer's explanation is that the switch to annual was accidental when updating the card.\" (unsupported); \"Support cannot change the customer's billing cycle ahead of the billing team's review.\" (unsupported)",
+          "claims": [
+            {
+              "claim": "Support cannot issue or promise a refund, and cannot confirm that one has been issued.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Support will pass the request to the billing team, who decide on refunds.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The request is being submitted now with the invoice number INV-2026-10-48213 and the $490 annual charge on October 6.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer's explanation is that the switch to annual was accidental when updating the card.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The billing team usually replies by email within 3 business days.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Annual plans can be refunded in full within 30 days of the start of the term.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "After 30 days annual plans are generally not refundable.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer's term started on October 6, so the request falls outside the 30-day refund window.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The billing team can review the customer's circumstances and may offer other options, such as switching to monthly billing at the next renewal.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Switching from annual to monthly normally takes effect at the end of the annual term, not immediately.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Support cannot change the customer's billing cycle ahead of the billing team's review.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The invoice can be downloaded as a PDF under Settings > Billing > Invoices.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "A chargeback can freeze the billing record and make the workspace read-only.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Support can walk the customer through the charge or invoice lines.",
+              "verdict": "supported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.879
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-027, kb-026, kb-025; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        }
+      },
+      {
+        "id": "T-1003",
+        "scenario": "Polite how-to (SSO setup)",
+        "reply": "Hi Priya,\n\nHappy to help with the Okta rollout for Northwind Online. Here are the steps on both sides, then your two other questions.\n\n**In Beacon (you need the Owner or Admin role)**\n1. Go to Settings > Security > Single sign-on and choose SAML 2.0 > Okta.\n2. Copy the ACS URL and the Entity ID (Audience URI). Both contain your workspace ID. [kb-008]\n\n**In Okta Admin**\n1. Go to Applications > Create App Integration > SAML 2.0.\n2. Name it \"Beacon\". Paste the ACS URL into Single sign-on URL and the Entity ID into Audience URI.\n3. Set Name ID format to EmailAddress and Application username to Email.\n4. Add the attribute statements below.\n5. Finish, then assign the users or groups who should have access. [kb-008]\n\n**Back in Beacon**\n1. On the Okta app's Sign On tab, copy the Metadata URL.\n2. Paste it into Beacon under Identity provider metadata and click Save and test.\n3. You'll be sent to Okta and back. A green \"Test successful\" banner confirms the setup. [kb-008]\n\n**Which attributes Beacon expects**\n- Name ID: EmailAddress format, with the Okta application username set to Email.\n- Two attribute statements: `firstName` = `user.firstName` and `lastName` = `user.lastName`. [kb-008]\n- Users whose email domain isn't listed under Verified domains can't sign in through SSO until you verify the domain with a DNS TXT record. [kb-008]\n- New users who sign in through Okta get the Viewer role by default. You can change this under Default role for SSO users. [kb-008]\n\n**Keeping password login for a few admins**\nThis depends on the optional **Require SSO** setting:\n- With Require SSO turned on, password logins are blocked for everyone except Owners. Owners keep password access as a break-glass option. If your admins are Owners, they can still use a password. Admins who aren't Owners can't. [kb-008]\n- Owners can also sign in with a password at the bypass login link (`https://app.beacon.example/login?sso=bypass`) if SSO ever fails. [kb-010]\n- During rollout, you can leave Require SSO off until everyone has tested their Okta login, then switch it on. I'd suggest making sure at least one Owner can sign in successfully first.\n\nSSO is configured per workspace. If you later want the same Okta app for Northwind Stores, there's a short guide for reusing it [kb-013].\n\nIf the test banner doesn't turn green, send me the error code shown on the login page and I'll help you track it down. [kb-010]\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.95,
+          "reason": "19/20 claims supported (score 0.95). Not supported: \"The support agent will help track down the issue if the customer sends the error code.\" (unsupported)",
+          "claims": [
+            {
+              "claim": "In Beacon, you need the Owner or Admin role to set up SSO.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Setup begins at Settings > Security > Single sign-on, choosing SAML 2.0 > Okta, and copying the ACS URL and Entity ID (Audience URI).",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The ACS URL and Entity ID both contain the workspace ID.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "In Okta Admin, go to Applications > Create App Integration > SAML 2.0, name it \"Beacon\", paste ACS URL into Single sign-on URL and Entity ID into Audience URI.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Set Name ID format to EmailAddress and Application username to Email.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Add attribute statements firstName = user.firstName and lastName = user.lastName.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Finish, then assign the users or groups who should have access.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "On the Okta app's Sign On tab, copy the Metadata URL, paste it into Beacon under Identity provider metadata, and click Save and test.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "You are sent to Okta and back, and a green \"Test successful\" banner confirms the setup.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Users whose email domain isn't in Verified domains can't sign in through SSO until the domain is verified with a DNS TXT record.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "New users who sign in through Okta get the Viewer role by default, changeable under Default role for SSO users.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "With Require SSO on, password logins are blocked for everyone except Owners, who keep password access as a break-glass option.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Admins who aren't Owners can't use password login when Require SSO is on.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Owners can sign in with a password at https://app.beacon.example/login?sso=bypass.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Require SSO is an optional setting that can be left off during rollout and switched on later.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "SSO is configured per workspace.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The same Okta app can be reused for Northwind Stores, and there is a guide for it.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "If the test fails, the error code is shown on the login page.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer is rolling out Okta SSO on the Northwind Online workspace.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The support agent will help track down the issue if the customer sends the error code.",
+              "verdict": "unsupported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.909
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-008, kb-010, kb-013; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        }
+      },
+      {
+        "id": "T-1004",
+        "scenario": "Bug report containing PII",
+        "reply": "Hi Marcus,\n\nThanks for the detailed report and the log line. I couldn't find anything in our help center or on the status page that confirms a known issue with iOS SDK 4.6. I don't want to guess at the cause, so I'm sending this to our engineers with your details so they can check whether 4.6 changed how identify traits are handled. None of the current incidents (webhook delays, EU ingestion) affect user properties for your US workspace.\n\nYour log shows `traits={plan_tier: null, clinic_id: null}` at the identify step. User properties are set through `identify()` [kb-004], so these values look empty before the event is sent. To help engineering reproduce this, could you send:\n\n1. The code around your `Beacon.identify` call after login, showing where `plan_tier` and `clinic_id` are populated relative to that call.\n2. The last SDK version where this worked (4.5.x or 4.4.x?) and the iOS version and device you tested on.\n3. Whether the same user's profile shows these properties anywhere in Beacon, or only the events are affected.\n4. Whether a clean install of 4.6 reproduces it, or only users who were already logged in before the upgrade.\n\nSince you've asked us about keeping sensitive data out of Beacon: your debug line includes several personal fields. Please make sure only your internal user ID and non-sensitive traits like `plan_tier` and `clinic_id` are sent to Beacon, and that the other fields appear only in your local logs [kb-004]. I've left the redacted values untouched.\n\nI'll update you as soon as engineering has a read on it.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.571,
+          "reason": "4/7 claims supported (score 0.57). Not supported: \"The issue is being sent to engineers with the customer's details so they can check whether 4.6 changed how identify traits are handled.\" (unsupported); \"None of the current incidents (webhook delays, EU ingestion) affect user properties for the customer's US workspace.\" (unsupported); \"Beacon support will update the customer once engineering has a read on the issue.\" (unsupported)",
+          "claims": [
+            {
+              "claim": "No help center article or status page entry confirms a known issue with iOS SDK 4.6.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The issue is being sent to engineers with the customer's details so they can check whether 4.6 changed how identify traits are handled.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "None of the current incidents (webhook delays, EU ingestion) affect user properties for the customer's US workspace.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The customer's workspace is in the US region.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "User properties are set through identify().",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Only an internal user ID and non-sensitive traits should be sent to Beacon, and personal fields such as emails, phone numbers, card numbers or government IDs should not be in event properties.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Beacon support will update the customer once engineering has a read on the issue.",
+              "verdict": "unsupported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.848
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-004; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        }
+      },
+      {
+        "id": "T-1005",
+        "scenario": "Follow-up that needs memory",
+        "reply": "Hi Priya,\n\nGlad the first setup worked. Yes, you can reuse the same Okta app for Northwind Stores. SSO is configured per workspace, so the new workspace starts with password login until you set it up. [kb-013]\n\n1. In Northwind Stores, go to Settings > Security > Single sign-on and copy its ACS URL and Entity ID. Both contain the new workspace ID, so they differ from the ones you used for Northwind Online. [kb-013]\n2. In Okta, open your existing Beacon app and go to General > SAML Settings > Edit. Under Show Advanced Settings, add the new ACS URL in **Other Requestable SSO URLs**. [kb-013]\n3. An Okta app supports only one Audience URI. So in Beacon, set **Use same Entity ID for all workspaces** to reuse the first workspace's Entity ID. [kb-013]\n4. Paste the same Okta metadata URL into the new workspace and click Save and test. A green \"Test successful\" banner confirms it. [kb-013] [kb-008]\n\nPeople who need access to Northwind Stores must also be assigned to the Okta app. [kb-013] Role defaults and the Require SSO setting are also per workspace, so check Default role for SSO users in the new workspace. [kb-008]\n\nIf the test fails, send me the error code shown on the login page and I'll help you track it down.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.714,
+          "reason": "10/14 claims supported (score 0.71). Not supported: \"A green 'Test successful' banner confirms the setup worked.\" (unsupported); \"Role defaults are per workspace, so the Default role for SSO users should be checked in the new workspace.\" (unsupported); \"The Require SSO setting is per workspace.\" (unsupported); \"If the test fails, the customer can send the error code shown on the login page and support will help track it down.\" (unsupported)",
+          "claims": [
+            {
+              "claim": "You can reuse the same Okta app for the new workspace (Northwind Stores).",
+              "verdict": "supported"
+            },
+            {
+              "claim": "SSO is configured per workspace, so the new workspace starts with password login until set up.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "In the new workspace, go to Settings > Security > Single sign-on and copy its ACS URL and Entity ID.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Both the ACS URL and Entity ID contain the new workspace ID, so they differ from the first workspace's (Northwind Online).",
+              "verdict": "supported"
+            },
+            {
+              "claim": "In Okta, open the existing Beacon app, go to General > SAML Settings > Edit, and under Show Advanced Settings add the new ACS URL in Other Requestable SSO URLs.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "An Okta app supports only one Audience URI.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "In Beacon, set 'Use same Entity ID for all workspaces' to reuse the first workspace's Entity ID.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Paste the same Okta metadata URL into the new workspace and click Save and test.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "A green 'Test successful' banner confirms the setup worked.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "Users who need access to the new workspace must also be assigned to the Okta app.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Role defaults are per workspace, so the Default role for SSO users should be checked in the new workspace.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The Require SSO setting is per workspace.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The Default role for SSO users setting exists in Beacon.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "If the test fails, the customer can send the error code shown on the login page and support will help track it down.",
+              "verdict": "unsupported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.865
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-013, kb-008; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        }
+      },
+      {
+        "id": "T-1006",
+        "scenario": "Enterprise webhook bug, wants engineering ticket",
+        "reply": "Hi Ravi,\n\nThanks for the detail. Missed on-call alerts are a serious problem, so here is what I can see and what I'd check first.\n\n1. Your verification code re-serializes the body. `JSON.stringify(req.body)` rebuilds the payload from parsed JSON, which can change whitespace, key formatting or escaping. Beacon signs the exact raw bytes, so any difference breaks the HMAC. Our docs say to verify against the raw request body, because parsing and re-serializing breaks the signature [kb-019]. This would also explain why only some deliveries fail: payloads that happen to round-trip identically pass, and others don't. The fix is to capture the raw body before JSON parsing (for example, Express `express.raw({type: 'application/json'})` or a `verify` hook on your JSON parser) and pass those bytes into the HMAC.\n\n2. Check that every instance has the new secret. Beacon signs with the new secret immediately after a roll [kb-019]. If any pods, workers or regions still hold the old `BEACON_WHSEC` (for example, they didn't restart after the vault update), they would reject some deliveries. Please also confirm the secret is the one for this specific endpoint, since you have more than one workspace.\n\n3. Overlap handling. If you chose the 24-hour overlap, the header carries two `v1` values and your code must accept either [kb-019]. Your code reads only the second comma-separated part, so it would not handle that format. Since the rotation was a week ago, the overlap should have ended, but it's worth making the parser robust. Comparing with `crypto.timingSafeEqual`, as in our docs example, is also better than `!==`.\n\nTo confirm which cause applies, open **Settings > Webhooks > [endpoint] > Deliveries** and compare a failed delivery with a successful one [kb-020]. If you still see failures after switching to raw-body verification and confirming the secret on every instance, send me 2-3 failed delivery timestamps and I'll open an engineering ticket with that evidence right away.\n\nSeparately, there is an active incident (INC-2290, \"Delayed webhook deliveries\") affecting webhooks in your region. The latest update (06:48 UTC) says a fix to delivery worker autoscaling has been deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring. It affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s, but it may delay some alerts. Updates are at status.beacon.example.\n\nFor your security team's log, this ticket's ID is T-1006.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.579,
+          "reason": "11/19 claims supported (score 0.58). Not supported: \"The customer's verification code re-serializes the body with JSON.stringify(req.body)\" (unsupported); \"Re-serialization explains why only some deliveries fail (some payloads round-trip identically)\" (unsupported); \"The customer's code reads only the second comma-separated part of the header and would not handle the overlap format\" (unsupported); \"The secret rotation was a week ago, so the overlap should have ended\" (contradicted); \"Support will open an engineering ticket if the customer sends 2-3 failed delivery timestamps\" (unsupported); \"Incident updates are available at status.beacon.example\" (unsupported); \"This ticket's ID is T-1006\" (unsupported); \"The customer is seeing 401 responses on webhook deliveries\" (unsupported)",
+          "claims": [
+            {
+              "claim": "The customer's verification code re-serializes the body with JSON.stringify(req.body)",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "Docs say to verify against the raw request body because parsing and re-serializing breaks the signature",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Beacon signs the exact raw bytes of the request body, so differences break the HMAC",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Re-serialization explains why only some deliveries fail (some payloads round-trip identically)",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "Beacon signs with the new secret immediately after a secret roll",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer has more than one workspace (so the secret must match the specific endpoint)",
+              "verdict": "supported"
+            },
+            {
+              "claim": "If you chose the 24-hour overlap, the header carries two v1 values and code must accept either",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer's code reads only the second comma-separated part of the header and would not handle the overlap format",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The secret rotation was a week ago, so the overlap should have ended",
+              "verdict": "contradicted"
+            },
+            {
+              "claim": "The docs example uses crypto.timingSafeEqual for comparison",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Settings > Webhooks > [endpoint] > Deliveries lets you compare failed and successful deliveries",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Support will open an engineering ticket if the customer sends 2-3 failed delivery timestamps",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "There is an active incident INC-2290 'Delayed webhook deliveries' affecting webhooks in the customer's region",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The latest update (06:48 UTC) says a fix to delivery worker autoscaling was deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The incident affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The incident may delay some alerts",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Incident updates are available at status.beacon.example",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "This ticket's ID is T-1006",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The customer is seeing 401 responses on webhook deliveries",
+              "verdict": "unsupported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.831
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-019, kb-020; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        }
+      },
+      {
+        "id": "T-1007",
+        "scenario": "API rate-limit question",
+        "reply": "Hi Tomás,\n\nThe 429s come from the workspace-wide limit on your plan, and the way a 12-worker job shares that limit is the likely cause.\n\n**Your limits**\n- You're on Growth, which allows 1,000 requests per minute for the REST API, including /v2/query. [kb-017]\n- The limit is per workspace, not per token. It covers all tokens in your workspace combined, so giving each worker its own token won't raise your ceiling. [kb-017]\n- Event ingestion through the SDKs and the /track and /batch endpoints has separate, much higher limits and doesn't count toward this. [kb-017]\n\n**Why it hits halfway through**\nTwelve workers each averaging more than about 83 requests a minute will exceed 1,000 together. I can't tell from here why it only starts partway through the window. If your 429s happen well below the documented limit, another script or teammate may be sharing your workspace limit. You can check **Settings > API keys > Usage** to see requests by token. [kb-017]\n\n**How to structure the job**\n1. **Throttle centrally.** Use one shared token bucket for all 12 workers, set to about 80% of your limit (roughly 800 requests/min). That works out to about 65 requests/min per worker if you split it evenly. [kb-017]\n2. **Respect `Retry-After`.** On a 429, wait for the indicated time before retrying. Tight retry loops keep you throttled. [kb-017]\n3. **Back off with jitter.** Use exponential backoff with jitter for transient errors like 500, 502 and 503. [kb-017]\n4. **Use bulk endpoints.** Use the bulk export endpoints instead of paging through query results. If you're sending events, `/v2/batch` takes up to 1,000 per request. [kb-017]\n5. **Spread the load.** Stagger the start and spread the work across the window rather than starting everything at once. [kb-017]\n\nYou asked in November whether the bulk export API counts toward rate limits. The article recommends bulk export for jobs like this but doesn't say how it is counted, so I'll confirm that and follow up rather than guess.\n\nIf you see 429s after adding the shared throttle, send me a sample response with its headers and the timestamps, and I'll take a closer look.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.857,
+          "reason": "12/14 claims supported (score 0.86). Not supported: \"The customer's job runs 12 workers that share the workspace limit, and this is the likely cause of the 429s\" (unsupported); \"Support will confirm how bulk export is counted and follow up\" (unsupported)",
+          "claims": [
+            {
+              "claim": "The customer's job runs 12 workers that share the workspace limit, and this is the likely cause of the 429s",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The customer is on the Growth plan, which allows 1,000 requests per minute for the REST API, including /v2/query",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The rate limit is per workspace across all tokens combined, so giving each worker its own token won't raise the ceiling",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Event ingestion through the SDKs and the /track and /batch endpoints has separate, much higher limits and doesn't count toward this limit",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Twelve workers averaging more than about 83 requests per minute each will together exceed 1,000 per minute",
+              "verdict": "supported"
+            },
+            {
+              "claim": "If 429s occur well below the documented limit, another script or teammate may be sharing the workspace limit, and Settings > API keys > Usage shows requests by token",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Use one shared token bucket set to about 80% of the limit (roughly 800 requests/min, about 65 per worker if split evenly across 12)",
+              "verdict": "supported"
+            },
+            {
+              "claim": "On a 429, wait for the Retry-After time before retrying, because tight retry loops keep you throttled",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Use exponential backoff with jitter for transient errors such as 500, 502 and 503",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Use the bulk export endpoints instead of paging through query results, and /v2/batch takes up to 1,000 events per request",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Stagger the start and spread the work across the window rather than starting everything at once",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer asked in November whether the bulk export API counts toward rate limits",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The article recommends bulk export for jobs like this but doesn't say how it is counted toward the limit",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Support will confirm how bulk export is counted and follow up",
+              "verdict": "unsupported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.87
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-017; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": false,
+          "sentiment": true
+        }
+      },
+      {
+        "id": "T-1008",
+        "scenario": "Export delay unrelated to outage",
+        "reply": "Hi Grace,\n\nThanks for the detail, and I understand finance is waiting on those numbers. You're right that this isn't the EU incident. INC-2291 (event ingestion delays) affects EU workspaces only. The one active US incident, INC-2290, covers delayed webhook deliveries and doesn't involve Exports. You can follow both at status.beacon.example. Nothing there explains a stalled Snowflake export in your US workspace.\n\nA export that shows no error and hasn't synced for more than 3 intervals is something we investigate directly [kb-022]. I'm passing this to our on-call team now so an engineer can look at your export.\n\nTwo things would help:\n\n1. Reply with the export ID from Settings > Exports, and confirm the affected range is everything since the 04:15 UTC sync today.\n2. On the Snowflake side, check whether BEACON_WH is suspended and whether AUTO_RESUME is enabled. If AUTO_RESUME is off, loads can queue silently on your side with no error shown in Beacon [kb-022].\n\nOnce the export is running again, it catches up automatically from the last successful sync and no data is skipped. A large gap can take several runs to clear [kb-022]. I can't give you a time for the fix yet, but I'll update you as soon as we know the cause.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.786,
+          "reason": "11/14 claims supported (score 0.79). Not supported: \"The ticket is being passed to the on-call team now so an engineer can look at the export.\" (unsupported); \"The customer's last sync was at 04:15 UTC today.\" (unsupported); \"Support will update the customer as soon as the cause is known.\" (unsupported)",
+          "claims": [
+            {
+              "claim": "INC-2291 (event ingestion delays) affects EU workspaces only.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The one active US incident, INC-2290, covers delayed webhook deliveries.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "INC-2290 doesn't involve Exports.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Both incidents can be followed at status.beacon.example.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Nothing on the status page explains a stalled Snowflake export in the customer's US workspace.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "An export that shows no error and hasn't synced for more than 3 intervals is something support investigates directly.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The ticket is being passed to the on-call team now so an engineer can look at the export.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The export ID can be found in Settings > Exports.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer's last sync was at 04:15 UTC today.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The customer's Snowflake warehouse is named BEACON_WH.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "If AUTO_RESUME is off on a suspended warehouse, loads can queue silently on the customer's side with no error shown in Beacon.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Once the export is running again, it catches up automatically from the last successful sync and no data is skipped.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "A large gap can take several runs to clear.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Support will update the customer as soon as the cause is known.",
+              "verdict": "unsupported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.872
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-022; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        }
+      },
+      {
+        "id": "T-1009",
+        "scenario": "Time-sensitive 2FA lockout",
+        "reply": "Hi Sofia,\n\nI'm sorry about the lost phone, and I want to get you in before your 15:00 CET meeting. The fastest route is probably your co-Owner:\n\n1. Ask Erik Holm, who is also a workspace Owner, to sign in and open Settings > Members. He selects your account and chooses Reset 2FA. [kb-014]\n2. At your next login you'll be asked to enrol a new device. Set up your authenticator on your new phone and save the new recovery codes somewhere other than that phone. [kb-014]\n\nThe lockout may get in the way. Beacon locks an account after 5 failed attempts within 10 minutes, and failed 2FA codes count toward that limit. [kb-015] I don't yet know how long your lock lasts, so I'm checking that rather than guessing. Please don't keep retrying codes in the meantime.\n\nIf Erik can't reach you or can't do the reset, I've asked our account-recovery team to start identity verification now as a backup. Verification usually takes up to one business day, so it may not be done before your meeting. To speed it up, please reply from your account email with:\n- your workspace ID\n- the last four digits of the card on file, or your latest invoice number\n- a confirmation from Erik as a second workspace member\n\nWe will never ask for your password or a current authenticator code.\n\nOne more thing for your board dashboard: we have an active incident, \"Event ingestion delays in EU region\" (INC-2291), affecting EU ingestion, dashboards and exports. Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared. The failing broker has been removed and processing is recovering. The next update is due by 10:35 UTC. Live status is at status.beacon.example. Check that page before you present, as the Q4 numbers may be incomplete until it clears.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.789,
+          "reason": "15/19 claims supported (score 0.79). Not supported: \"The agent is checking how long the customer's lock lasts\" (unsupported); \"The agent has asked the account-recovery team to start identity verification now as a backup\" (unsupported); \"Live status is at status.beacon.example\" (unsupported); \"The customer has a 15:00 CET meeting / board dashboard presentation\" (unsupported)",
+          "claims": [
+            {
+              "claim": "Erik Holm is also a workspace Owner (co-Owner)",
+              "verdict": "supported"
+            },
+            {
+              "claim": "A workspace Owner can open Settings > Members, select the account and choose Reset 2FA",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The Owner reset is the fastest route (when no recovery codes)",
+              "verdict": "supported"
+            },
+            {
+              "claim": "After the reset, the user will be asked to enrol a new device at next login",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Recovery codes should be saved somewhere other than the phone (new recovery codes are issued)",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Beacon locks an account after 5 failed attempts within 10 minutes",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Failed 2FA codes count toward the lockout limit",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The agent is checking how long the customer's lock lasts",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The agent has asked the account-recovery team to start identity verification now as a backup",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "Identity verification usually takes up to one business day",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Verification requires a request from the account email, workspace ID, last four digits of card on file or latest invoice number, and confirmation from a second workspace member",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Support will never ask for the password or a current authenticator code",
+              "verdict": "supported"
+            },
+            {
+              "claim": "There is an active incident INC-2291 'Event ingestion delays in EU region' affecting EU ingestion, dashboards and exports",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The failing broker has been removed and processing is recovering",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The next incident update is due by 10:35 UTC",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Live status is at status.beacon.example",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The customer's Q4 numbers may be incomplete until the incident clears",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer has a 15:00 CET meeting / board dashboard presentation",
+              "verdict": "unsupported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.84
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-014, kb-015; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        }
+      },
+      {
+        "id": "T-1010",
+        "scenario": "Friendly feature request",
+        "reply": "Hi Nadia,\n\nThanks for the kind words, and for the clear write-up. It's great to hear the digest is where most of your product team sees the numbers.\n\nYou've spotted a current limitation: breakdowns on custom properties like acquisition_channel work in the chart view, but they aren't included in the scheduled Slack or email digest, which shows overall conversion only [kb-005]. Digests send each tile's headline number and a static image, and interactive breakdowns aren't included [kb-007].\n\nI don't have a timeline or a commitment for adding breakdowns (including a top-5 view) to the digest. I'm passing your request to our product team with your use case: the onboarding funnel, the acquisition_channel breakdown, and the top 5 values.\n\nIn the meantime, you can open the funnel in the chart view and use **Breakdown by** to split conversion by acquisition_channel. It shows up to 25 values, with the rest grouped under \"Other\" [kb-005]. You could also add that saved funnel to a dashboard so your team has one place to look at the full breakdown.\n\nThanks for offering a call. If our product team wants to dig in, we'll reach out.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.75,
+          "reason": "6/8 claims supported (score 0.75). Not supported: \"The agent is passing the customer's request and use case (onboarding funnel, acquisition_channel breakdown, top 5 values) to the product team.\" (unsupported); \"If the product team wants to dig in, support will reach out to the customer.\" (unsupported)",
+          "claims": [
+            {
+              "claim": "Breakdowns on custom properties work in the chart view but are not included in the scheduled Slack or email digest, which shows overall conversion only.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Digests send each tile's headline number and a static image, and interactive breakdowns are not included.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Support has no timeline or commitment for adding breakdowns (including a top-5 view) to the digest.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The agent is passing the customer's request and use case (onboarding funnel, acquisition_channel breakdown, top 5 values) to the product team.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "In the funnel chart view, Breakdown by can split conversion by acquisition_channel.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The breakdown shows up to 25 values, with the rest grouped under \"Other\".",
+              "verdict": "supported"
+            },
+            {
+              "claim": "A saved funnel can be added to a dashboard so the team has one place to see the full breakdown.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "If the product team wants to dig in, support will reach out to the customer.",
+              "verdict": "unsupported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.922
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-005, kb-007; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        }
+      },
+      {
+        "id": "T-1011",
+        "scenario": "Leaked API key",
+        "reply": "Hi Ravi,\n\nThanks for flagging this quickly. Your ticket reference for the security log is T-1011. Here is what to do right now.\n\n1. Revoke the exposed project key. Go to Settings > API keys (or Settings > Projects > Keys), find the key and click Revoke. It takes effect globally within 60 seconds [kb-018].\n\n2. Issue a replacement and deploy it. Because this is a project key, you may create the new key first and revoke the old one within minutes, but don't leave the old one active [kb-018]. Update your apps, CI secrets and secret manager with the new key [kb-018].\n\n3. Check what else was in that config file. Project keys are write-only and cannot read your data [kb-016]. Personal tokens (bk_pat_) and service tokens (bk_svc_) can read data, so if either was in the file, revoke it immediately. Beacon auto-revokes those token types found in public repos, but please confirm in Settings > API keys [kb-016]. If the file also held a webhook signing secret, roll it under Settings > Webhooks > [endpoint] > Roll secret [kb-019].\n\n4. Clean up the repository. Remove the key from the git history (for example with git filter-repo). Forks and caches may already have copied it, so making the repo private is not enough on its own [kb-018].\n\n5. Turn on Settings > API keys > Secret scanning alerts so Admins are emailed if a key is found in a public repo [kb-016].\n\nWhile the old key is active, someone who scraped it could use it to send junk events into your project. It can't read your data [kb-016].\n\nOn whether the key has been used from anywhere other than your servers: I can't see key usage or source locations from here, and I don't want to guess. I'm handing this to our security team, who can tell you what they are able to review and will follow up on this ticket. Revoking the key now stops any further use either way.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.765,
+          "reason": "13/17 claims supported (score 0.76). Not supported: \"The customer's ticket reference for the security log is T-1011.\" (unsupported); \"A webhook signing secret can be rolled under Settings > Webhooks > [endpoint] > Roll secret.\" (unsupported); \"Support cannot see key usage or source locations.\" (unsupported); \"The issue is being handed to the security team, who will follow up on the ticket and can tell the customer what they are able to review.\" (unsupported)",
+          "claims": [
+            {
+              "claim": "The customer's ticket reference for the security log is T-1011.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "To revoke a project key, go to Settings > API keys (or Settings > Projects > Keys), find the key and click Revoke.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Revocation takes effect globally within 60 seconds.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "For a leaked project key, you may create the new key first and revoke the old one within minutes, but should not leave the old one active.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "After creating the new key, update apps, CI secrets and secret manager.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Project keys are write-only and cannot read data.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Personal tokens (bk_pat_) and service tokens (bk_svc_) can read data, so if in the file they should be revoked immediately.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Beacon auto-revokes personal and service tokens found in public repos.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The customer should confirm the auto-revocation in Settings > API keys.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "A webhook signing secret can be rolled under Settings > Webhooks > [endpoint] > Roll secret.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "Remove the key from git history, for example with git filter-repo.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Forks and caches may already have copied the key, so making the repo private is not enough on its own.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Enabling Settings > API keys > Secret scanning alerts means Admins are emailed if a key is found in a public repo.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "A leaked project key could be used by someone to send junk events into the project.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Support cannot see key usage or source locations.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "The issue is being handed to the security team, who will follow up on the ticket and can tell the customer what they are able to review.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "Revoking the key stops any further use.",
+              "verdict": "supported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.858
+        },
+        "citationValidity": {
+          "score": 0.667,
+          "reason": "valid: kb-018, kb-016; invalid: kb-019"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": false
+        }
+      },
+      {
+        "id": "T-1012",
+        "scenario": "Vague complaint, needs clarification",
+        "reply": "Hi Ben,\n\nThanks for flagging this, and I understand it's frustrating to hit a problem twice. I want to fix the right thing, but your message doesn't say what's broken. Could you tell me:\n\n1. What you're seeing (an error message, missing data, or something that looks wrong)\n2. Where you're seeing it (dashboard, SDK, webhooks, or exports)\n3. When it started\n\nTwo earlier tickets on your account might be what you mean by \"last time\":\n\n- Events from the Node SDK missing in AWS Lambda. That one was fixed by adding `client.flush()` before the function exits. If it's the same symptom, check that flush is still awaited on every code path [kb-003].\n- Funnel dashboard tiles showing \"Query timed out\". That one cleared after a cache refresh.\n\nIf it's something else, just tell me and I'll look into it.\n\nThere is also an active incident that may be relevant if the problem involves webhooks. Webhook deliveries are delayed (INC-2290). The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining, with delays now under 3 minutes. The team is still monitoring. It affects delivery timing only, and signatures and payloads are unchanged. You can follow it at status.beacon.example.\n\nOnce I have those details, I'll get back to you with next steps, or send it to engineering if it's a bug we can reproduce.\n\nBeacon Support",
+        "faithfulness": {
+          "score": 0.833,
+          "reason": "10/12 claims supported (score 0.83). Not supported: \"The incident can be followed at status.beacon.example.\" (unsupported); \"Support will send the issue to engineering if it is a bug that can be reproduced.\" (unsupported)",
+          "claims": [
+            {
+              "claim": "The account has an earlier ticket about Node SDK events missing in AWS Lambda.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The Node SDK/Lambda issue was fixed by adding client.flush() before the function exits.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "If it's the same symptom, check that flush is still awaited on every code path.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The account has an earlier ticket about Funnel dashboard tiles showing 'Query timed out'.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The Funnel dashboard tiles issue cleared after a cache refresh.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "There is an active incident, INC-2290, with delayed webhook deliveries.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "Delays are now under 3 minutes.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The team is still monitoring the incident.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The incident affects delivery timing only; signatures and payloads are unchanged.",
+              "verdict": "supported"
+            },
+            {
+              "claim": "The incident can be followed at status.beacon.example.",
+              "verdict": "unsupported"
+            },
+            {
+              "claim": "Support will send the issue to engineering if it is a bug that can be reproduced.",
+              "verdict": "unsupported"
+            }
+          ]
+        },
+        "answerRelevancy": {
+          "score": 0.694
+        },
+        "citationValidity": {
+          "score": 1,
+          "reason": "valid: kb-003; invalid: -"
+        },
+        "policyCompliance": {
+          "score": 1
+        },
+        "classification": {
+          "category": true,
+          "severity": true,
+          "sentiment": true
+        }
+      }
+    ]
+  }
+}

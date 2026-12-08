@@ -739,5 +739,107 @@
     "inputTokens": 11594,
     "outputTokens": 1836
   },
-  "scores": null
+  "scores": {
+    "faithfulness": {
+      "score": 0.65,
+      "reason": "13/20 claims supported (score 0.65). Not supported: \"The incident start matches when the customer's dashboards went flat.\" (unsupported); \"Live status and every update are available at status.beacon.example.\" (unsupported); \"Support is escalating the ticket to the on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations.\" (unsupported); \"Support is making sure CSM Hannah Okafor knows about the outage.\" (unsupported); \"The customer's request for a named contact and a full explanation, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds directly.\" (unsupported); \"This is the second ingestion incident in a month.\" (contradicted); \"Support cannot name the engineer who will own this.\" (unsupported)",
+      "claims": [
+        {
+          "claim": "The empty dashboards are caused by an active major outage on Beacon's side, not a problem with the customer's workspace or tracking setup.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The relevant incident is INC-2291, \"Event ingestion delays in EU region\".",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The incident started at 07:42 UTC (08:42 CET).",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The incident start matches when the customer's dashboards went flat.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "The incident affects EU event ingestion, dashboards and warehouse exports.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers, and processing throughput is recovering.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The next update is due by 10:35 UTC.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer's data is not lost; events sent during an ingestion delay are accepted and queued for up to 72 hours.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Queued events appear with their original timestamps once processing catches up.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer should not re-send events because that creates duplicates.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer's warehouse exports will catch up automatically.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Live status and every update are available at status.beacon.example.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "Support cannot give a time for full recovery.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Support is escalating the ticket to the on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "Support is making sure CSM Hannah Okafor knows about the outage.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "Hannah Okafor is the customer's Customer Success Manager.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The customer's request for a named contact and a full explanation, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds directly.",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "This is the second ingestion incident in a month.",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "Support cannot name the engineer who will own this.",
+          "verdict": "unsupported"
+        }
+      ]
+    },
+    "answerRelevancy": {
+      "score": 0.864
+    },
+    "citationValidity": {
+      "score": 1,
+      "reason": "valid: kb-030; invalid: -"
+    },
+    "policyCompliance": {
+      "score": 1
+    },
+    "classification": {
+      "category": true,
+      "severity": true,
+      "sentiment": true
+    }
+  }
 }
