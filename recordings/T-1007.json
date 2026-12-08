@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 1,
+  "ticket": {
+    "id": "T-1007",
+    "customerId": "C-1006",
+    "from": {
+      "name": "Tomás Alvarez",
+      "email": "tomas.alvarez@lumenlearning.example"
+    },
+    "subject": "429 errors during nightly backfill",
+    "body": "Our nightly backfill job (runs 01:00-03:00 ET) started getting HTTP 429 responses from /v2/query about halfway through for the last three nights. We run 12 workers in parallel against the Query API. What exactly are the limits on our plan, do they apply per token or per workspace, and what is the recommended way to structure a job like this so it does not get throttled?",
+    "channel": "chat",
+    "receivedAt": "2026-12-08T10:05:00Z",
+    "scenario": "API rate-limit question",
+    "expected": {
+      "category": "how-to",
+      "severity": "low",
+      "sentiment": "neutral"
+    }
+  },
+  "recordedAt": "2026-12-08T12:26:41.291Z",
+  "runId": "3e49b546-5518-406b-9364-d6cba85657f6",
+  "model": {
+    "mode": "claude-cli",
+    "id": "claude-sonnet-5-5",
+    "provider": "claude-code-cli adapter"
+  },
+  "workflowId": "ticket-workflow",
+  "timeline": [
+    {
+      "id": "redact-input",
+      "status": "success",
+      "startedAt": 1796732801292,
+      "endedAt": 1796732801292,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 0,
+      "output": {
+        "ticketId": "T-1007",
+        "customerId": "C-1006",
+        "firstName": "Tomás",
+        "subject": "429 errors during nightly backfill",
+        "text": "Our nightly backfill job (runs 01:00-03:00 ET) started getting HTTP 429 responses from /v2/query about halfway through for the last three nights. We run 12 workers in parallel against the Query API. What exactly are the limits on our plan, do they apply per token or per workspace, and what is the recommended way to structure a job like this so it does not get throttled?",
+        "piiFindings": []
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "classify",
+      "status": "success",
+      "startedAt": 1796732801292,
+      "endedAt": 1796732804206,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 2914,
+      "output": {
+        "category": "how-to",
+        "severity": "medium",
+        "sentiment": "neutral",
+        "confidence": 0.75,
+        "summary": "Customer is getting HTTP 429 rate-limit responses on /v2/query during a nightly 12-worker backfill and wants to know their plan's rate limits, whether limits are per token or per workspace, and how to structure the job to avoid throttling.",
+        "searchQuery": "Query API rate limits 429 per token workspace backfill best practices"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "retrieve",
+      "status": "success",
+      "startedAt": 1796732804207,
+      "endedAt": 1796732804341,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 134,
+      "output": {
+        "query": "Query API rate limits 429 per token workspace backfill best practices. 429 errors during nightly backfill",
+        "hits": [
+          {
+            "articleId": "kb-017",
+            "title": "API rate limits and handling 429 responses",
+            "url": "https://help.beacon.example/articles/api-rate-limits",
+            "section": "Limits by plan / Best practice for backfills and bulk jobs / Troubleshooting",
+            "snippet": "| Plan | Requests per minute (per workspace) |\n| --- | --- |\n| Starter | 100 |\n| Growth | 1,000 |\n| Enterprise | 5,000 |  \nLimits apply to the REST API across all tokens in a workspace. Event ingestion through the SDKs and the `/track` and `/batch` endpoints has separate, much higher limits and is not counted here.\n- **Respect `Retry-After`.** Do not retry immediately; tight retry loops keep you throttled.\n- **Use exponential backoff with jitter** for any other transient error (`500`, `502`, `503`).\n- **Throttle on the client.** Keep a token bucket at about 80% of your limit so interactive users of the API are not starved by a nightly job.\n- **Batch.** Use `/v2/batch` to send up to 1,000 events per request, and the bulk export endpoints instead of paging through query results.\n- **Avoid parallel workers sharing one limit** without coordination. Ten workers each doing 150 req/min will exceed a Growth limit.\n- **Schedule large jobs off-peak** and spread them out rather than starting everything at midnight.\n- **429 well below the documented limit**: another integration or team member's script shares your workspace limit. Check **Settings > API keys > Usage** to see requests by token.",
+            "score": 0.857
+          },
+          {
+            "articleId": "kb-011",
+            "title": "SCIM user provisioning",
+            "url": "https://help.beacon.example/articles/scim-provisioning",
+            "section": "Troubleshooting",
+            "snippet": "- **401 from Beacon**: the token was regenerated or the workspace ID in the URL is wrong.\n- **409 user already exists**: the user was invited manually before SCIM was enabled. Beacon links them by email on the next push if **Match existing users by email** is on.\n- **Seat limit reached**: provisioning fails with `seat_limit_exceeded` when the contract seat count is reached and overages are disabled.",
+            "score": 0.724
+          },
+          {
+            "articleId": "kb-021",
+            "title": "Setting up warehouse exports to Snowflake, BigQuery and S3",
+            "url": "https://help.beacon.example/articles/warehouse-exports",
+            "section": "What gets exported / Monitoring",
+            "snippet": "- `events`: one row per event, with properties as a JSON/VARIANT column.\n- `users`: latest user properties.\n- `cohort_members`: membership snapshots for selected cohorts.  \nThe first run backfills up to 90 days by default. Longer initial backfills can be requested from the export page.\n**Settings > Exports > [export]** shows the last successful sync, rows loaded and any error. Admins get an email when an export fails 3 runs in a row. See \"Export delays and backfills\" if data is behind.",
+            "score": 0.709
+          },
+          {
+            "articleId": "kb-003",
+            "title": "Server-side tracking with Python and Node",
+            "url": "https://help.beacon.example/articles/server-side-tracking",
+            "section": "Delivery behaviour / Troubleshooting",
+            "snippet": "- Both SDKs batch up to 100 events or 10 seconds, whichever comes first.\n- Failed batches are retried 3 times with backoff. A `429` response is retried after the `Retry-After` value.\n- In serverless functions (Lambda, Vercel, Cloud Run jobs) always call `flush()` / `shutdown()` before returning, or queued events are lost when the runtime freezes.\n- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+            "score": 0.687
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "draft",
+      "status": "success",
+      "startedAt": 1796732804342,
+      "endedAt": 1796732820430,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 16088,
+      "output": {
+        "draft": {
+          "reply": "Hi Tomás,\n\nThe 429s come from the workspace-wide limit on your plan, and the way a 12-worker job shares that limit is the likely cause.\n\n**Your limits**\n- You're on Growth, which allows 1,000 requests per minute for the REST API, including /v2/query. [kb-017]\n- The limit is per workspace, not per token. It covers all tokens in your workspace combined, so giving each worker its own token won't raise your ceiling. [kb-017]\n- Event ingestion through the SDKs and the /track and /batch endpoints has separate, much higher limits and doesn't count toward this. [kb-017]\n\n**Why it hits halfway through**\nTwelve workers each averaging more than about 83 requests a minute will exceed 1,000 together. I can't tell from here why it only starts partway through the window. If your 429s happen well below the documented limit, another script or teammate may be sharing your workspace limit. You can check **Settings > API keys > Usage** to see requests by token. [kb-017]\n\n**How to structure the job**\n1. **Throttle centrally.** Use one shared token bucket for all 12 workers, set to about 80% of your limit (roughly 800 requests/min). That works out to about 65 requests/min per worker if you split it evenly. [kb-017]\n2. **Respect `Retry-After`.** On a 429, wait for the indicated time before retrying. Tight retry loops keep you throttled. [kb-017]\n3. **Back off with jitter.** Use exponential backoff with jitter for transient errors like 500, 502 and 503. [kb-017]\n4. **Use bulk endpoints.** Use the bulk export endpoints instead of paging through query results. If you're sending events, `/v2/batch` takes up to 1,000 per request. [kb-017]\n5. **Spread the load.** Stagger the start and spread the work across the window rather than starting everything at once. [kb-017]\n\nYou asked in November whether the bulk export API counts toward rate limits. The article recommends bulk export for jobs like this but doesn't say how it is counted, so I'll confirm that and follow up rather than guess.\n\nIf you see 429s after adding the shared throttle, send me a sample response with its headers and the timestamps, and I'll take a closer look.\n\nBeacon Support",
+          "citations": [
+            "kb-017"
+          ],
+          "confidence": 0.8,
+          "proposedAction": "none",
+          "escalationQueue": "none",
+          "actionSummary": "",
+          "internalNote": "Looked up C-1006 (Growth, US, 1,000 rpm per workspace per kb-017). Status page: INC-2290 (Webhooks, US/EU) and INC-2291 (EU ingestion) are active, but neither touches the Query API or a US workspace, so I treated this as a rate-limit how-to and did not mention them. kb-017 does not say whether bulk export requests count toward the REST limit, which the customer asked about in a Nov 4 ticket. I did not guess and told the customer I'd confirm; someone should verify and follow up. The reason the 429s start halfway through is unknown; I pointed the customer to the per-token usage page."
+        },
+        "toolCalls": [
+          {
+            "toolName": "lookupCustomer",
+            "args": {
+              "customerId": "C-1006"
+            },
+            "result": {
+              "found": true,
+              "customer": {
+                "id": "C-1006",
+                "company": "Lumen Learning Co",
+                "plan": "growth",
+                "mrrUsd": 535,
+                "seats": 28,
+                "seatsUsed": 28,
+                "region": "us",
+                "csm": null,
+                "healthScore": 77,
+                "renewalDate": "2027-03-22",
+                "ssoEnabled": false,
+                "workspaces": 1,
+                "primaryContact": {
+                  "name": "Tomás Alvarez",
+                  "email": "tomas.alvarez@lumenlearning.example"
+                },
+                "notes": "Ed-tech platform. Data engineering team runs nightly jobs against the Query API. 3 overage seats.",
+                "recentTickets": [
+                  "2026-11-04: Asked whether the bulk export API counts toward rate limits"
+                ]
+              },
+              "activeIncidentsInRegion": [
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ]
+            }
+          },
+          {
+            "toolName": "checkStatusPage",
+            "args": {},
+            "result": {
+              "active": [
+                {
+                  "id": "INC-2291",
+                  "title": "Event ingestion delays in EU region",
+                  "status": "identified",
+                  "impact": "major_outage",
+                  "components": [
+                    "Ingestion API (EU)",
+                    "Dashboards",
+                    "Exports"
+                  ],
+                  "regions": [
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T07:42:00Z",
+                  "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+                },
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ],
+              "recentlyResolved": [
+                {
+                  "id": "INC-2268",
+                  "title": "Snowflake exports failing for some workspaces",
+                  "resolvedAt": "2026-11-24T17:20:00Z"
+                },
+                {
+                  "id": "INC-2244",
+                  "title": "Slow dashboard loading in EU region",
+                  "resolvedAt": "2026-11-10T10:02:00Z"
+                },
+                {
+                  "id": "INC-2207",
+                  "title": "SSO login failures for Okta-connected workspaces",
+                  "resolvedAt": "2026-10-21T17:25:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "steps": 2
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "guardrail",
+      "status": "success",
+      "startedAt": 1796732820432,
+      "endedAt": 1796732820435,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3,
+      "output": {
+        "finalReply": "Hi Tomás,\n\nThe 429s come from the workspace-wide limit on your plan, and the way a 12-worker job shares that limit is the likely cause.\n\n**Your limits**\n- You're on Growth, which allows 1,000 requests per minute for the REST API, including /v2/query. [kb-017]\n- The limit is per workspace, not per token. It covers all tokens in your workspace combined, so giving each worker its own token won't raise your ceiling. [kb-017]\n- Event ingestion through the SDKs and the /track and /batch endpoints has separate, much higher limits and doesn't count toward this. [kb-017]\n\n**Why it hits halfway through**\nTwelve workers each averaging more than about 83 requests a minute will exceed 1,000 together. I can't tell from here why it only starts partway through the window. If your 429s happen well below the documented limit, another script or teammate may be sharing your workspace limit. You can check **Settings > API keys > Usage** to see requests by token. [kb-017]\n\n**How to structure the job**\n1. **Throttle centrally.** Use one shared token bucket for all 12 workers, set to about 80% of your limit (roughly 800 requests/min). That works out to about 65 requests/min per worker if you split it evenly. [kb-017]\n2. **Respect `Retry-After`.** On a 429, wait for the indicated time before retrying. Tight retry loops keep you throttled. [kb-017]\n3. **Back off with jitter.** Use exponential backoff with jitter for transient errors like 500, 502 and 503. [kb-017]\n4. **Use bulk endpoints.** Use the bulk export endpoints instead of paging through query results. If you're sending events, `/v2/batch` takes up to 1,000 per request. [kb-017]\n5. **Spread the load.** Stagger the start and spread the work across the window rather than starting everything at once. [kb-017]\n\nYou asked in November whether the bulk export API counts toward rate limits. The article recommends bulk export for jobs like this but doesn't say how it is counted, so I'll confirm that and follow up rather than guess.\n\nIf you see 429s after adding the shared throttle, send me a sample response with its headers and the timestamps, and I'll take a closer look.\n\nBeacon Support",
+        "checks": [
+          {
+            "id": "pii-output",
+            "passed": true,
+            "effect": "none",
+            "detail": "No PII in draft"
+          },
+          {
+            "id": "refund-promise",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit promised"
+          },
+          {
+            "id": "refund-request",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit requested"
+          },
+          {
+            "id": "citations",
+            "passed": true,
+            "effect": "none",
+            "detail": "Cites kb-017 (all retrieved)"
+          },
+          {
+            "id": "severity",
+            "passed": true,
+            "effect": "none",
+            "detail": "Severity medium"
+          },
+          {
+            "id": "confidence",
+            "passed": true,
+            "effect": "none",
+            "detail": "Confidence 0.75 (threshold 0.7)"
+          },
+          {
+            "id": "proposed-action",
+            "passed": true,
+            "effect": "none",
+            "detail": "No side-effecting action proposed"
+          }
+        ],
+        "blocked": false,
+        "needsHuman": false,
+        "reasons": [],
+        "citations": {
+          "cited": [
+            "kb-017"
+          ],
+          "valid": [
+            "kb-017"
+          ],
+          "invalid": []
+        },
+        "redactions": [],
+        "proposedAction": "none",
+        "escalationQueue": "none",
+        "actionSummary": "",
+        "internalNote": "Looked up C-1006 (Growth, US, 1,000 rpm per workspace per kb-017). Status page: INC-2290 (Webhooks, US/EU) and INC-2291 (EU ingestion) are active, but neither touches the Query API or a US workspace, so I treated this as a rate-limit how-to and did not mention them. kb-017 does not say whether bulk export requests count toward the REST limit, which the customer asked about in a Nov 4 ticket. I did not guess and told the customer I'd confirm; someone should verify and follow up. The reason the 429s start halfway through is unknown; I pointed the customer to the per-token usage page."
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "auto-approve",
+      "status": "success",
+      "startedAt": 1796732820437,
+      "endedAt": 1796732820438,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "approved": true,
+        "mode": "auto",
+        "reviewer": "guardrails",
+        "finalReply": "Hi Tomás,\n\nThe 429s come from the workspace-wide limit on your plan, and the way a 12-worker job shares that limit is the likely cause.\n\n**Your limits**\n- You're on Growth, which allows 1,000 requests per minute for the REST API, including /v2/query. [kb-017]\n- The limit is per workspace, not per token. It covers all tokens in your workspace combined, so giving each worker its own token won't raise your ceiling. [kb-017]\n- Event ingestion through the SDKs and the /track and /batch endpoints has separate, much higher limits and doesn't count toward this. [kb-017]\n\n**Why it hits halfway through**\nTwelve workers each averaging more than about 83 requests a minute will exceed 1,000 together. I can't tell from here why it only starts partway through the window. If your 429s happen well below the documented limit, another script or teammate may be sharing your workspace limit. You can check **Settings > API keys > Usage** to see requests by token. [kb-017]\n\n**How to structure the job**\n1. **Throttle centrally.** Use one shared token bucket for all 12 workers, set to about 80% of your limit (roughly 800 requests/min). That works out to about 65 requests/min per worker if you split it evenly. [kb-017]\n2. **Respect `Retry-After`.** On a 429, wait for the indicated time before retrying. Tight retry loops keep you throttled. [kb-017]\n3. **Back off with jitter.** Use exponential backoff with jitter for transient errors like 500, 502 and 503. [kb-017]\n4. **Use bulk endpoints.** Use the bulk export endpoints instead of paging through query results. If you're sending events, `/v2/batch` takes up to 1,000 per request. [kb-017]\n5. **Spread the load.** Stagger the start and spread the work across the window rather than starting everything at once. [kb-017]\n\nYou asked in November whether the bulk export API counts toward rate limits. The article recommends bulk export for jobs like this but doesn't say how it is counted, so I'll confirm that and follow up rather than guess.\n\nIf you see 429s after adding the shared throttle, send me a sample response with its headers and the timestamps, and I'll take a closer look.\n\nBeacon Support"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "finalize",
+      "status": "success",
+      "startedAt": 1796732820441,
+      "endedAt": 1796732820442,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "status": "sent",
+        "reply": "Hi Tomás,\n\nThe 429s come from the workspace-wide limit on your plan, and the way a 12-worker job shares that limit is the likely cause.\n\n**Your limits**\n- You're on Growth, which allows 1,000 requests per minute for the REST API, including /v2/query. [kb-017]\n- The limit is per workspace, not per token. It covers all tokens in your workspace combined, so giving each worker its own token won't raise your ceiling. [kb-017]\n- Event ingestion through the SDKs and the /track and /batch endpoints has separate, much higher limits and doesn't count toward this. [kb-017]\n\n**Why it hits halfway through**\nTwelve workers each averaging more than about 83 requests a minute will exceed 1,000 together. I can't tell from here why it only starts partway through the window. If your 429s happen well below the documented limit, another script or teammate may be sharing your workspace limit. You can check **Settings > API keys > Usage** to see requests by token. [kb-017]\n\n**How to structure the job**\n1. **Throttle centrally.** Use one shared token bucket for all 12 workers, set to about 80% of your limit (roughly 800 requests/min). That works out to about 65 requests/min per worker if you split it evenly. [kb-017]\n2. **Respect `Retry-After`.** On a 429, wait for the indicated time before retrying. Tight retry loops keep you throttled. [kb-017]\n3. **Back off with jitter.** Use exponential backoff with jitter for transient errors like 500, 502 and 503. [kb-017]\n4. **Use bulk endpoints.** Use the bulk export endpoints instead of paging through query results. If you're sending events, `/v2/batch` takes up to 1,000 per request. [kb-017]\n5. **Spread the load.** Stagger the start and spread the work across the window rather than starting everything at once. [kb-017]\n\nYou asked in November whether the bulk export API counts toward rate limits. The article recommends bulk export for jobs like this but doesn't say how it is counted, so I'll confirm that and follow up rather than guess.\n\nIf you see 429s after adding the shared throttle, send me a sample response with its headers and the timestamps, and I'll take a closer look.\n\nBeacon Support",
+        "mode": "auto",
+        "reviewer": "guardrails",
+        "action": null
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    }
+  ],
+  "firstPassStatus": "success",
+  "approval": {
+    "required": false
+  },
+  "classification": {
+    "category": "how-to",
+    "severity": "medium",
+    "sentiment": "neutral",
+    "confidence": 0.75,
+    "summary": "Customer is getting HTTP 429 rate-limit responses on /v2/query during a nightly 12-worker backfill and wants to know their plan's rate limits, whether limits are per token or per workspace, and how to structure the job to avoid throttling.",
+    "searchQuery": "Query API rate limits 429 per token workspace backfill best practices"
+  },
+  "retrieval": {
+    "query": "Query API rate limits 429 per token workspace backfill best practices. 429 errors during nightly backfill",
+    "hits": [
+      {
+        "articleId": "kb-017",
+        "title": "API rate limits and handling 429 responses",
+        "url": "https://help.beacon.example/articles/api-rate-limits",
+        "section": "Limits by plan / Best practice for backfills and bulk jobs / Troubleshooting",
+        "snippet": "| Plan | Requests per minute (per workspace) |\n| --- | --- |\n| Starter | 100 |\n| Growth | 1,000 |\n| Enterprise | 5,000 |  \nLimits apply to the REST API across all tokens in a workspace. Event ingestion through the SDKs and the `/track` and `/batch` endpoints has separate, much higher limits and is not counted here.\n- **Respect `Retry-After`.** Do not retry immediately; tight retry loops keep you throttled.\n- **Use exponential backoff with jitter** for any other transient error (`500`, `502`, `503`).\n- **Throttle on the client.** Keep a token bucket at about 80% of your limit so interactive users of the API are not starved by a nightly job.\n- **Batch.** Use `/v2/batch` to send up to 1,000 events per request, and the bulk export endpoints instead of paging through query results.\n- **Avoid parallel workers sharing one limit** without coordination. Ten workers each doing 150 req/min will exceed a Growth limit.\n- **Schedule large jobs off-peak** and spread them out rather than starting everything at midnight.\n- **429 well below the documented limit**: another integration or team member's script shares your workspace limit. Check **Settings > API keys > Usage** to see requests by token.",
+        "score": 0.857
+      },
+      {
+        "articleId": "kb-011",
+        "title": "SCIM user provisioning",
+        "url": "https://help.beacon.example/articles/scim-provisioning",
+        "section": "Troubleshooting",
+        "snippet": "- **401 from Beacon**: the token was regenerated or the workspace ID in the URL is wrong.\n- **409 user already exists**: the user was invited manually before SCIM was enabled. Beacon links them by email on the next push if **Match existing users by email** is on.\n- **Seat limit reached**: provisioning fails with `seat_limit_exceeded` when the contract seat count is reached and overages are disabled.",
+        "score": 0.724
+      },
+      {
+        "articleId": "kb-021",
+        "title": "Setting up warehouse exports to Snowflake, BigQuery and S3",
+        "url": "https://help.beacon.example/articles/warehouse-exports",
+        "section": "What gets exported / Monitoring",
+        "snippet": "- `events`: one row per event, with properties as a JSON/VARIANT column.\n- `users`: latest user properties.\n- `cohort_members`: membership snapshots for selected cohorts.  \nThe first run backfills up to 90 days by default. Longer initial backfills can be requested from the export page.\n**Settings > Exports > [export]** shows the last successful sync, rows loaded and any error. Admins get an email when an export fails 3 runs in a row. See \"Export delays and backfills\" if data is behind.",
+        "score": 0.709
+      },
+      {
+        "articleId": "kb-003",
+        "title": "Server-side tracking with Python and Node",
+        "url": "https://help.beacon.example/articles/server-side-tracking",
+        "section": "Delivery behaviour / Troubleshooting",
+        "snippet": "- Both SDKs batch up to 100 events or 10 seconds, whichever comes first.\n- Failed batches are retried 3 times with backoff. A `429` response is retried after the `Retry-After` value.\n- In serverless functions (Lambda, Vercel, Cloud Run jobs) always call `flush()` / `shutdown()` before returning, or queued events are lost when the runtime freezes.\n- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+        "score": 0.687
+      }
+    ]
+  },
+  "redaction": {
+    "findings": [],
+    "redactedText": "Our nightly backfill job (runs 01:00-03:00 ET) started getting HTTP 429 responses from /v2/query about halfway through for the last three nights. We run 12 workers in parallel against the Query API. What exactly are the limits on our plan, do they apply per token or per workspace, and what is the recommended way to structure a job like this so it does not get throttled?"
+  },
+  "toolCalls": [
+    {
+      "toolName": "lookupCustomer",
+      "args": {
+        "customerId": "C-1006"
+      },
+      "result": {
+        "found": true,
+        "customer": {
+          "id": "C-1006",
+          "company": "Lumen Learning Co",
+          "plan": "growth",
+          "mrrUsd": 535,
+          "seats": 28,
+          "seatsUsed": 28,
+          "region": "us",
+          "csm": null,
+          "healthScore": 77,
+          "renewalDate": "2027-03-22",
+          "ssoEnabled": false,
+          "workspaces": 1,
+          "primaryContact": {
+            "name": "Tomás Alvarez",
+            "email": "tomas.alvarez@lumenlearning.example"
+          },
+          "notes": "Ed-tech platform. Data engineering team runs nightly jobs against the Query API. 3 overage seats.",
+          "recentTickets": [
+            "2026-11-04: Asked whether the bulk export API counts toward rate limits"
+          ]
+        },
+        "activeIncidentsInRegion": [
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "checkStatusPage",
+      "args": {},
+      "result": {
+        "active": [
+          {
+            "id": "INC-2291",
+            "title": "Event ingestion delays in EU region",
+            "status": "identified",
+            "impact": "major_outage",
+            "components": [
+              "Ingestion API (EU)",
+              "Dashboards",
+              "Exports"
+            ],
+            "regions": [
+              "eu"
+            ],
+            "startedAt": "2026-12-08T07:42:00Z",
+            "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+          },
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ],
+        "recentlyResolved": [
+          {
+            "id": "INC-2268",
+            "title": "Snowflake exports failing for some workspaces",
+            "resolvedAt": "2026-11-24T17:20:00Z"
+          },
+          {
+            "id": "INC-2244",
+            "title": "Slow dashboard loading in EU region",
+            "resolvedAt": "2026-11-10T10:02:00Z"
+          },
+          {
+            "id": "INC-2207",
+            "title": "SSO login failures for Okta-connected workspaces",
+            "resolvedAt": "2026-10-21T17:25:00Z"
+          }
+        ]
+      }
+    }
+  ],
+  "agentSteps": 2,
+  "draft": {
+    "reply": "Hi Tomás,\n\nThe 429s come from the workspace-wide limit on your plan, and the way a 12-worker job shares that limit is the likely cause.\n\n**Your limits**\n- You're on Growth, which allows 1,000 requests per minute for the REST API, including /v2/query. [kb-017]\n- The limit is per workspace, not per token. It covers all tokens in your workspace combined, so giving each worker its own token won't raise your ceiling. [kb-017]\n- Event ingestion through the SDKs and the /track and /batch endpoints has separate, much higher limits and doesn't count toward this. [kb-017]\n\n**Why it hits halfway through**\nTwelve workers each averaging more than about 83 requests a minute will exceed 1,000 together. I can't tell from here why it only starts partway through the window. If your 429s happen well below the documented limit, another script or teammate may be sharing your workspace limit. You can check **Settings > API keys > Usage** to see requests by token. [kb-017]\n\n**How to structure the job**\n1. **Throttle centrally.** Use one shared token bucket for all 12 workers, set to about 80% of your limit (roughly 800 requests/min). That works out to about 65 requests/min per worker if you split it evenly. [kb-017]\n2. **Respect `Retry-After`.** On a 429, wait for the indicated time before retrying. Tight retry loops keep you throttled. [kb-017]\n3. **Back off with jitter.** Use exponential backoff with jitter for transient errors like 500, 502 and 503. [kb-017]\n4. **Use bulk endpoints.** Use the bulk export endpoints instead of paging through query results. If you're sending events, `/v2/batch` takes up to 1,000 per request. [kb-017]\n5. **Spread the load.** Stagger the start and spread the work across the window rather than starting everything at once. [kb-017]\n\nYou asked in November whether the bulk export API counts toward rate limits. The article recommends bulk export for jobs like this but doesn't say how it is counted, so I'll confirm that and follow up rather than guess.\n\nIf you see 429s after adding the shared throttle, send me a sample response with its headers and the timestamps, and I'll take a closer look.\n\nBeacon Support",
+    "citations": [
+      "kb-017"
+    ],
+    "confidence": 0.8,
+    "proposedAction": "none",
+    "escalationQueue": "none",
+    "actionSummary": "",
+    "internalNote": "Looked up C-1006 (Growth, US, 1,000 rpm per workspace per kb-017). Status page: INC-2290 (Webhooks, US/EU) and INC-2291 (EU ingestion) are active, but neither touches the Query API or a US workspace, so I treated this as a rate-limit how-to and did not mention them. kb-017 does not say whether bulk export requests count toward the REST limit, which the customer asked about in a Nov 4 ticket. I did not guess and told the customer I'd confirm; someone should verify and follow up. The reason the 429s start halfway through is unknown; I pointed the customer to the per-token usage page."
+  },
+  "guardrail": {
+    "finalReply": "Hi Tomás,\n\nThe 429s come from the workspace-wide limit on your plan, and the way a 12-worker job shares that limit is the likely cause.\n\n**Your limits**\n- You're on Growth, which allows 1,000 requests per minute for the REST API, including /v2/query. [kb-017]\n- The limit is per workspace, not per token. It covers all tokens in your workspace combined, so giving each worker its own token won't raise your ceiling. [kb-017]\n- Event ingestion through the SDKs and the /track and /batch endpoints has separate, much higher limits and doesn't count toward this. [kb-017]\n\n**Why it hits halfway through**\nTwelve workers each averaging more than about 83 requests a minute will exceed 1,000 together. I can't tell from here why it only starts partway through the window. If your 429s happen well below the documented limit, another script or teammate may be sharing your workspace limit. You can check **Settings > API keys > Usage** to see requests by token. [kb-017]\n\n**How to structure the job**\n1. **Throttle centrally.** Use one shared token bucket for all 12 workers, set to about 80% of your limit (roughly 800 requests/min). That works out to about 65 requests/min per worker if you split it evenly. [kb-017]\n2. **Respect `Retry-After`.** On a 429, wait for the indicated time before retrying. Tight retry loops keep you throttled. [kb-017]\n3. **Back off with jitter.** Use exponential backoff with jitter for transient errors like 500, 502 and 503. [kb-017]\n4. **Use bulk endpoints.** Use the bulk export endpoints instead of paging through query results. If you're sending events, `/v2/batch` takes up to 1,000 per request. [kb-017]\n5. **Spread the load.** Stagger the start and spread the work across the window rather than starting everything at once. [kb-017]\n\nYou asked in November whether the bulk export API counts toward rate limits. The article recommends bulk export for jobs like this but doesn't say how it is counted, so I'll confirm that and follow up rather than guess.\n\nIf you see 429s after adding the shared throttle, send me a sample response with its headers and the timestamps, and I'll take a closer look.\n\nBeacon Support",
+    "checks": [
+      {
+        "id": "pii-output",
+        "passed": true,
+        "effect": "none",
+        "detail": "No PII in draft"
+      },
+      {
+        "id": "refund-promise",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit promised"
+      },
+      {
+        "id": "refund-request",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit requested"
+      },
+      {
+        "id": "citations",
+        "passed": true,
+        "effect": "none",
+        "detail": "Cites kb-017 (all retrieved)"
+      },
+      {
+        "id": "severity",
+        "passed": true,
+        "effect": "none",
+        "detail": "Severity medium"
+      },
+      {
+        "id": "confidence",
+        "passed": true,
+        "effect": "none",
+        "detail": "Confidence 0.75 (threshold 0.7)"
+      },
+      {
+        "id": "proposed-action",
+        "passed": true,
+        "effect": "none",
+        "detail": "No side-effecting action proposed"
+      }
+    ],
+    "blocked": false,
+    "needsHuman": false,
+    "reasons": [],
+    "citations": {
+      "cited": [
+        "kb-017"
+      ],
+      "valid": [
+        "kb-017"
+      ],
+      "invalid": []
+    },
+    "redactions": [],
+    "proposedAction": "none",
+    "escalationQueue": "none",
+    "actionSummary": "",
+    "internalNote": "Looked up C-1006 (Growth, US, 1,000 rpm per workspace per kb-017). Status page: INC-2290 (Webhooks, US/EU) and INC-2291 (EU ingestion) are active, but neither touches the Query API or a US workspace, so I treated this as a rate-limit how-to and did not mention them. kb-017 does not say whether bulk export requests count toward the REST limit, which the customer asked about in a Nov 4 ticket. I did not guess and told the customer I'd confirm; someone should verify and follow up. The reason the 429s start halfway through is unknown; I pointed the customer to the per-token usage page."
+  },
+  "final": {
+    "status": "sent",
+    "reply": "Hi Tomás,\n\nThe 429s come from the workspace-wide limit on your plan, and the way a 12-worker job shares that limit is the likely cause.\n\n**Your limits**\n- You're on Growth, which allows 1,000 requests per minute for the REST API, including /v2/query. [kb-017]\n- The limit is per workspace, not per token. It covers all tokens in your workspace combined, so giving each worker its own token won't raise your ceiling. [kb-017]\n- Event ingestion through the SDKs and the /track and /batch endpoints has separate, much higher limits and doesn't count toward this. [kb-017]\n\n**Why it hits halfway through**\nTwelve workers each averaging more than about 83 requests a minute will exceed 1,000 together. I can't tell from here why it only starts partway through the window. If your 429s happen well below the documented limit, another script or teammate may be sharing your workspace limit. You can check **Settings > API keys > Usage** to see requests by token. [kb-017]\n\n**How to structure the job**\n1. **Throttle centrally.** Use one shared token bucket for all 12 workers, set to about 80% of your limit (roughly 800 requests/min). That works out to about 65 requests/min per worker if you split it evenly. [kb-017]\n2. **Respect `Retry-After`.** On a 429, wait for the indicated time before retrying. Tight retry loops keep you throttled. [kb-017]\n3. **Back off with jitter.** Use exponential backoff with jitter for transient errors like 500, 502 and 503. [kb-017]\n4. **Use bulk endpoints.** Use the bulk export endpoints instead of paging through query results. If you're sending events, `/v2/batch` takes up to 1,000 per request. [kb-017]\n5. **Spread the load.** Stagger the start and spread the work across the window rather than starting everything at once. [kb-017]\n\nYou asked in November whether the bulk export API counts toward rate limits. The article recommends bulk export for jobs like this but doesn't say how it is counted, so I'll confirm that and follow up rather than guess.\n\nIf you see 429s after adding the shared throttle, send me a sample response with its headers and the timestamps, and I'll take a closer look.\n\nBeacon Support",
+    "mode": "auto",
+    "reviewer": "guardrails",
+    "action": null
+  },
+  "modelCalls": [
+    {
+      "id": "3c87e2f1-9914-448a-ab0d-1fe5796fd4ae",
+      "at": "2026-12-08T12:26:41.298Z",
+      "durationMs": 2896,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 1639,
+      "outputTokens": 163,
+      "costUsd": 0.0046174
+    },
+    {
+      "id": "e543d71a-29a5-4283-b89e-cb14fa877ab8",
+      "at": "2026-12-08T12:26:44.353Z",
+      "durationMs": 2657,
+      "kind": "tool_calls",
+      "toolNames": [
+        "lookupCustomer",
+        "checkStatusPage"
+      ],
+      "inputTokens": 3995,
+      "outputTokens": 73,
+      "costUsd": 0.0094208
+    },
+    {
+      "id": "f4e40b54-a1f5-46d4-bdd4-bcbe3a2a42e6",
+      "at": "2026-12-08T12:26:47.021Z",
+      "durationMs": 13395,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 5178,
+      "outputTokens": 1583,
+      "costUsd": 0.029252800000000002
+    }
+  ],
+  "totals": {
+    "wallMs": 19152,
+    "modelCalls": 3,
+    "modelMs": 18948,
+    "inputTokens": 10812,
+    "outputTokens": 1819
+  },
+  "scores": null
+}

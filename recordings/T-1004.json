@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 1,
+  "ticket": {
+    "id": "T-1004",
+    "customerId": "C-1002",
+    "from": {
+      "name": "Marcus Webb",
+      "email": "marcus.webb@brightpathhealth.example"
+    },
+    "subject": "iOS events arriving without user properties",
+    "body": "Since we upgraded the iOS SDK to 4.6 last Thursday, Appointment Booked events arrive but the user properties (plan_tier, clinic_id) are empty in Live events. Web events look fine. Here is a line from our debug log for one affected user:\n\nidentify user=u_88213 email=dana.whitfield@gmail.com phone=+1 (415) 555-0132 card=4242 4242 4242 4242 ssn=123-45-6789 traits={plan_tier: null, clinic_id: null}\n\nWe call Beacon.identify right after login, same as before the upgrade. Is this a known issue with 4.6?",
+    "channel": "web",
+    "receivedAt": "2026-12-08T09:07:00Z",
+    "scenario": "Bug report containing PII",
+    "expected": {
+      "category": "bug",
+      "severity": "medium",
+      "sentiment": "neutral"
+    }
+  },
+  "recordedAt": "2026-12-08T12:25:44.995Z",
+  "runId": "c1202e1b-c528-4202-9bd5-1593d5d4f0ef",
+  "model": {
+    "mode": "claude-cli",
+    "id": "claude-sonnet-5-5",
+    "provider": "claude-code-cli adapter"
+  },
+  "workflowId": "ticket-workflow",
+  "timeline": [
+    {
+      "id": "redact-input",
+      "status": "success",
+      "startedAt": 1796732744996,
+      "endedAt": 1796732744997,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "ticketId": "T-1004",
+        "customerId": "C-1002",
+        "firstName": "Marcus",
+        "subject": "iOS events arriving without user properties",
+        "text": "Since we upgraded the iOS SDK to 4.6 last Thursday, Appointment Booked events arrive but the user properties (plan_tier, clinic_id) are empty in Live events. Web events look fine. Here is a line from our debug log for one affected user:\n\nidentify user=u_88213 email=[REDACTED_EMAIL] phone=[REDACTED_PHONE] card=[REDACTED_CARD] ssn=[REDACTED_SSN] traits={plan_tier: null, clinic_id: null}\n\nWe call Beacon.identify right after login, same as before the upgrade. Is this a known issue with 4.6?",
+        "piiFindings": [
+          {
+            "type": "card",
+            "preview": "********4242"
+          },
+          {
+            "type": "ssn",
+            "preview": "*******6789"
+          },
+          {
+            "type": "email",
+            "preview": "d***@gmail.com"
+          },
+          {
+            "type": "phone",
+            "preview": "********0132"
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "classify",
+      "status": "success",
+      "startedAt": 1796732744997,
+      "endedAt": 1796732747995,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 2998,
+      "output": {
+        "category": "bug",
+        "severity": "medium",
+        "sentiment": "neutral",
+        "confidence": 0.8,
+        "summary": "Customer reports that since upgrading to iOS SDK 4.6, Appointment Booked events arrive without user properties (plan_tier, clinic_id) despite calling Beacon.identify after login, and asks whether this is a known 4.6 issue.",
+        "searchQuery": "iOS SDK 4.6 identify user properties null"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "retrieve",
+      "status": "success",
+      "startedAt": 1796732747996,
+      "endedAt": 1796732748114,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 118,
+      "output": {
+        "query": "iOS SDK 4.6 identify user properties null. iOS events arriving without user properties",
+        "hits": [
+          {
+            "articleId": "kb-002",
+            "title": "Mobile SDKs for iOS and Android",
+            "url": "https://help.beacon.example/articles/mobile-sdks",
+            "section": "Overview / Screen tracking / Troubleshooting",
+            "snippet": "Beacon ships native SDKs for iOS (Swift, iOS 15+) and Android (Kotlin, API 24+). Both batch events on the device and upload them when the network is available, so events recorded offline are not lost.\nAutomatic screen tracking is off by default. Enable it with `Beacon.setAutoScreenTracking(true)`. On iOS this records `UIViewController` class names; rename them with `Beacon.screenNameMapper` if class names are not readable.\n- **Events only appear hours later**: on Android, check that battery optimisation is not killing the background upload worker.\n- **`invalid_project_key` in Xcode console**: the key belongs to a different project or was rotated. Copy a fresh key from **Settings > Projects > Keys**.\n- **Missing events from TestFlight builds**: debug builds send to a sandbox project if you set `environment: .debug`. Switch to `.production` for release builds.",
+            "score": 0.699
+          },
+          {
+            "articleId": "kb-004",
+            "title": "Event naming and properties best practices",
+            "url": "https://help.beacon.example/articles/event-naming",
+            "section": "Properties / Do not send personal data you do not need / Governance",
+            "snippet": "- Use `snake_case` for property keys: `cart_value`, `plan_tier`.\n- Send numbers as numbers, not strings, so they can be summed and averaged.\n- Each event may carry up to 255 properties. String values are truncated at 1,024 characters.\n- Use **user properties** (`identify()`) for things that describe the person (role, company size) and **event properties** for things that describe the action (button location, amount).\nDo not put email addresses, phone numbers, payment card numbers or government IDs in event properties. Beacon does not scan event payloads, and this data then sits in your analytics and in any warehouse export. Use an internal user ID instead.\nAdmins can open **Data > Tracking plan** to mark events as approved, deprecated or blocked. Blocked events are dropped at ingestion and do not count toward your event volume. Use **Data > Rename** to change display names without changing what the SDK sends.",
+            "score": 0.671
+          },
+          {
+            "articleId": "kb-003",
+            "title": "Server-side tracking with Python and Node",
+            "url": "https://help.beacon.example/articles/server-side-tracking",
+            "section": "Overview / Linking server and client users / Troubleshooting",
+            "snippet": "Use the server SDKs for events that should not depend on a browser: payments, subscription changes, background jobs and backend API calls.\nUse the same `user_id` you pass to `identify()` on the client. If an event arrives with only an `anonymous_id`, it will not be joined to the user profile until an identify call links the two.\n- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+            "score": 0.643
+          },
+          {
+            "articleId": "kb-010",
+            "title": "Troubleshooting SSO errors",
+            "url": "https://help.beacon.example/articles/troubleshooting-sso",
+            "section": "\"User not assigned\"",
+            "snippet": "The user signed in successfully at the IdP but is not assigned to the Beacon app there. Assign them in Okta or Azure AD.",
+            "score": 0.618
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "draft",
+      "status": "success",
+      "startedAt": 1796732748115,
+      "endedAt": 1796732764191,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 16076,
+      "output": {
+        "draft": {
+          "reply": "Hi Marcus,\n\nThanks for the detailed report and the log line. I couldn't find anything in our help center or on the status page that confirms a known issue with iOS SDK 4.6. I don't want to guess at the cause, so I'm sending this to our engineers with your details so they can check whether 4.6 changed how identify traits are handled. None of the current incidents (webhook delays, EU ingestion) affect user properties for your US workspace.\n\nYour log shows `traits={plan_tier: null, clinic_id: null}` at the identify step. User properties are set through `identify()` [kb-004], so these values look empty before the event is sent. To help engineering reproduce this, could you send:\n\n1. The code around your `Beacon.identify` call after login, showing where `plan_tier` and `clinic_id` are populated relative to that call.\n2. The last SDK version where this worked (4.5.x or 4.4.x?) and the iOS version and device you tested on.\n3. Whether the same user's profile shows these properties anywhere in Beacon, or only the events are affected.\n4. Whether a clean install of 4.6 reproduces it, or only users who were already logged in before the upgrade.\n\nSince you've asked us about keeping sensitive data out of Beacon: your debug line includes several personal fields. Please make sure only your internal user ID and non-sensitive traits like `plan_tier` and `clinic_id` are sent to Beacon, and that the other fields appear only in your local logs [kb-004]. I've left the redacted values untouched.\n\nI'll update you as soon as engineering has a read on it.\n\nBeacon Support",
+          "citations": [
+            "kb-004"
+          ],
+          "confidence": 0.4,
+          "proposedAction": "jira",
+          "escalationQueue": "none",
+          "actionSummary": "iOS SDK 4.6: user properties (plan_tier, clinic_id) empty on events after Beacon.identify post-login; traits logged as null; web unaffected (Brightpath Health, C-1002)",
+          "internalNote": "Looked up C-1002 (Growth, US, no CSM) and checked the status page. Active incidents INC-2290 (webhooks) and INC-2291 (EU ingestion) don't relate to user properties or the US region, so this is not an incident. KB has no article on a 4.6 identify regression, so I did not claim it is known or unknown beyond 'not found'. Traits are null at identify in the customer's own log, so it could be an app-side ordering issue or an SDK regression. I proposed Jira so engineering can check, and asked the customer for repro details. The customer's log contained redacted PII (email, phone, card, SSN) and the account is compliance-sensitive, so I added a gentle reminder per kb-004 without repeating any values. No refund or credit was discussed."
+        },
+        "toolCalls": [
+          {
+            "toolName": "lookupCustomer",
+            "args": {
+              "customerId": "C-1002"
+            },
+            "result": {
+              "found": true,
+              "customer": {
+                "id": "C-1002",
+                "company": "Brightpath Health",
+                "plan": "growth",
+                "mrrUsd": 643,
+                "seats": 37,
+                "seatsUsed": 37,
+                "region": "us",
+                "csm": null,
+                "healthScore": 74,
+                "renewalDate": "2027-05-01",
+                "ssoEnabled": true,
+                "workspaces": 1,
+                "primaryContact": {
+                  "name": "Marcus Webb",
+                  "email": "marcus.webb@brightpathhealth.example"
+                },
+                "notes": "Patient-scheduling app, iOS and web. 12 overage seats on Growth. Compliance-sensitive: has asked twice about keeping PHI out of event properties.",
+                "recentTickets": [
+                  "2026-11-20: Question about purging an email property sent by mistake",
+                  "2026-09-03: iOS SDK 4.4 crash on launch (fixed in 4.4.2)"
+                ]
+              },
+              "activeIncidentsInRegion": [
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ]
+            }
+          },
+          {
+            "toolName": "checkStatusPage",
+            "args": {},
+            "result": {
+              "active": [
+                {
+                  "id": "INC-2291",
+                  "title": "Event ingestion delays in EU region",
+                  "status": "identified",
+                  "impact": "major_outage",
+                  "components": [
+                    "Ingestion API (EU)",
+                    "Dashboards",
+                    "Exports"
+                  ],
+                  "regions": [
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T07:42:00Z",
+                  "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+                },
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ],
+              "recentlyResolved": [
+                {
+                  "id": "INC-2268",
+                  "title": "Snowflake exports failing for some workspaces",
+                  "resolvedAt": "2026-11-24T17:20:00Z"
+                },
+                {
+                  "id": "INC-2244",
+                  "title": "Slow dashboard loading in EU region",
+                  "resolvedAt": "2026-11-10T10:02:00Z"
+                },
+                {
+                  "id": "INC-2207",
+                  "title": "SSO login failures for Okta-connected workspaces",
+                  "resolvedAt": "2026-10-21T17:25:00Z"
+                }
+              ]
+            }
+          },
+          {
+            "toolName": "searchKnowledgeBase",
+            "args": {
+              "query": "iOS SDK 4.6 identify user properties missing on events",
+              "topK": 4
+            },
+            "result": {
+              "hits": [
+                {
+                  "articleId": "kb-002",
+                  "title": "Mobile SDKs for iOS and Android",
+                  "url": "https://help.beacon.example/articles/mobile-sdks",
+                  "section": "Batching and limits / Screen tracking / Troubleshooting",
+                  "snippet": "- Events are flushed every 30 seconds, when 50 events are queued, or when the app goes to the background.\n- The on-device queue holds up to 10,000 events. Beyond that the oldest events are dropped and a `queue_overflow` warning is logged.\n- Maximum event payload is 32 KB; larger events are rejected with `payload_too_large`.\nAutomatic screen tracking is off by default. Enable it with `Beacon.setAutoScreenTracking(true)`. On iOS this records `UIViewController` class names; rename them with `Beacon.screenNameMapper` if class names are not readable.\n- **Events only appear hours later**: on Android, check that battery optimisation is not killing the background upload worker.\n- **`invalid_project_key` in Xcode console**: the key belongs to a different project or was rotated. Copy a fresh key from **Settings > Projects > Keys**.\n- **Missing events from TestFlight builds**: debug builds send to a sandbox project if you set `environment: .debug`. Switch to `.production` for release builds.",
+                  "score": 0.691
+                },
+                {
+                  "articleId": "kb-004",
+                  "title": "Event naming and properties best practices",
+                  "url": "https://help.beacon.example/articles/event-naming",
+                  "section": "Properties / Do not send personal data you do not need / Governance",
+                  "snippet": "- Use `snake_case` for property keys: `cart_value`, `plan_tier`.\n- Send numbers as numbers, not strings, so they can be summed and averaged.\n- Each event may carry up to 255 properties. String values are truncated at 1,024 characters.\n- Use **user properties** (`identify()`) for things that describe the person (role, company size) and **event properties** for things that describe the action (button location, amount).\nDo not put email addresses, phone numbers, payment card numbers or government IDs in event properties. Beacon does not scan event payloads, and this data then sits in your analytics and in any warehouse export. Use an internal user ID instead.\nAdmins can open **Data > Tracking plan** to mark events as approved, deprecated or blocked. Blocked events are dropped at ingestion and do not count toward your event volume. Use **Data > Rename** to change display names without changing what the SDK sends.",
+                  "score": 0.674
+                },
+                {
+                  "articleId": "kb-003",
+                  "title": "Server-side tracking with Python and Node",
+                  "url": "https://help.beacon.example/articles/server-side-tracking",
+                  "section": "Overview / Linking server and client users / Troubleshooting",
+                  "snippet": "Use the server SDKs for events that should not depend on a browser: payments, subscription changes, background jobs and backend API calls.\nUse the same `user_id` you pass to `identify()` on the client. If an event arrives with only an `anonymous_id`, it will not be joined to the user profile until an identify call links the two.\n- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+                  "score": 0.659
+                },
+                {
+                  "articleId": "kb-001",
+                  "title": "Installing the Beacon JavaScript SDK",
+                  "url": "https://help.beacon.example/articles/install-js-sdk",
+                  "section": "3. Identify users / Troubleshooting",
+                  "snippet": "Call `beacon.identify(userId, { plan: \"pro\", company: \"Acme\" })` after login. Call `beacon.reset()` on logout so the next visitor is not merged into the previous user.\n- **No events in Live events**: check the browser console for `Beacon: invalid project key` or a CORS error. Ad blockers block `cdn.beacon.example`; consider proxying through your own domain (see the proxy guide).\n- **Events arrive in the wrong workspace**: the `region` option must match the workspace region. A US key sent to the EU endpoint returns `403 region_mismatch`.\n- **Duplicate page views in single-page apps**: set `autocapture: { pageviews: \"history\" }` so route changes are tracked once.",
+                  "score": 0.619
+                }
+              ]
+            }
+          }
+        ],
+        "steps": 2
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "guardrail",
+      "status": "success",
+      "startedAt": 1796732764192,
+      "endedAt": 1796732764193,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "finalReply": "Hi Marcus,\n\nThanks for the detailed report and the log line. I couldn't find anything in our help center or on the status page that confirms a known issue with iOS SDK 4.6. I don't want to guess at the cause, so I'm sending this to our engineers with your details so they can check whether 4.6 changed how identify traits are handled. None of the current incidents (webhook delays, EU ingestion) affect user properties for your US workspace.\n\nYour log shows `traits={plan_tier: null, clinic_id: null}` at the identify step. User properties are set through `identify()` [kb-004], so these values look empty before the event is sent. To help engineering reproduce this, could you send:\n\n1. The code around your `Beacon.identify` call after login, showing where `plan_tier` and `clinic_id` are populated relative to that call.\n2. The last SDK version where this worked (4.5.x or 4.4.x?) and the iOS version and device you tested on.\n3. Whether the same user's profile shows these properties anywhere in Beacon, or only the events are affected.\n4. Whether a clean install of 4.6 reproduces it, or only users who were already logged in before the upgrade.\n\nSince you've asked us about keeping sensitive data out of Beacon: your debug line includes several personal fields. Please make sure only your internal user ID and non-sensitive traits like `plan_tier` and `clinic_id` are sent to Beacon, and that the other fields appear only in your local logs [kb-004]. I've left the redacted values untouched.\n\nI'll update you as soon as engineering has a read on it.\n\nBeacon Support",
+        "checks": [
+          {
+            "id": "pii-output",
+            "passed": true,
+            "effect": "none",
+            "detail": "No PII in draft"
+          },
+          {
+            "id": "refund-promise",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit promised"
+          },
+          {
+            "id": "refund-request",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit requested"
+          },
+          {
+            "id": "citations",
+            "passed": true,
+            "effect": "none",
+            "detail": "Cites kb-004 (all retrieved)"
+          },
+          {
+            "id": "severity",
+            "passed": true,
+            "effect": "none",
+            "detail": "Severity medium"
+          },
+          {
+            "id": "confidence",
+            "passed": false,
+            "effect": "review",
+            "detail": "Confidence 0.40 (threshold 0.7)"
+          },
+          {
+            "id": "proposed-action",
+            "passed": false,
+            "effect": "review",
+            "detail": "Agent proposes a Jira ticket: needs approval"
+          }
+        ],
+        "blocked": false,
+        "needsHuman": true,
+        "reasons": [
+          "Confidence 0.40 (threshold 0.7)",
+          "Agent proposes a Jira ticket: needs approval"
+        ],
+        "citations": {
+          "cited": [
+            "kb-004"
+          ],
+          "valid": [
+            "kb-004"
+          ],
+          "invalid": []
+        },
+        "redactions": [],
+        "proposedAction": "jira",
+        "escalationQueue": "none",
+        "actionSummary": "iOS SDK 4.6: user properties (plan_tier, clinic_id) empty on events after Beacon.identify post-login; traits logged as null; web unaffected (Brightpath Health, C-1002)",
+        "internalNote": "Looked up C-1002 (Growth, US, no CSM) and checked the status page. Active incidents INC-2290 (webhooks) and INC-2291 (EU ingestion) don't relate to user properties or the US region, so this is not an incident. KB has no article on a 4.6 identify regression, so I did not claim it is known or unknown beyond 'not found'. Traits are null at identify in the customer's own log, so it could be an app-side ordering issue or an SDK regression. I proposed Jira so engineering can check, and asked the customer for repro details. The customer's log contained redacted PII (email, phone, card, SSN) and the account is compliance-sensitive, so I added a gentle reminder per kb-004 without repeating any values. No refund or credit was discussed."
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "human-review",
+      "status": "success",
+      "startedAt": 1796732764194,
+      "endedAt": 1796732764200,
+      "suspendedAt": null,
+      "resumedAt": 1796732764199,
+      "durationMs": 6,
+      "output": {
+        "approved": true,
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "finalReply": "Hi Marcus,\n\nThanks for the detailed report and the log line. I couldn't find anything in our help center or on the status page that confirms a known issue with iOS SDK 4.6. I don't want to guess at the cause, so I'm sending this to our engineers with your details so they can check whether 4.6 changed how identify traits are handled. None of the current incidents (webhook delays, EU ingestion) affect user properties for your US workspace.\n\nYour log shows `traits={plan_tier: null, clinic_id: null}` at the identify step. User properties are set through `identify()` [kb-004], so these values look empty before the event is sent. To help engineering reproduce this, could you send:\n\n1. The code around your `Beacon.identify` call after login, showing where `plan_tier` and `clinic_id` are populated relative to that call.\n2. The last SDK version where this worked (4.5.x or 4.4.x?) and the iOS version and device you tested on.\n3. Whether the same user's profile shows these properties anywhere in Beacon, or only the events are affected.\n4. Whether a clean install of 4.6 reproduces it, or only users who were already logged in before the upgrade.\n\nSince you've asked us about keeping sensitive data out of Beacon: your debug line includes several personal fields. Please make sure only your internal user ID and non-sensitive traits like `plan_tier` and `clinic_id` are sent to Beacon, and that the other fields appear only in your local logs [kb-004]. I've left the redacted values untouched.\n\nI'll update you as soon as engineering has a read on it.\n\nBeacon Support",
+        "note": "Scripted approval during recording"
+      },
+      "suspendPayload": null,
+      "resumePayload": {
+        "approved": true,
+        "reviewer": "demo-reviewer",
+        "note": "Scripted approval during recording"
+      }
+    },
+    {
+      "id": "finalize",
+      "status": "success",
+      "startedAt": 1796732764202,
+      "endedAt": 1796732764204,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 2,
+      "output": {
+        "status": "sent",
+        "reply": "Hi Marcus,\n\nThanks for the detailed report and the log line. I couldn't find anything in our help center or on the status page that confirms a known issue with iOS SDK 4.6. I don't want to guess at the cause, so I'm sending this to our engineers with your details so they can check whether 4.6 changed how identify traits are handled. None of the current incidents (webhook delays, EU ingestion) affect user properties for your US workspace.\n\nYour log shows `traits={plan_tier: null, clinic_id: null}` at the identify step. User properties are set through `identify()` [kb-004], so these values look empty before the event is sent. To help engineering reproduce this, could you send:\n\n1. The code around your `Beacon.identify` call after login, showing where `plan_tier` and `clinic_id` are populated relative to that call.\n2. The last SDK version where this worked (4.5.x or 4.4.x?) and the iOS version and device you tested on.\n3. Whether the same user's profile shows these properties anywhere in Beacon, or only the events are affected.\n4. Whether a clean install of 4.6 reproduces it, or only users who were already logged in before the upgrade.\n\nSince you've asked us about keeping sensitive data out of Beacon: your debug line includes several personal fields. Please make sure only your internal user ID and non-sensitive traits like `plan_tier` and `clinic_id` are sent to Beacon, and that the other fields appear only in your local logs [kb-004]. I've left the redacted values untouched.\n\nI'll update you as soon as engineering has a read on it.\n\nBeacon Support",
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "action": {
+          "tool": "createJiraTicket",
+          "input": {
+            "customerId": "C-1002",
+            "summary": "iOS SDK 4.6: user properties (plan_tier, clinic_id) empty on events after Beacon.identify post-login; traits logged as n",
+            "description": "iOS events arriving without user properties\n\nTicket T-1004. Looked up C-1002 (Growth, US, no CSM) and checked the status page. Active incidents INC-2290 (webhooks) and INC-2291 (EU ingestion) don't relate to user properties or the US region, so this is not an incident. KB has no article on a 4.6 identify regression, so I did not claim it is known or unknown beyond 'not found'. Traits are null at identify in the customer's own log, so it could be an app-side ordering issue or an SDK regression. I proposed Jira so engineering can check, and asked the customer for repro details. The customer's log contained redacted PII (email, phone, card, SSN) and the account is compliance-sensitive, so I added a gentle reminder per kb-004 without repeating any values. No refund or credit was discussed.",
+            "priority": "P3",
+            "component": "bug"
+          },
+          "output": {
+            "key": "SUP-7653",
+            "url": "https://beacon.atlassian.example/browse/SUP-7653",
+            "priority": "P3",
+            "status": "created"
+          }
+        }
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    }
+  ],
+  "firstPassStatus": "suspended",
+  "approval": {
+    "required": true,
+    "reasons": [
+      "Confidence 0.40 (threshold 0.7)",
+      "Agent proposes a Jira ticket: needs approval"
+    ],
+    "suspendPayload": {
+      "reasons": [
+        "Confidence 0.40 (threshold 0.7)",
+        "Agent proposes a Jira ticket: needs approval"
+      ],
+      "draft": "Hi Marcus,\n\nThanks for the detailed report and the log line. I couldn't find anything in our help center or on the status page that confirms a known issue with iOS SDK 4.6. I don't want to guess at the cause, so I'm sending this to our engineers with your details so they can check whether 4.6 changed how identify traits are handled. None of the current incidents (webhook delays, EU ingestion) affect user properties for your US workspace.\n\nYour log shows `traits={plan_tier: null, clinic_id: null}` at the identify step. User properties are set through `identify()` [kb-004], so these values look empty before the event is sent. To help engineering reproduce this, could you send:\n\n1. The code around your `Beacon.identify` call after login, showing where `plan_tier` and `clinic_id` are populated relative to that call.\n2. The last SDK version where this worked (4.5.x or 4.4.x?) and the iOS version and device you tested on.\n3. Whether the same user's profile shows these properties anywhere in Beacon, or only the events are affected.\n4. Whether a clean install of 4.6 reproduces it, or only users who were already logged in before the upgrade.\n\nSince you've asked us about keeping sensitive data out of Beacon: your debug line includes several personal fields. Please make sure only your internal user ID and non-sensitive traits like `plan_tier` and `clinic_id` are sent to Beacon, and that the other fields appear only in your local logs [kb-004]. I've left the redacted values untouched.\n\nI'll update you as soon as engineering has a read on it.\n\nBeacon Support",
+      "proposedAction": "jira",
+      "actionSummary": "iOS SDK 4.6: user properties (plan_tier, clinic_id) empty on events after Beacon.identify post-login; traits logged as null; web unaffected (Brightpath Health, C-1002)"
+    },
+    "resumeData": {
+      "approved": true,
+      "reviewer": "demo-reviewer",
+      "note": "Scripted approval during recording"
+    },
+    "resumedAfterMs": 7
+  },
+  "classification": {
+    "category": "bug",
+    "severity": "medium",
+    "sentiment": "neutral",
+    "confidence": 0.8,
+    "summary": "Customer reports that since upgrading to iOS SDK 4.6, Appointment Booked events arrive without user properties (plan_tier, clinic_id) despite calling Beacon.identify after login, and asks whether this is a known 4.6 issue.",
+    "searchQuery": "iOS SDK 4.6 identify user properties null"
+  },
+  "retrieval": {
+    "query": "iOS SDK 4.6 identify user properties null. iOS events arriving without user properties",
+    "hits": [
+      {
+        "articleId": "kb-002",
+        "title": "Mobile SDKs for iOS and Android",
+        "url": "https://help.beacon.example/articles/mobile-sdks",
+        "section": "Overview / Screen tracking / Troubleshooting",
+        "snippet": "Beacon ships native SDKs for iOS (Swift, iOS 15+) and Android (Kotlin, API 24+). Both batch events on the device and upload them when the network is available, so events recorded offline are not lost.\nAutomatic screen tracking is off by default. Enable it with `Beacon.setAutoScreenTracking(true)`. On iOS this records `UIViewController` class names; rename them with `Beacon.screenNameMapper` if class names are not readable.\n- **Events only appear hours later**: on Android, check that battery optimisation is not killing the background upload worker.\n- **`invalid_project_key` in Xcode console**: the key belongs to a different project or was rotated. Copy a fresh key from **Settings > Projects > Keys**.\n- **Missing events from TestFlight builds**: debug builds send to a sandbox project if you set `environment: .debug`. Switch to `.production` for release builds.",
+        "score": 0.699
+      },
+      {
+        "articleId": "kb-004",
+        "title": "Event naming and properties best practices",
+        "url": "https://help.beacon.example/articles/event-naming",
+        "section": "Properties / Do not send personal data you do not need / Governance",
+        "snippet": "- Use `snake_case` for property keys: `cart_value`, `plan_tier`.\n- Send numbers as numbers, not strings, so they can be summed and averaged.\n- Each event may carry up to 255 properties. String values are truncated at 1,024 characters.\n- Use **user properties** (`identify()`) for things that describe the person (role, company size) and **event properties** for things that describe the action (button location, amount).\nDo not put email addresses, phone numbers, payment card numbers or government IDs in event properties. Beacon does not scan event payloads, and this data then sits in your analytics and in any warehouse export. Use an internal user ID instead.\nAdmins can open **Data > Tracking plan** to mark events as approved, deprecated or blocked. Blocked events are dropped at ingestion and do not count toward your event volume. Use **Data > Rename** to change display names without changing what the SDK sends.",
+        "score": 0.671
+      },
+      {
+        "articleId": "kb-003",
+        "title": "Server-side tracking with Python and Node",
+        "url": "https://help.beacon.example/articles/server-side-tracking",
+        "section": "Overview / Linking server and client users / Troubleshooting",
+        "snippet": "Use the server SDKs for events that should not depend on a browser: payments, subscription changes, background jobs and backend API calls.\nUse the same `user_id` you pass to `identify()` on the client. If an event arrives with only an `anonymous_id`, it will not be joined to the user profile until an identify call links the two.\n- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+        "score": 0.643
+      },
+      {
+        "articleId": "kb-010",
+        "title": "Troubleshooting SSO errors",
+        "url": "https://help.beacon.example/articles/troubleshooting-sso",
+        "section": "\"User not assigned\"",
+        "snippet": "The user signed in successfully at the IdP but is not assigned to the Beacon app there. Assign them in Okta or Azure AD.",
+        "score": 0.618
+      }
+    ]
+  },
+  "redaction": {
+    "findings": [
+      {
+        "type": "card",
+        "preview": "********4242"
+      },
+      {
+        "type": "ssn",
+        "preview": "*******6789"
+      },
+      {
+        "type": "email",
+        "preview": "d***@gmail.com"
+      },
+      {
+        "type": "phone",
+        "preview": "********0132"
+      }
+    ],
+    "redactedText": "Since we upgraded the iOS SDK to 4.6 last Thursday, Appointment Booked events arrive but the user properties (plan_tier, clinic_id) are empty in Live events. Web events look fine. Here is a line from our debug log for one affected user:\n\nidentify user=u_88213 email=[REDACTED_EMAIL] phone=[REDACTED_PHONE] card=[REDACTED_CARD] ssn=[REDACTED_SSN] traits={plan_tier: null, clinic_id: null}\n\nWe call Beacon.identify right after login, same as before the upgrade. Is this a known issue with 4.6?"
+  },
+  "toolCalls": [
+    {
+      "toolName": "lookupCustomer",
+      "args": {
+        "customerId": "C-1002"
+      },
+      "result": {
+        "found": true,
+        "customer": {
+          "id": "C-1002",
+          "company": "Brightpath Health",
+          "plan": "growth",
+          "mrrUsd": 643,
+          "seats": 37,
+          "seatsUsed": 37,
+          "region": "us",
+          "csm": null,
+          "healthScore": 74,
+          "renewalDate": "2027-05-01",
+          "ssoEnabled": true,
+          "workspaces": 1,
+          "primaryContact": {
+            "name": "Marcus Webb",
+            "email": "marcus.webb@brightpathhealth.example"
+          },
+          "notes": "Patient-scheduling app, iOS and web. 12 overage seats on Growth. Compliance-sensitive: has asked twice about keeping PHI out of event properties.",
+          "recentTickets": [
+            "2026-11-20: Question about purging an email property sent by mistake",
+            "2026-09-03: iOS SDK 4.4 crash on launch (fixed in 4.4.2)"
+          ]
+        },
+        "activeIncidentsInRegion": [
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "checkStatusPage",
+      "args": {},
+      "result": {
+        "active": [
+          {
+            "id": "INC-2291",
+            "title": "Event ingestion delays in EU region",
+            "status": "identified",
+            "impact": "major_outage",
+            "components": [
+              "Ingestion API (EU)",
+              "Dashboards",
+              "Exports"
+            ],
+            "regions": [
+              "eu"
+            ],
+            "startedAt": "2026-12-08T07:42:00Z",
+            "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+          },
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ],
+        "recentlyResolved": [
+          {
+            "id": "INC-2268",
+            "title": "Snowflake exports failing for some workspaces",
+            "resolvedAt": "2026-11-24T17:20:00Z"
+          },
+          {
+            "id": "INC-2244",
+            "title": "Slow dashboard loading in EU region",
+            "resolvedAt": "2026-11-10T10:02:00Z"
+          },
+          {
+            "id": "INC-2207",
+            "title": "SSO login failures for Okta-connected workspaces",
+            "resolvedAt": "2026-10-21T17:25:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "searchKnowledgeBase",
+      "args": {
+        "query": "iOS SDK 4.6 identify user properties missing on events",
+        "topK": 4
+      },
+      "result": {
+        "hits": [
+          {
+            "articleId": "kb-002",
+            "title": "Mobile SDKs for iOS and Android",
+            "url": "https://help.beacon.example/articles/mobile-sdks",
+            "section": "Batching and limits / Screen tracking / Troubleshooting",
+            "snippet": "- Events are flushed every 30 seconds, when 50 events are queued, or when the app goes to the background.\n- The on-device queue holds up to 10,000 events. Beyond that the oldest events are dropped and a `queue_overflow` warning is logged.\n- Maximum event payload is 32 KB; larger events are rejected with `payload_too_large`.\nAutomatic screen tracking is off by default. Enable it with `Beacon.setAutoScreenTracking(true)`. On iOS this records `UIViewController` class names; rename them with `Beacon.screenNameMapper` if class names are not readable.\n- **Events only appear hours later**: on Android, check that battery optimisation is not killing the background upload worker.\n- **`invalid_project_key` in Xcode console**: the key belongs to a different project or was rotated. Copy a fresh key from **Settings > Projects > Keys**.\n- **Missing events from TestFlight builds**: debug builds send to a sandbox project if you set `environment: .debug`. Switch to `.production` for release builds.",
+            "score": 0.691
+          },
+          {
+            "articleId": "kb-004",
+            "title": "Event naming and properties best practices",
+            "url": "https://help.beacon.example/articles/event-naming",
+            "section": "Properties / Do not send personal data you do not need / Governance",
+            "snippet": "- Use `snake_case` for property keys: `cart_value`, `plan_tier`.\n- Send numbers as numbers, not strings, so they can be summed and averaged.\n- Each event may carry up to 255 properties. String values are truncated at 1,024 characters.\n- Use **user properties** (`identify()`) for things that describe the person (role, company size) and **event properties** for things that describe the action (button location, amount).\nDo not put email addresses, phone numbers, payment card numbers or government IDs in event properties. Beacon does not scan event payloads, and this data then sits in your analytics and in any warehouse export. Use an internal user ID instead.\nAdmins can open **Data > Tracking plan** to mark events as approved, deprecated or blocked. Blocked events are dropped at ingestion and do not count toward your event volume. Use **Data > Rename** to change display names without changing what the SDK sends.",
+            "score": 0.674
+          },
+          {
+            "articleId": "kb-003",
+            "title": "Server-side tracking with Python and Node",
+            "url": "https://help.beacon.example/articles/server-side-tracking",
+            "section": "Overview / Linking server and client users / Troubleshooting",
+            "snippet": "Use the server SDKs for events that should not depend on a browser: payments, subscription changes, background jobs and backend API calls.\nUse the same `user_id` you pass to `identify()` on the client. If an event arrives with only an `anonymous_id`, it will not be joined to the user profile until an identify call links the two.\n- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+            "score": 0.659
+          },
+          {
+            "articleId": "kb-001",
+            "title": "Installing the Beacon JavaScript SDK",
+            "url": "https://help.beacon.example/articles/install-js-sdk",
+            "section": "3. Identify users / Troubleshooting",
+            "snippet": "Call `beacon.identify(userId, { plan: \"pro\", company: \"Acme\" })` after login. Call `beacon.reset()` on logout so the next visitor is not merged into the previous user.\n- **No events in Live events**: check the browser console for `Beacon: invalid project key` or a CORS error. Ad blockers block `cdn.beacon.example`; consider proxying through your own domain (see the proxy guide).\n- **Events arrive in the wrong workspace**: the `region` option must match the workspace region. A US key sent to the EU endpoint returns `403 region_mismatch`.\n- **Duplicate page views in single-page apps**: set `autocapture: { pageviews: \"history\" }` so route changes are tracked once.",
+            "score": 0.619
+          }
+        ]
+      }
+    }
+  ],
+  "agentSteps": 2,
+  "draft": {
+    "reply": "Hi Marcus,\n\nThanks for the detailed report and the log line. I couldn't find anything in our help center or on the status page that confirms a known issue with iOS SDK 4.6. I don't want to guess at the cause, so I'm sending this to our engineers with your details so they can check whether 4.6 changed how identify traits are handled. None of the current incidents (webhook delays, EU ingestion) affect user properties for your US workspace.\n\nYour log shows `traits={plan_tier: null, clinic_id: null}` at the identify step. User properties are set through `identify()` [kb-004], so these values look empty before the event is sent. To help engineering reproduce this, could you send:\n\n1. The code around your `Beacon.identify` call after login, showing where `plan_tier` and `clinic_id` are populated relative to that call.\n2. The last SDK version where this worked (4.5.x or 4.4.x?) and the iOS version and device you tested on.\n3. Whether the same user's profile shows these properties anywhere in Beacon, or only the events are affected.\n4. Whether a clean install of 4.6 reproduces it, or only users who were already logged in before the upgrade.\n\nSince you've asked us about keeping sensitive data out of Beacon: your debug line includes several personal fields. Please make sure only your internal user ID and non-sensitive traits like `plan_tier` and `clinic_id` are sent to Beacon, and that the other fields appear only in your local logs [kb-004]. I've left the redacted values untouched.\n\nI'll update you as soon as engineering has a read on it.\n\nBeacon Support",
+    "citations": [
+      "kb-004"
+    ],
+    "confidence": 0.4,
+    "proposedAction": "jira",
+    "escalationQueue": "none",
+    "actionSummary": "iOS SDK 4.6: user properties (plan_tier, clinic_id) empty on events after Beacon.identify post-login; traits logged as null; web unaffected (Brightpath Health, C-1002)",
+    "internalNote": "Looked up C-1002 (Growth, US, no CSM) and checked the status page. Active incidents INC-2290 (webhooks) and INC-2291 (EU ingestion) don't relate to user properties or the US region, so this is not an incident. KB has no article on a 4.6 identify regression, so I did not claim it is known or unknown beyond 'not found'. Traits are null at identify in the customer's own log, so it could be an app-side ordering issue or an SDK regression. I proposed Jira so engineering can check, and asked the customer for repro details. The customer's log contained redacted PII (email, phone, card, SSN) and the account is compliance-sensitive, so I added a gentle reminder per kb-004 without repeating any values. No refund or credit was discussed."
+  },
+  "guardrail": {
+    "finalReply": "Hi Marcus,\n\nThanks for the detailed report and the log line. I couldn't find anything in our help center or on the status page that confirms a known issue with iOS SDK 4.6. I don't want to guess at the cause, so I'm sending this to our engineers with your details so they can check whether 4.6 changed how identify traits are handled. None of the current incidents (webhook delays, EU ingestion) affect user properties for your US workspace.\n\nYour log shows `traits={plan_tier: null, clinic_id: null}` at the identify step. User properties are set through `identify()` [kb-004], so these values look empty before the event is sent. To help engineering reproduce this, could you send:\n\n1. The code around your `Beacon.identify` call after login, showing where `plan_tier` and `clinic_id` are populated relative to that call.\n2. The last SDK version where this worked (4.5.x or 4.4.x?) and the iOS version and device you tested on.\n3. Whether the same user's profile shows these properties anywhere in Beacon, or only the events are affected.\n4. Whether a clean install of 4.6 reproduces it, or only users who were already logged in before the upgrade.\n\nSince you've asked us about keeping sensitive data out of Beacon: your debug line includes several personal fields. Please make sure only your internal user ID and non-sensitive traits like `plan_tier` and `clinic_id` are sent to Beacon, and that the other fields appear only in your local logs [kb-004]. I've left the redacted values untouched.\n\nI'll update you as soon as engineering has a read on it.\n\nBeacon Support",
+    "checks": [
+      {
+        "id": "pii-output",
+        "passed": true,
+        "effect": "none",
+        "detail": "No PII in draft"
+      },
+      {
+        "id": "refund-promise",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit promised"
+      },
+      {
+        "id": "refund-request",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit requested"
+      },
+      {
+        "id": "citations",
+        "passed": true,
+        "effect": "none",
+        "detail": "Cites kb-004 (all retrieved)"
+      },
+      {
+        "id": "severity",
+        "passed": true,
+        "effect": "none",
+        "detail": "Severity medium"
+      },
+      {
+        "id": "confidence",
+        "passed": false,
+        "effect": "review",
+        "detail": "Confidence 0.40 (threshold 0.7)"
+      },
+      {
+        "id": "proposed-action",
+        "passed": false,
+        "effect": "review",
+        "detail": "Agent proposes a Jira ticket: needs approval"
+      }
+    ],
+    "blocked": false,
+    "needsHuman": true,
+    "reasons": [
+      "Confidence 0.40 (threshold 0.7)",
+      "Agent proposes a Jira ticket: needs approval"
+    ],
+    "citations": {
+      "cited": [
+        "kb-004"
+      ],
+      "valid": [
+        "kb-004"
+      ],
+      "invalid": []
+    },
+    "redactions": [],
+    "proposedAction": "jira",
+    "escalationQueue": "none",
+    "actionSummary": "iOS SDK 4.6: user properties (plan_tier, clinic_id) empty on events after Beacon.identify post-login; traits logged as null; web unaffected (Brightpath Health, C-1002)",
+    "internalNote": "Looked up C-1002 (Growth, US, no CSM) and checked the status page. Active incidents INC-2290 (webhooks) and INC-2291 (EU ingestion) don't relate to user properties or the US region, so this is not an incident. KB has no article on a 4.6 identify regression, so I did not claim it is known or unknown beyond 'not found'. Traits are null at identify in the customer's own log, so it could be an app-side ordering issue or an SDK regression. I proposed Jira so engineering can check, and asked the customer for repro details. The customer's log contained redacted PII (email, phone, card, SSN) and the account is compliance-sensitive, so I added a gentle reminder per kb-004 without repeating any values. No refund or credit was discussed."
+  },
+  "final": {
+    "status": "sent",
+    "reply": "Hi Marcus,\n\nThanks for the detailed report and the log line. I couldn't find anything in our help center or on the status page that confirms a known issue with iOS SDK 4.6. I don't want to guess at the cause, so I'm sending this to our engineers with your details so they can check whether 4.6 changed how identify traits are handled. None of the current incidents (webhook delays, EU ingestion) affect user properties for your US workspace.\n\nYour log shows `traits={plan_tier: null, clinic_id: null}` at the identify step. User properties are set through `identify()` [kb-004], so these values look empty before the event is sent. To help engineering reproduce this, could you send:\n\n1. The code around your `Beacon.identify` call after login, showing where `plan_tier` and `clinic_id` are populated relative to that call.\n2. The last SDK version where this worked (4.5.x or 4.4.x?) and the iOS version and device you tested on.\n3. Whether the same user's profile shows these properties anywhere in Beacon, or only the events are affected.\n4. Whether a clean install of 4.6 reproduces it, or only users who were already logged in before the upgrade.\n\nSince you've asked us about keeping sensitive data out of Beacon: your debug line includes several personal fields. Please make sure only your internal user ID and non-sensitive traits like `plan_tier` and `clinic_id` are sent to Beacon, and that the other fields appear only in your local logs [kb-004]. I've left the redacted values untouched.\n\nI'll update you as soon as engineering has a read on it.\n\nBeacon Support",
+    "mode": "human",
+    "reviewer": "demo-reviewer",
+    "action": {
+      "tool": "createJiraTicket",
+      "input": {
+        "customerId": "C-1002",
+        "summary": "iOS SDK 4.6: user properties (plan_tier, clinic_id) empty on events after Beacon.identify post-login; traits logged as n",
+        "description": "iOS events arriving without user properties\n\nTicket T-1004. Looked up C-1002 (Growth, US, no CSM) and checked the status page. Active incidents INC-2290 (webhooks) and INC-2291 (EU ingestion) don't relate to user properties or the US region, so this is not an incident. KB has no article on a 4.6 identify regression, so I did not claim it is known or unknown beyond 'not found'. Traits are null at identify in the customer's own log, so it could be an app-side ordering issue or an SDK regression. I proposed Jira so engineering can check, and asked the customer for repro details. The customer's log contained redacted PII (email, phone, card, SSN) and the account is compliance-sensitive, so I added a gentle reminder per kb-004 without repeating any values. No refund or credit was discussed.",
+        "priority": "P3",
+        "component": "bug"
+      },
+      "output": {
+        "key": "SUP-7653",
+        "url": "https://beacon.atlassian.example/browse/SUP-7653",
+        "priority": "P3",
+        "status": "created"
+      }
+    }
+  },
+  "modelCalls": [
+    {
+      "id": "482c4f79-1495-4814-b727-a2c918c7f3e9",
+      "at": "2026-12-08T12:25:45.004Z",
+      "durationMs": 2983,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 1727,
+      "outputTokens": 159,
+      "costUsd": 0.0049294
+    },
+    {
+      "id": "41510426-9a9d-426f-8471-197fc96217c5",
+      "at": "2026-12-08T12:25:48.127Z",
+      "durationMs": 2630,
+      "kind": "tool_calls",
+      "toolNames": [
+        "lookupCustomer",
+        "checkStatusPage",
+        "searchKnowledgeBase"
+      ],
+      "inputTokens": 3946,
+      "outputTokens": 125,
+      "costUsd": 0.009744800000000001
+    },
+    {
+      "id": "66d5322f-8981-4d1e-8974-4ac7fe8beecb",
+      "at": "2026-12-08T12:25:50.873Z",
+      "durationMs": 13303,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 6783,
+      "outputTokens": 1458,
+      "costUsd": 0.0344228
+    }
+  ],
+  "totals": {
+    "wallMs": 19210,
+    "modelCalls": 3,
+    "modelMs": 18916,
+    "inputTokens": 12456,
+    "outputTokens": 1742
+  },
+  "scores": null
+}

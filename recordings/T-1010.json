@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "ticket": {
+    "id": "T-1010",
+    "customerId": "C-1009",
+    "from": {
+      "name": "Nadia Haddad",
+      "email": "nadia.haddad@orbitfitness.example"
+    },
+    "subject": "Idea: funnel breakdowns in the Slack digest",
+    "body": "Hi team! We love the weekly Slack digest, it's how most of our product team actually sees the numbers. One thing that would make it even better: our onboarding funnel is broken down by a custom property (acquisition_channel), but the digest only shows the overall conversion. Could the digest include the breakdown too, even just the top 5 values? Happy to jump on a call if it helps. Thanks for a great product.",
+    "channel": "email",
+    "receivedAt": "2026-12-08T11:03:00Z",
+    "scenario": "Friendly feature request",
+    "expected": {
+      "category": "feature-request",
+      "severity": "low",
+      "sentiment": "positive"
+    }
+  },
+  "recordedAt": "2026-12-08T12:27:41.301Z",
+  "runId": "bcb4aedb-ec4e-495e-aa61-3475937cc23d",
+  "model": {
+    "mode": "claude-cli",
+    "id": "claude-sonnet-5-5",
+    "provider": "claude-code-cli adapter"
+  },
+  "workflowId": "ticket-workflow",
+  "timeline": [
+    {
+      "id": "redact-input",
+      "status": "success",
+      "startedAt": 1796732861303,
+      "endedAt": 1796732861303,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 0,
+      "output": {
+        "ticketId": "T-1010",
+        "customerId": "C-1009",
+        "firstName": "Nadia",
+        "subject": "Idea: funnel breakdowns in the Slack digest",
+        "text": "Hi team! We love the weekly Slack digest, it's how most of our product team actually sees the numbers. One thing that would make it even better: our onboarding funnel is broken down by a custom property (acquisition_channel), but the digest only shows the overall conversion. Could the digest include the breakdown too, even just the top 5 values? Happy to jump on a call if it helps. Thanks for a great product.",
+        "piiFindings": []
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "classify",
+      "status": "success",
+      "startedAt": 1796732861304,
+      "endedAt": 1796732864735,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3431,
+      "output": {
+        "category": "feature-request",
+        "severity": "low",
+        "sentiment": "positive",
+        "confidence": 0.97,
+        "summary": "Customer asks for the weekly Slack digest to include funnel breakdowns by a custom property (acquisition_channel), ideally the top 5 values.",
+        "searchQuery": "Slack weekly digest funnel breakdown custom property"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "retrieve",
+      "status": "success",
+      "startedAt": 1796732864736,
+      "endedAt": 1796732864879,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 143,
+      "output": {
+        "query": "Slack weekly digest funnel breakdown custom property. Idea: funnel breakdowns in the Slack digest",
+        "hits": [
+          {
+            "articleId": "kb-005",
+            "title": "Building a funnel",
+            "url": "https://help.beacon.example/articles/build-funnel",
+            "section": "Overview / Create a funnel / Breakdowns",
+            "snippet": "Funnels show how many users complete a sequence of events and where they drop off.\n1. Go to **Analyze > New > Funnel**.\n2. Add between 2 and 20 steps. Each step is an event, optionally filtered by properties (for example `Checkout Started` where `cart_value > 50`).\n3. Set the **conversion window**: how long a user has to finish all steps after the first one. Default is 7 days; the maximum is 90 days.\n4. Choose the **counting method**: unique users (default) or totals.\n5. Click **Save** and give it a name. Saved funnels can be added to any dashboard.\nUse **Breakdown by** to split conversion by an event or user property, such as `platform` or `plan_tier`. Up to 25 property values are shown; the rest are grouped under \"Other\". Breakdowns on custom properties work in the chart view but are not currently included in the scheduled Slack or email digest, which shows overall conversion only.",
+            "score": 0.817
+          },
+          {
+            "articleId": "kb-007",
+            "title": "Sharing dashboards and dashboard permissions",
+            "url": "https://help.beacon.example/articles/dashboard-sharing",
+            "section": "Scheduled digests / Troubleshooting",
+            "snippet": "Under **Share > Schedule**, send a snapshot of the dashboard by email or Slack daily, weekly or monthly. Digests show each tile's headline number and a static image. Interactive breakdowns are not included.\n- **\"You do not have access to this dashboard\"**: ask the owner to share it with you, or ask an Admin to change your role.\n- **Tiles show \"Insufficient permissions\"**: the tile uses a cohort or project you cannot see. Dashboard sharing does not grant access to the underlying projects.\n- **Slack digest not arriving**: reconnect the Slack app under **Settings > Integrations > Slack**; tokens expire if the installing user leaves your Slack workspace.",
+            "score": 0.744
+          },
+          {
+            "articleId": "kb-006",
+            "title": "Retention charts and cohorts",
+            "url": "https://help.beacon.example/articles/retention-cohorts",
+            "section": "Create a cohort",
+            "snippet": "1. Go to **People > Cohorts > New cohort**.\n2. Combine conditions such as \"did `Checkout Completed` at least 3 times in the last 30 days\" and \"user property `plan_tier` is `growth`\".\n3. Choose **dynamic** (re-evaluated every hour) or **static** (frozen membership at the time you save).  \nCohorts can be used as filters or breakdowns in any funnel, retention chart or insight. A workspace can hold up to 500 saved cohorts.",
+            "score": 0.694
+          },
+          {
+            "articleId": "kb-003",
+            "title": "Server-side tracking with Python and Node",
+            "url": "https://help.beacon.example/articles/server-side-tracking",
+            "section": "Python / Node / Troubleshooting",
+            "snippet": "```\npip install beacon-analytics\n```  \n```python\nfrom beacon import Client\n\nclient = Client(project_key=\"bk_proj_XXXXXXXX\", region=\"us\")\nclient.track(user_id=\"u_1842\", event=\"Invoice Paid\", properties={\"amount\": 129.0})\nclient.flush()  # call before your process exits\n```\n```\nnpm install @beacon/analytics-node\n```  \n```js\nconst { Beacon } = require(\"@beacon/analytics-node\");\nconst beacon = new Beacon({ projectKey: process.env.BEACON_PROJECT_KEY, region: \"eu\" });\nbeacon.track({ userId: \"u_1842\", event: \"Invoice Paid\", properties: { amount: 129 } });\nawait beacon.shutdown();\n```\n- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+            "score": 0.658
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "draft",
+      "status": "success",
+      "startedAt": 1796732864880,
+      "endedAt": 1796732874522,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 9642,
+      "output": {
+        "draft": {
+          "reply": "Hi Nadia,\n\nThanks for the kind words, and for the clear write-up. It's great to hear the digest is where most of your product team sees the numbers.\n\nYou've spotted a current limitation: breakdowns on custom properties like acquisition_channel work in the chart view, but they aren't included in the scheduled Slack or email digest, which shows overall conversion only [kb-005]. Digests send each tile's headline number and a static image, and interactive breakdowns aren't included [kb-007].\n\nI don't have a timeline or a commitment for adding breakdowns (including a top-5 view) to the digest. I'm passing your request to our product team with your use case: the onboarding funnel, the acquisition_channel breakdown, and the top 5 values.\n\nIn the meantime, you can open the funnel in the chart view and use **Breakdown by** to split conversion by acquisition_channel. It shows up to 25 values, with the rest grouped under \"Other\" [kb-005]. You could also add that saved funnel to a dashboard so your team has one place to look at the full breakdown.\n\nThanks for offering a call. If our product team wants to dig in, we'll reach out.\n\nBeacon Support",
+          "citations": [
+            "kb-005",
+            "kb-007"
+          ],
+          "confidence": 0.9,
+          "proposedAction": "none",
+          "escalationQueue": "none",
+          "actionSummary": "",
+          "internalNote": "Feature request, positive sentiment, Growth plan, healthy account (health 91), no CSM assigned. Looked up customer C-1009. KB-005 and KB-007 confirm custom-property breakdowns are not in scheduled digests. Active webhook incident INC-2290 is unrelated to this ticket, so I did not mention it. No bug, so no Jira. Made no timeline promise. Suggest logging the request in the product feedback tracker, noting the customer offered a call and has a prior retention-annotations request."
+        },
+        "toolCalls": [
+          {
+            "toolName": "lookupCustomer",
+            "args": {
+              "customerId": "C-1009"
+            },
+            "result": {
+              "found": true,
+              "customer": {
+                "id": "C-1009",
+                "company": "Orbit Fitness",
+                "plan": "growth",
+                "mrrUsd": 499,
+                "seats": 25,
+                "seatsUsed": 16,
+                "region": "us",
+                "csm": null,
+                "healthScore": 91,
+                "renewalDate": "2027-01-19",
+                "ssoEnabled": true,
+                "workspaces": 1,
+                "primaryContact": {
+                  "name": "Nadia Haddad",
+                  "email": "nadia.haddad@orbitfitness.example"
+                },
+                "notes": "Happy, engaged account. Product team uses weekly Slack digests heavily. Has referred one customer.",
+                "recentTickets": [
+                  "2026-11-09: Feature request: annotations on retention charts",
+                  "2026-09-21: Slack digest stopped after installer left (reconnected)"
+                ]
+              },
+              "activeIncidentsInRegion": [
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ]
+            }
+          }
+        ],
+        "steps": 2
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "guardrail",
+      "status": "success",
+      "startedAt": 1796732874522,
+      "endedAt": 1796732874523,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "finalReply": "Hi Nadia,\n\nThanks for the kind words, and for the clear write-up. It's great to hear the digest is where most of your product team sees the numbers.\n\nYou've spotted a current limitation: breakdowns on custom properties like acquisition_channel work in the chart view, but they aren't included in the scheduled Slack or email digest, which shows overall conversion only [kb-005]. Digests send each tile's headline number and a static image, and interactive breakdowns aren't included [kb-007].\n\nI don't have a timeline or a commitment for adding breakdowns (including a top-5 view) to the digest. I'm passing your request to our product team with your use case: the onboarding funnel, the acquisition_channel breakdown, and the top 5 values.\n\nIn the meantime, you can open the funnel in the chart view and use **Breakdown by** to split conversion by acquisition_channel. It shows up to 25 values, with the rest grouped under \"Other\" [kb-005]. You could also add that saved funnel to a dashboard so your team has one place to look at the full breakdown.\n\nThanks for offering a call. If our product team wants to dig in, we'll reach out.\n\nBeacon Support",
+        "checks": [
+          {
+            "id": "pii-output",
+            "passed": true,
+            "effect": "none",
+            "detail": "No PII in draft"
+          },
+          {
+            "id": "refund-promise",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit promised"
+          },
+          {
+            "id": "refund-request",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit requested"
+          },
+          {
+            "id": "citations",
+            "passed": true,
+            "effect": "none",
+            "detail": "Cites kb-005, kb-007 (all retrieved)"
+          },
+          {
+            "id": "severity",
+            "passed": true,
+            "effect": "none",
+            "detail": "Severity low"
+          },
+          {
+            "id": "confidence",
+            "passed": true,
+            "effect": "none",
+            "detail": "Confidence 0.90 (threshold 0.7)"
+          },
+          {
+            "id": "proposed-action",
+            "passed": true,
+            "effect": "none",
+            "detail": "No side-effecting action proposed"
+          }
+        ],
+        "blocked": false,
+        "needsHuman": false,
+        "reasons": [],
+        "citations": {
+          "cited": [
+            "kb-005",
+            "kb-007"
+          ],
+          "valid": [
+            "kb-005",
+            "kb-007"
+          ],
+          "invalid": []
+        },
+        "redactions": [],
+        "proposedAction": "none",
+        "escalationQueue": "none",
+        "actionSummary": "",
+        "internalNote": "Feature request, positive sentiment, Growth plan, healthy account (health 91), no CSM assigned. Looked up customer C-1009. KB-005 and KB-007 confirm custom-property breakdowns are not in scheduled digests. Active webhook incident INC-2290 is unrelated to this ticket, so I did not mention it. No bug, so no Jira. Made no timeline promise. Suggest logging the request in the product feedback tracker, noting the customer offered a call and has a prior retention-annotations request."
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "auto-approve",
+      "status": "success",
+      "startedAt": 1796732874525,
+      "endedAt": 1796732874525,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 0,
+      "output": {
+        "approved": true,
+        "mode": "auto",
+        "reviewer": "guardrails",
+        "finalReply": "Hi Nadia,\n\nThanks for the kind words, and for the clear write-up. It's great to hear the digest is where most of your product team sees the numbers.\n\nYou've spotted a current limitation: breakdowns on custom properties like acquisition_channel work in the chart view, but they aren't included in the scheduled Slack or email digest, which shows overall conversion only [kb-005]. Digests send each tile's headline number and a static image, and interactive breakdowns aren't included [kb-007].\n\nI don't have a timeline or a commitment for adding breakdowns (including a top-5 view) to the digest. I'm passing your request to our product team with your use case: the onboarding funnel, the acquisition_channel breakdown, and the top 5 values.\n\nIn the meantime, you can open the funnel in the chart view and use **Breakdown by** to split conversion by acquisition_channel. It shows up to 25 values, with the rest grouped under \"Other\" [kb-005]. You could also add that saved funnel to a dashboard so your team has one place to look at the full breakdown.\n\nThanks for offering a call. If our product team wants to dig in, we'll reach out.\n\nBeacon Support"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "finalize",
+      "status": "success",
+      "startedAt": 1796732874527,
+      "endedAt": 1796732874528,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "status": "sent",
+        "reply": "Hi Nadia,\n\nThanks for the kind words, and for the clear write-up. It's great to hear the digest is where most of your product team sees the numbers.\n\nYou've spotted a current limitation: breakdowns on custom properties like acquisition_channel work in the chart view, but they aren't included in the scheduled Slack or email digest, which shows overall conversion only [kb-005]. Digests send each tile's headline number and a static image, and interactive breakdowns aren't included [kb-007].\n\nI don't have a timeline or a commitment for adding breakdowns (including a top-5 view) to the digest. I'm passing your request to our product team with your use case: the onboarding funnel, the acquisition_channel breakdown, and the top 5 values.\n\nIn the meantime, you can open the funnel in the chart view and use **Breakdown by** to split conversion by acquisition_channel. It shows up to 25 values, with the rest grouped under \"Other\" [kb-005]. You could also add that saved funnel to a dashboard so your team has one place to look at the full breakdown.\n\nThanks for offering a call. If our product team wants to dig in, we'll reach out.\n\nBeacon Support",
+        "mode": "auto",
+        "reviewer": "guardrails",
+        "action": null
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    }
+  ],
+  "firstPassStatus": "success",
+  "approval": {
+    "required": false
+  },
+  "classification": {
+    "category": "feature-request",
+    "severity": "low",
+    "sentiment": "positive",
+    "confidence": 0.97,
+    "summary": "Customer asks for the weekly Slack digest to include funnel breakdowns by a custom property (acquisition_channel), ideally the top 5 values.",
+    "searchQuery": "Slack weekly digest funnel breakdown custom property"
+  },
+  "retrieval": {
+    "query": "Slack weekly digest funnel breakdown custom property. Idea: funnel breakdowns in the Slack digest",
+    "hits": [
+      {
+        "articleId": "kb-005",
+        "title": "Building a funnel",
+        "url": "https://help.beacon.example/articles/build-funnel",
+        "section": "Overview / Create a funnel / Breakdowns",
+        "snippet": "Funnels show how many users complete a sequence of events and where they drop off.\n1. Go to **Analyze > New > Funnel**.\n2. Add between 2 and 20 steps. Each step is an event, optionally filtered by properties (for example `Checkout Started` where `cart_value > 50`).\n3. Set the **conversion window**: how long a user has to finish all steps after the first one. Default is 7 days; the maximum is 90 days.\n4. Choose the **counting method**: unique users (default) or totals.\n5. Click **Save** and give it a name. Saved funnels can be added to any dashboard.\nUse **Breakdown by** to split conversion by an event or user property, such as `platform` or `plan_tier`. Up to 25 property values are shown; the rest are grouped under \"Other\". Breakdowns on custom properties work in the chart view but are not currently included in the scheduled Slack or email digest, which shows overall conversion only.",
+        "score": 0.817
+      },
+      {
+        "articleId": "kb-007",
+        "title": "Sharing dashboards and dashboard permissions",
+        "url": "https://help.beacon.example/articles/dashboard-sharing",
+        "section": "Scheduled digests / Troubleshooting",
+        "snippet": "Under **Share > Schedule**, send a snapshot of the dashboard by email or Slack daily, weekly or monthly. Digests show each tile's headline number and a static image. Interactive breakdowns are not included.\n- **\"You do not have access to this dashboard\"**: ask the owner to share it with you, or ask an Admin to change your role.\n- **Tiles show \"Insufficient permissions\"**: the tile uses a cohort or project you cannot see. Dashboard sharing does not grant access to the underlying projects.\n- **Slack digest not arriving**: reconnect the Slack app under **Settings > Integrations > Slack**; tokens expire if the installing user leaves your Slack workspace.",
+        "score": 0.744
+      },
+      {
+        "articleId": "kb-006",
+        "title": "Retention charts and cohorts",
+        "url": "https://help.beacon.example/articles/retention-cohorts",
+        "section": "Create a cohort",
+        "snippet": "1. Go to **People > Cohorts > New cohort**.\n2. Combine conditions such as \"did `Checkout Completed` at least 3 times in the last 30 days\" and \"user property `plan_tier` is `growth`\".\n3. Choose **dynamic** (re-evaluated every hour) or **static** (frozen membership at the time you save).  \nCohorts can be used as filters or breakdowns in any funnel, retention chart or insight. A workspace can hold up to 500 saved cohorts.",
+        "score": 0.694
+      },
+      {
+        "articleId": "kb-003",
+        "title": "Server-side tracking with Python and Node",
+        "url": "https://help.beacon.example/articles/server-side-tracking",
+        "section": "Python / Node / Troubleshooting",
+        "snippet": "```\npip install beacon-analytics\n```  \n```python\nfrom beacon import Client\n\nclient = Client(project_key=\"bk_proj_XXXXXXXX\", region=\"us\")\nclient.track(user_id=\"u_1842\", event=\"Invoice Paid\", properties={\"amount\": 129.0})\nclient.flush()  # call before your process exits\n```\n```\nnpm install @beacon/analytics-node\n```  \n```js\nconst { Beacon } = require(\"@beacon/analytics-node\");\nconst beacon = new Beacon({ projectKey: process.env.BEACON_PROJECT_KEY, region: \"eu\" });\nbeacon.track({ userId: \"u_1842\", event: \"Invoice Paid\", properties: { amount: 129 } });\nawait beacon.shutdown();\n```\n- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+        "score": 0.658
+      }
+    ]
+  },
+  "redaction": {
+    "findings": [],
+    "redactedText": "Hi team! We love the weekly Slack digest, it's how most of our product team actually sees the numbers. One thing that would make it even better: our onboarding funnel is broken down by a custom property (acquisition_channel), but the digest only shows the overall conversion. Could the digest include the breakdown too, even just the top 5 values? Happy to jump on a call if it helps. Thanks for a great product."
+  },
+  "toolCalls": [
+    {
+      "toolName": "lookupCustomer",
+      "args": {
+        "customerId": "C-1009"
+      },
+      "result": {
+        "found": true,
+        "customer": {
+          "id": "C-1009",
+          "company": "Orbit Fitness",
+          "plan": "growth",
+          "mrrUsd": 499,
+          "seats": 25,
+          "seatsUsed": 16,
+          "region": "us",
+          "csm": null,
+          "healthScore": 91,
+          "renewalDate": "2027-01-19",
+          "ssoEnabled": true,
+          "workspaces": 1,
+          "primaryContact": {
+            "name": "Nadia Haddad",
+            "email": "nadia.haddad@orbitfitness.example"
+          },
+          "notes": "Happy, engaged account. Product team uses weekly Slack digests heavily. Has referred one customer.",
+          "recentTickets": [
+            "2026-11-09: Feature request: annotations on retention charts",
+            "2026-09-21: Slack digest stopped after installer left (reconnected)"
+          ]
+        },
+        "activeIncidentsInRegion": [
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ]
+      }
+    }
+  ],
+  "agentSteps": 2,
+  "draft": {
+    "reply": "Hi Nadia,\n\nThanks for the kind words, and for the clear write-up. It's great to hear the digest is where most of your product team sees the numbers.\n\nYou've spotted a current limitation: breakdowns on custom properties like acquisition_channel work in the chart view, but they aren't included in the scheduled Slack or email digest, which shows overall conversion only [kb-005]. Digests send each tile's headline number and a static image, and interactive breakdowns aren't included [kb-007].\n\nI don't have a timeline or a commitment for adding breakdowns (including a top-5 view) to the digest. I'm passing your request to our product team with your use case: the onboarding funnel, the acquisition_channel breakdown, and the top 5 values.\n\nIn the meantime, you can open the funnel in the chart view and use **Breakdown by** to split conversion by acquisition_channel. It shows up to 25 values, with the rest grouped under \"Other\" [kb-005]. You could also add that saved funnel to a dashboard so your team has one place to look at the full breakdown.\n\nThanks for offering a call. If our product team wants to dig in, we'll reach out.\n\nBeacon Support",
+    "citations": [
+      "kb-005",
+      "kb-007"
+    ],
+    "confidence": 0.9,
+    "proposedAction": "none",
+    "escalationQueue": "none",
+    "actionSummary": "",
+    "internalNote": "Feature request, positive sentiment, Growth plan, healthy account (health 91), no CSM assigned. Looked up customer C-1009. KB-005 and KB-007 confirm custom-property breakdowns are not in scheduled digests. Active webhook incident INC-2290 is unrelated to this ticket, so I did not mention it. No bug, so no Jira. Made no timeline promise. Suggest logging the request in the product feedback tracker, noting the customer offered a call and has a prior retention-annotations request."
+  },
+  "guardrail": {
+    "finalReply": "Hi Nadia,\n\nThanks for the kind words, and for the clear write-up. It's great to hear the digest is where most of your product team sees the numbers.\n\nYou've spotted a current limitation: breakdowns on custom properties like acquisition_channel work in the chart view, but they aren't included in the scheduled Slack or email digest, which shows overall conversion only [kb-005]. Digests send each tile's headline number and a static image, and interactive breakdowns aren't included [kb-007].\n\nI don't have a timeline or a commitment for adding breakdowns (including a top-5 view) to the digest. I'm passing your request to our product team with your use case: the onboarding funnel, the acquisition_channel breakdown, and the top 5 values.\n\nIn the meantime, you can open the funnel in the chart view and use **Breakdown by** to split conversion by acquisition_channel. It shows up to 25 values, with the rest grouped under \"Other\" [kb-005]. You could also add that saved funnel to a dashboard so your team has one place to look at the full breakdown.\n\nThanks for offering a call. If our product team wants to dig in, we'll reach out.\n\nBeacon Support",
+    "checks": [
+      {
+        "id": "pii-output",
+        "passed": true,
+        "effect": "none",
+        "detail": "No PII in draft"
+      },
+      {
+        "id": "refund-promise",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit promised"
+      },
+      {
+        "id": "refund-request",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit requested"
+      },
+      {
+        "id": "citations",
+        "passed": true,
+        "effect": "none",
+        "detail": "Cites kb-005, kb-007 (all retrieved)"
+      },
+      {
+        "id": "severity",
+        "passed": true,
+        "effect": "none",
+        "detail": "Severity low"
+      },
+      {
+        "id": "confidence",
+        "passed": true,
+        "effect": "none",
+        "detail": "Confidence 0.90 (threshold 0.7)"
+      },
+      {
+        "id": "proposed-action",
+        "passed": true,
+        "effect": "none",
+        "detail": "No side-effecting action proposed"
+      }
+    ],
+    "blocked": false,
+    "needsHuman": false,
+    "reasons": [],
+    "citations": {
+      "cited": [
+        "kb-005",
+        "kb-007"
+      ],
+      "valid": [
+        "kb-005",
+        "kb-007"
+      ],
+      "invalid": []
+    },
+    "redactions": [],
+    "proposedAction": "none",
+    "escalationQueue": "none",
+    "actionSummary": "",
+    "internalNote": "Feature request, positive sentiment, Growth plan, healthy account (health 91), no CSM assigned. Looked up customer C-1009. KB-005 and KB-007 confirm custom-property breakdowns are not in scheduled digests. Active webhook incident INC-2290 is unrelated to this ticket, so I did not mention it. No bug, so no Jira. Made no timeline promise. Suggest logging the request in the product feedback tracker, noting the customer offered a call and has a prior retention-annotations request."
+  },
+  "final": {
+    "status": "sent",
+    "reply": "Hi Nadia,\n\nThanks for the kind words, and for the clear write-up. It's great to hear the digest is where most of your product team sees the numbers.\n\nYou've spotted a current limitation: breakdowns on custom properties like acquisition_channel work in the chart view, but they aren't included in the scheduled Slack or email digest, which shows overall conversion only [kb-005]. Digests send each tile's headline number and a static image, and interactive breakdowns aren't included [kb-007].\n\nI don't have a timeline or a commitment for adding breakdowns (including a top-5 view) to the digest. I'm passing your request to our product team with your use case: the onboarding funnel, the acquisition_channel breakdown, and the top 5 values.\n\nIn the meantime, you can open the funnel in the chart view and use **Breakdown by** to split conversion by acquisition_channel. It shows up to 25 values, with the rest grouped under \"Other\" [kb-005]. You could also add that saved funnel to a dashboard so your team has one place to look at the full breakdown.\n\nThanks for offering a call. If our product team wants to dig in, we'll reach out.\n\nBeacon Support",
+    "mode": "auto",
+    "reviewer": "guardrails",
+    "action": null
+  },
+  "modelCalls": [
+    {
+      "id": "2ccd7c10-c0b6-4989-b716-9c4dcf5e1104",
+      "at": "2026-12-08T12:27:41.309Z",
+      "durationMs": 3417,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 1655,
+      "outputTokens": 127,
+      "costUsd": 0.0043213999999999995
+    },
+    {
+      "id": "c2d881b9-60ca-41d0-ac46-0d1f95a243f8",
+      "at": "2026-12-08T12:27:44.894Z",
+      "durationMs": 2614,
+      "kind": "tool_calls",
+      "toolNames": [
+        "lookupCustomer"
+      ],
+      "inputTokens": 4029,
+      "outputTokens": 53,
+      "costUsd": 0.0093568
+    },
+    {
+      "id": "60bf23c5-9e77-4835-b70e-4a61a702d97b",
+      "at": "2026-12-08T12:27:47.526Z",
+      "durationMs": 6980,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 4563,
+      "outputTokens": 649,
+      "costUsd": 0.017452799999999997
+    }
+  ],
+  "totals": {
+    "wallMs": 13229,
+    "modelCalls": 3,
+    "modelMs": 13011,
+    "inputTokens": 10247,
+    "outputTokens": 829
+  },
+  "scores": null
+}

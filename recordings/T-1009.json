@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "ticket": {
+    "id": "T-1009",
+    "customerId": "C-1008",
+    "from": {
+      "name": "Sofia Lindqvist",
+      "email": "sofia.lindqvist@verdantenergy.example"
+    },
+    "subject": "Locked out - lost phone with authenticator",
+    "body": "I lost my phone on the train last night and with it my authenticator app, so I can't get past the 2FA screen. I also can't find my recovery codes. I have a board meeting at 15:00 CET today and I need to pull the Q4 growth dashboard for it. I tried a few times this morning and now it says too many failed attempts. Please help me get back in as quickly as possible.",
+    "channel": "chat",
+    "receivedAt": "2026-12-08T10:41:00Z",
+    "scenario": "Time-sensitive 2FA lockout",
+    "expected": {
+      "category": "account-access",
+      "severity": "high",
+      "sentiment": "negative"
+    }
+  },
+  "recordedAt": "2026-12-08T12:27:19.545Z",
+  "runId": "0bd6f639-1fe3-4c89-992a-b4a15ba372e7",
+  "model": {
+    "mode": "claude-cli",
+    "id": "claude-sonnet-5-5",
+    "provider": "claude-code-cli adapter"
+  },
+  "workflowId": "ticket-workflow",
+  "timeline": [
+    {
+      "id": "redact-input",
+      "status": "success",
+      "startedAt": 1796732839546,
+      "endedAt": 1796732839546,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 0,
+      "output": {
+        "ticketId": "T-1009",
+        "customerId": "C-1008",
+        "firstName": "Sofia",
+        "subject": "Locked out - lost phone with authenticator",
+        "text": "I lost my phone on the train last night and with it my authenticator app, so I can't get past the 2FA screen. I also can't find my recovery codes. I have a board meeting at 15:00 CET today and I need to pull the Q4 growth dashboard for it. I tried a few times this morning and now it says too many failed attempts. Please help me get back in as quickly as possible.",
+        "piiFindings": []
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "classify",
+      "status": "success",
+      "startedAt": 1796732839547,
+      "endedAt": 1796732843010,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3463,
+      "output": {
+        "category": "account-access",
+        "severity": "high",
+        "sentiment": "neutral",
+        "confidence": 0.95,
+        "summary": "Customer lost their phone with their authenticator app and has no recovery codes, is locked out after too many failed 2FA attempts, and needs access restored before a 15:00 CET board meeting today.",
+        "searchQuery": "lost authenticator device 2FA reset recovery codes locked out"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "retrieve",
+      "status": "success",
+      "startedAt": 1796732843011,
+      "endedAt": 1796732843116,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 105,
+      "output": {
+        "query": "lost authenticator device 2FA reset recovery codes locked out. Locked out - lost phone with authenticator",
+        "hits": [
+          {
+            "articleId": "kb-014",
+            "title": "Two-factor authentication and lost-device recovery",
+            "url": "https://help.beacon.example/articles/2fa-recovery",
+            "section": "Turn on 2FA / Lost or replaced phone / Troubleshooting",
+            "snippet": "1. Go to **Profile > Security > Two-factor authentication**.\n2. Scan the QR code with an authenticator app (1Password, Authy, Google Authenticator, Microsoft Authenticator) and enter the 6-digit TOTP code.\n3. Save your **10 recovery codes**. Each code works once. Store them in a password manager, not on the same phone.  \nAdmins can require 2FA for every password-based user under **Settings > Security > Require 2FA**. Users who sign in through SSO follow your IdP's MFA policy instead.\nWork through these options in order:  \n1. **Use a recovery code.** On the 2FA prompt click **Use a recovery code**. After signing in, go to **Profile > Security** and set up 2FA again on the new device. This also generates a fresh set of recovery codes.\n2. **Ask a workspace Owner to reset your 2FA.** Owners can open **Settings > Members**, select your account and choose **Reset 2FA**. You will be asked to enrol a new device at next login. This is the fastest route if you have no recovery codes.\n3. **Contact support for identity verification.** If you are the only Owner, or no Owner is reachable, support can reset 2FA after verifying your identity. We will ask for: a request from the account's email address, the workspace ID, the last four digits of the card on file or the latest invoice number, and confirmation from a second workspace member where one exists. Verification usually takes up to one business day. Support will never ask for your password or a current TOTP code.\n- **\"Invalid code\" with a correct app**: the phone's clock is off. Enable automatic time on the device.\n- **Locked after fa",
+            "score": 0.828
+          },
+          {
+            "articleId": "kb-015",
+            "title": "Account lockout after failed logins",
+            "url": "https://help.beacon.example/articles/account-lockout",
+            "section": "Overview / If you did not cause the lockout / Troubleshooting",
+            "snippet": "To protect against password guessing, Beacon locks an account after **5 failed login attempts within 10 minutes**. Failed 2FA codes count toward the same limit.\nIf you receive a lockout email you did not expect:  \n1. Reset your password once the lock clears.\n2. Turn on 2FA (see \"Two-factor authentication\").\n3. Ask a workspace Admin to review **Settings > Security > Audit log** for sign-in attempts from unfamiliar IPs.\n4. If you see successful sign-ins you do not recognise, report it to support as a security issue.\n- **Locked out immediately on first try**: a password manager may be submitting an old saved password repeatedly. Disable autofill and type the password.\n- **API calls failing during the lock**: personal tokens keep working during a login lock. Lockout applies only to interactive logins.",
+            "score": 0.705
+          },
+          {
+            "articleId": "kb-010",
+            "title": "Troubleshooting SSO errors",
+            "url": "https://help.beacon.example/articles/troubleshooting-sso",
+            "section": "Overview / Locked out after enforcing SSO",
+            "snippet": "When SSO fails, Beacon shows an error code on the login page and records the full SAML or OIDC exchange under **Settings > Security > Single sign-on > Recent attempts** (last 50 attempts, kept for 7 days). Start there.\nOwners can always sign in with a password at `https://app.beacon.example/login?sso=bypass`. If no Owner can sign in, contact support; we will verify identity before disabling SSO enforcement on the workspace.",
+            "score": 0.595
+          },
+          {
+            "articleId": "kb-025",
+            "title": "Invoices, payment methods and failed payments",
+            "url": "https://help.beacon.example/articles/invoices-payments",
+            "section": "Failed payments",
+            "snippet": "If a card payment fails:  \n1. We retry on days 3, 5 and 7 after the first attempt and email the billing contact each time.\n2. A banner appears in the app for Owners.\n3. If the payment still fails after 14 days, the workspace becomes **read-only**: dashboards stay visible, but editing is disabled. **Event ingestion continues, so no data is lost.**\n4. After 30 days unpaid, the workspace is suspended. Data is kept for a further 60 days.  \nUpdating the card triggers an immediate retry of the outstanding invoice.",
+            "score": 0.575
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "draft",
+      "status": "success",
+      "startedAt": 1796732843117,
+      "endedAt": 1796732861286,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 18169,
+      "output": {
+        "draft": {
+          "reply": "Hi Sofia,\n\nI'm sorry about the lost phone, and I want to get you in before your 15:00 CET meeting. The fastest route is probably your co-Owner:\n\n1. Ask Erik Holm, who is also a workspace Owner, to sign in and open Settings > Members. He selects your account and chooses Reset 2FA. [kb-014]\n2. At your next login you'll be asked to enrol a new device. Set up your authenticator on your new phone and save the new recovery codes somewhere other than that phone. [kb-014]\n\nThe lockout may get in the way. Beacon locks an account after 5 failed attempts within 10 minutes, and failed 2FA codes count toward that limit. [kb-015] I don't yet know how long your lock lasts, so I'm checking that rather than guessing. Please don't keep retrying codes in the meantime.\n\nIf Erik can't reach you or can't do the reset, I've asked our account-recovery team to start identity verification now as a backup. Verification usually takes up to one business day, so it may not be done before your meeting. To speed it up, please reply from your account email with:\n- your workspace ID\n- the last four digits of the card on file, or your latest invoice number\n- a confirmation from Erik as a second workspace member\n\nWe will never ask for your password or a current authenticator code.\n\nOne more thing for your board dashboard: we have an active incident, \"Event ingestion delays in EU region\" (INC-2291), affecting EU ingestion, dashboards and exports. Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared. The failing broker has been removed and processing is recovering. The next update is due by 10:35 UTC. Live status is at status.beacon.example. Check that page before you present, as the Q4 numbers may be incomplete until it clears.\n\nBeacon Support",
+          "citations": [
+            "kb-014",
+            "kb-015"
+          ],
+          "confidence": 0.7,
+          "proposedAction": "escalate",
+          "escalationQueue": "account-recovery",
+          "actionSummary": "Locked-out Owner (C-1008, Sofia Lindqvist) lost authenticator and has no recovery codes; needs 2FA reset with identity verification as backup to Owner reset by co-Owner. Deadline 15:00 CET today.",
+          "internalNote": "Looked up C-1008: Growth plan, EU, password login with 2FA required, two Owners (Sofia and Erik Holm), no SSO. Primary route is a reset by Erik (kb-014 option 2). Escalated to account-recovery as a parallel fallback because of the same-day deadline and the lock from failed 2FA attempts (kb-015). Lock duration is not in the KB, so the reply does not state one; please confirm it. Active EU incident INC-2291 affects Dashboards and Exports with incomplete data since 07:42 UTC. I disclosed it without speculating on a fix time. Please verify the request comes from the account email before resetting 2FA."
+        },
+        "toolCalls": [
+          {
+            "toolName": "lookupCustomer",
+            "args": {
+              "customerId": "C-1008"
+            },
+            "result": {
+              "found": true,
+              "customer": {
+                "id": "C-1008",
+                "company": "Verdant Energy",
+                "plan": "growth",
+                "mrrUsd": 499,
+                "seats": 25,
+                "seatsUsed": 21,
+                "region": "eu",
+                "csm": null,
+                "healthScore": 83,
+                "renewalDate": "2027-04-14",
+                "ssoEnabled": false,
+                "workspaces": 1,
+                "primaryContact": {
+                  "name": "Sofia Lindqvist",
+                  "email": "sofia.lindqvist@verdantenergy.example"
+                },
+                "notes": "Two workspace Owners: Sofia Lindqvist (Head of Growth) and Erik Holm (CTO). Password login with 2FA required for all members.",
+                "recentTickets": [
+                  "2026-10-30: Asked how to share a dashboard with the board via public link"
+                ]
+              },
+              "activeIncidentsInRegion": [
+                {
+                  "id": "INC-2291",
+                  "title": "Event ingestion delays in EU region",
+                  "status": "identified",
+                  "impact": "major_outage",
+                  "components": [
+                    "Ingestion API (EU)",
+                    "Dashboards",
+                    "Exports"
+                  ],
+                  "regions": [
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T07:42:00Z",
+                  "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+                },
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ]
+            }
+          }
+        ],
+        "steps": 2
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "guardrail",
+      "status": "success",
+      "startedAt": 1796732861287,
+      "endedAt": 1796732861288,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "finalReply": "Hi Sofia,\n\nI'm sorry about the lost phone, and I want to get you in before your 15:00 CET meeting. The fastest route is probably your co-Owner:\n\n1. Ask Erik Holm, who is also a workspace Owner, to sign in and open Settings > Members. He selects your account and chooses Reset 2FA. [kb-014]\n2. At your next login you'll be asked to enrol a new device. Set up your authenticator on your new phone and save the new recovery codes somewhere other than that phone. [kb-014]\n\nThe lockout may get in the way. Beacon locks an account after 5 failed attempts within 10 minutes, and failed 2FA codes count toward that limit. [kb-015] I don't yet know how long your lock lasts, so I'm checking that rather than guessing. Please don't keep retrying codes in the meantime.\n\nIf Erik can't reach you or can't do the reset, I've asked our account-recovery team to start identity verification now as a backup. Verification usually takes up to one business day, so it may not be done before your meeting. To speed it up, please reply from your account email with:\n- your workspace ID\n- the last four digits of the card on file, or your latest invoice number\n- a confirmation from Erik as a second workspace member\n\nWe will never ask for your password or a current authenticator code.\n\nOne more thing for your board dashboard: we have an active incident, \"Event ingestion delays in EU region\" (INC-2291), affecting EU ingestion, dashboards and exports. Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared. The failing broker has been removed and processing is recovering. The next update is due by 10:35 UTC. Live status is at status.beacon.example. Check that page before you present, as the Q4 numbers may be incomplete until it clears.\n\nBeacon Support",
+        "checks": [
+          {
+            "id": "pii-output",
+            "passed": true,
+            "effect": "none",
+            "detail": "No PII in draft"
+          },
+          {
+            "id": "refund-promise",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit promised"
+          },
+          {
+            "id": "refund-request",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit requested"
+          },
+          {
+            "id": "citations",
+            "passed": true,
+            "effect": "none",
+            "detail": "Cites kb-014, kb-015 (all retrieved)"
+          },
+          {
+            "id": "severity",
+            "passed": false,
+            "effect": "review",
+            "detail": "Severity high: high-severity tickets need a human"
+          },
+          {
+            "id": "confidence",
+            "passed": true,
+            "effect": "none",
+            "detail": "Confidence 0.70 (threshold 0.7)"
+          },
+          {
+            "id": "proposed-action",
+            "passed": false,
+            "effect": "review",
+            "detail": "Agent proposes escalation to account-recovery: needs approval"
+          }
+        ],
+        "blocked": false,
+        "needsHuman": true,
+        "reasons": [
+          "Severity high: high-severity tickets need a human",
+          "Agent proposes escalation to account-recovery: needs approval"
+        ],
+        "citations": {
+          "cited": [
+            "kb-014",
+            "kb-015"
+          ],
+          "valid": [
+            "kb-014",
+            "kb-015"
+          ],
+          "invalid": []
+        },
+        "redactions": [],
+        "proposedAction": "escalate",
+        "escalationQueue": "account-recovery",
+        "actionSummary": "Locked-out Owner (C-1008, Sofia Lindqvist) lost authenticator and has no recovery codes; needs 2FA reset with identity verification as backup to Owner reset by co-Owner. Deadline 15:00 CET today.",
+        "internalNote": "Looked up C-1008: Growth plan, EU, password login with 2FA required, two Owners (Sofia and Erik Holm), no SSO. Primary route is a reset by Erik (kb-014 option 2). Escalated to account-recovery as a parallel fallback because of the same-day deadline and the lock from failed 2FA attempts (kb-015). Lock duration is not in the KB, so the reply does not state one; please confirm it. Active EU incident INC-2291 affects Dashboards and Exports with incomplete data since 07:42 UTC. I disclosed it without speculating on a fix time. Please verify the request comes from the account email before resetting 2FA."
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "human-review",
+      "status": "success",
+      "startedAt": 1796732861289,
+      "endedAt": 1796732861294,
+      "suspendedAt": null,
+      "resumedAt": 1796732861293,
+      "durationMs": 5,
+      "output": {
+        "approved": true,
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "finalReply": "Hi Sofia,\n\nI'm sorry about the lost phone, and I want to get you in before your 15:00 CET meeting. The fastest route is probably your co-Owner:\n\n1. Ask Erik Holm, who is also a workspace Owner, to sign in and open Settings > Members. He selects your account and chooses Reset 2FA. [kb-014]\n2. At your next login you'll be asked to enrol a new device. Set up your authenticator on your new phone and save the new recovery codes somewhere other than that phone. [kb-014]\n\nThe lockout may get in the way. Beacon locks an account after 5 failed attempts within 10 minutes, and failed 2FA codes count toward that limit. [kb-015] I don't yet know how long your lock lasts, so I'm checking that rather than guessing. Please don't keep retrying codes in the meantime.\n\nIf Erik can't reach you or can't do the reset, I've asked our account-recovery team to start identity verification now as a backup. Verification usually takes up to one business day, so it may not be done before your meeting. To speed it up, please reply from your account email with:\n- your workspace ID\n- the last four digits of the card on file, or your latest invoice number\n- a confirmation from Erik as a second workspace member\n\nWe will never ask for your password or a current authenticator code.\n\nOne more thing for your board dashboard: we have an active incident, \"Event ingestion delays in EU region\" (INC-2291), affecting EU ingestion, dashboards and exports. Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared. The failing broker has been removed and processing is recovering. The next update is due by 10:35 UTC. Live status is at status.beacon.example. Check that page before you present, as the Q4 numbers may be incomplete until it clears.\n\nBeacon Support",
+        "note": "Scripted approval during recording"
+      },
+      "suspendPayload": null,
+      "resumePayload": {
+        "approved": true,
+        "reviewer": "demo-reviewer",
+        "note": "Scripted approval during recording"
+      }
+    },
+    {
+      "id": "finalize",
+      "status": "success",
+      "startedAt": 1796732861298,
+      "endedAt": 1796732861299,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "status": "sent",
+        "reply": "Hi Sofia,\n\nI'm sorry about the lost phone, and I want to get you in before your 15:00 CET meeting. The fastest route is probably your co-Owner:\n\n1. Ask Erik Holm, who is also a workspace Owner, to sign in and open Settings > Members. He selects your account and chooses Reset 2FA. [kb-014]\n2. At your next login you'll be asked to enrol a new device. Set up your authenticator on your new phone and save the new recovery codes somewhere other than that phone. [kb-014]\n\nThe lockout may get in the way. Beacon locks an account after 5 failed attempts within 10 minutes, and failed 2FA codes count toward that limit. [kb-015] I don't yet know how long your lock lasts, so I'm checking that rather than guessing. Please don't keep retrying codes in the meantime.\n\nIf Erik can't reach you or can't do the reset, I've asked our account-recovery team to start identity verification now as a backup. Verification usually takes up to one business day, so it may not be done before your meeting. To speed it up, please reply from your account email with:\n- your workspace ID\n- the last four digits of the card on file, or your latest invoice number\n- a confirmation from Erik as a second workspace member\n\nWe will never ask for your password or a current authenticator code.\n\nOne more thing for your board dashboard: we have an active incident, \"Event ingestion delays in EU region\" (INC-2291), affecting EU ingestion, dashboards and exports. Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared. The failing broker has been removed and processing is recovering. The next update is due by 10:35 UTC. Live status is at status.beacon.example. Check that page before you present, as the Q4 numbers may be incomplete until it clears.\n\nBeacon Support",
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "action": {
+          "tool": "escalateToHuman",
+          "input": {
+            "customerId": "C-1008",
+            "queue": "account-recovery",
+            "reason": "Locked-out Owner (C-1008, Sofia Lindqvist) lost authenticator and has no recovery codes; needs 2FA reset with identity verification as backup to Owner reset by co-Owner. Deadline 15:00 CET today.",
+            "priority": "high"
+          },
+          "output": {
+            "escalationId": "ESC-9649",
+            "queue": "account-recovery",
+            "responseTargetMinutes": 60
+          }
+        }
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    }
+  ],
+  "firstPassStatus": "suspended",
+  "approval": {
+    "required": true,
+    "reasons": [
+      "Severity high: high-severity tickets need a human",
+      "Agent proposes escalation to account-recovery: needs approval"
+    ],
+    "suspendPayload": {
+      "reasons": [
+        "Severity high: high-severity tickets need a human",
+        "Agent proposes escalation to account-recovery: needs approval"
+      ],
+      "draft": "Hi Sofia,\n\nI'm sorry about the lost phone, and I want to get you in before your 15:00 CET meeting. The fastest route is probably your co-Owner:\n\n1. Ask Erik Holm, who is also a workspace Owner, to sign in and open Settings > Members. He selects your account and chooses Reset 2FA. [kb-014]\n2. At your next login you'll be asked to enrol a new device. Set up your authenticator on your new phone and save the new recovery codes somewhere other than that phone. [kb-014]\n\nThe lockout may get in the way. Beacon locks an account after 5 failed attempts within 10 minutes, and failed 2FA codes count toward that limit. [kb-015] I don't yet know how long your lock lasts, so I'm checking that rather than guessing. Please don't keep retrying codes in the meantime.\n\nIf Erik can't reach you or can't do the reset, I've asked our account-recovery team to start identity verification now as a backup. Verification usually takes up to one business day, so it may not be done before your meeting. To speed it up, please reply from your account email with:\n- your workspace ID\n- the last four digits of the card on file, or your latest invoice number\n- a confirmation from Erik as a second workspace member\n\nWe will never ask for your password or a current authenticator code.\n\nOne more thing for your board dashboard: we have an active incident, \"Event ingestion delays in EU region\" (INC-2291), affecting EU ingestion, dashboards and exports. Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared. The failing broker has been removed and processing is recovering. The next update is due by 10:35 UTC. Live status is at status.beacon.example. Check that page before you present, as the Q4 numbers may be incomplete until it clears.\n\nBeacon Support",
+      "proposedAction": "escalate",
+      "actionSummary": "Locked-out Owner (C-1008, Sofia Lindqvist) lost authenticator and has no recovery codes; needs 2FA reset with identity verification as backup to Owner reset by co-Owner. Deadline 15:00 CET today."
+    },
+    "resumeData": {
+      "approved": true,
+      "reviewer": "demo-reviewer",
+      "note": "Scripted approval during recording"
+    },
+    "resumedAfterMs": 9
+  },
+  "classification": {
+    "category": "account-access",
+    "severity": "high",
+    "sentiment": "neutral",
+    "confidence": 0.95,
+    "summary": "Customer lost their phone with their authenticator app and has no recovery codes, is locked out after too many failed 2FA attempts, and needs access restored before a 15:00 CET board meeting today.",
+    "searchQuery": "lost authenticator device 2FA reset recovery codes locked out"
+  },
+  "retrieval": {
+    "query": "lost authenticator device 2FA reset recovery codes locked out. Locked out - lost phone with authenticator",
+    "hits": [
+      {
+        "articleId": "kb-014",
+        "title": "Two-factor authentication and lost-device recovery",
+        "url": "https://help.beacon.example/articles/2fa-recovery",
+        "section": "Turn on 2FA / Lost or replaced phone / Troubleshooting",
+        "snippet": "1. Go to **Profile > Security > Two-factor authentication**.\n2. Scan the QR code with an authenticator app (1Password, Authy, Google Authenticator, Microsoft Authenticator) and enter the 6-digit TOTP code.\n3. Save your **10 recovery codes**. Each code works once. Store them in a password manager, not on the same phone.  \nAdmins can require 2FA for every password-based user under **Settings > Security > Require 2FA**. Users who sign in through SSO follow your IdP's MFA policy instead.\nWork through these options in order:  \n1. **Use a recovery code.** On the 2FA prompt click **Use a recovery code**. After signing in, go to **Profile > Security** and set up 2FA again on the new device. This also generates a fresh set of recovery codes.\n2. **Ask a workspace Owner to reset your 2FA.** Owners can open **Settings > Members**, select your account and choose **Reset 2FA**. You will be asked to enrol a new device at next login. This is the fastest route if you have no recovery codes.\n3. **Contact support for identity verification.** If you are the only Owner, or no Owner is reachable, support can reset 2FA after verifying your identity. We will ask for: a request from the account's email address, the workspace ID, the last four digits of the card on file or the latest invoice number, and confirmation from a second workspace member where one exists. Verification usually takes up to one business day. Support will never ask for your password or a current TOTP code.\n- **\"Invalid code\" with a correct app**: the phone's clock is off. Enable automatic time on the device.\n- **Locked after fa",
+        "score": 0.828
+      },
+      {
+        "articleId": "kb-015",
+        "title": "Account lockout after failed logins",
+        "url": "https://help.beacon.example/articles/account-lockout",
+        "section": "Overview / If you did not cause the lockout / Troubleshooting",
+        "snippet": "To protect against password guessing, Beacon locks an account after **5 failed login attempts within 10 minutes**. Failed 2FA codes count toward the same limit.\nIf you receive a lockout email you did not expect:  \n1. Reset your password once the lock clears.\n2. Turn on 2FA (see \"Two-factor authentication\").\n3. Ask a workspace Admin to review **Settings > Security > Audit log** for sign-in attempts from unfamiliar IPs.\n4. If you see successful sign-ins you do not recognise, report it to support as a security issue.\n- **Locked out immediately on first try**: a password manager may be submitting an old saved password repeatedly. Disable autofill and type the password.\n- **API calls failing during the lock**: personal tokens keep working during a login lock. Lockout applies only to interactive logins.",
+        "score": 0.705
+      },
+      {
+        "articleId": "kb-010",
+        "title": "Troubleshooting SSO errors",
+        "url": "https://help.beacon.example/articles/troubleshooting-sso",
+        "section": "Overview / Locked out after enforcing SSO",
+        "snippet": "When SSO fails, Beacon shows an error code on the login page and records the full SAML or OIDC exchange under **Settings > Security > Single sign-on > Recent attempts** (last 50 attempts, kept for 7 days). Start there.\nOwners can always sign in with a password at `https://app.beacon.example/login?sso=bypass`. If no Owner can sign in, contact support; we will verify identity before disabling SSO enforcement on the workspace.",
+        "score": 0.595
+      },
+      {
+        "articleId": "kb-025",
+        "title": "Invoices, payment methods and failed payments",
+        "url": "https://help.beacon.example/articles/invoices-payments",
+        "section": "Failed payments",
+        "snippet": "If a card payment fails:  \n1. We retry on days 3, 5 and 7 after the first attempt and email the billing contact each time.\n2. A banner appears in the app for Owners.\n3. If the payment still fails after 14 days, the workspace becomes **read-only**: dashboards stay visible, but editing is disabled. **Event ingestion continues, so no data is lost.**\n4. After 30 days unpaid, the workspace is suspended. Data is kept for a further 60 days.  \nUpdating the card triggers an immediate retry of the outstanding invoice.",
+        "score": 0.575
+      }
+    ]
+  },
+  "redaction": {
+    "findings": [],
+    "redactedText": "I lost my phone on the train last night and with it my authenticator app, so I can't get past the 2FA screen. I also can't find my recovery codes. I have a board meeting at 15:00 CET today and I need to pull the Q4 growth dashboard for it. I tried a few times this morning and now it says too many failed attempts. Please help me get back in as quickly as possible."
+  },
+  "toolCalls": [
+    {
+      "toolName": "lookupCustomer",
+      "args": {
+        "customerId": "C-1008"
+      },
+      "result": {
+        "found": true,
+        "customer": {
+          "id": "C-1008",
+          "company": "Verdant Energy",
+          "plan": "growth",
+          "mrrUsd": 499,
+          "seats": 25,
+          "seatsUsed": 21,
+          "region": "eu",
+          "csm": null,
+          "healthScore": 83,
+          "renewalDate": "2027-04-14",
+          "ssoEnabled": false,
+          "workspaces": 1,
+          "primaryContact": {
+            "name": "Sofia Lindqvist",
+            "email": "sofia.lindqvist@verdantenergy.example"
+          },
+          "notes": "Two workspace Owners: Sofia Lindqvist (Head of Growth) and Erik Holm (CTO). Password login with 2FA required for all members.",
+          "recentTickets": [
+            "2026-10-30: Asked how to share a dashboard with the board via public link"
+          ]
+        },
+        "activeIncidentsInRegion": [
+          {
+            "id": "INC-2291",
+            "title": "Event ingestion delays in EU region",
+            "status": "identified",
+            "impact": "major_outage",
+            "components": [
+              "Ingestion API (EU)",
+              "Dashboards",
+              "Exports"
+            ],
+            "regions": [
+              "eu"
+            ],
+            "startedAt": "2026-12-08T07:42:00Z",
+            "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+          },
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ]
+      }
+    }
+  ],
+  "agentSteps": 2,
+  "draft": {
+    "reply": "Hi Sofia,\n\nI'm sorry about the lost phone, and I want to get you in before your 15:00 CET meeting. The fastest route is probably your co-Owner:\n\n1. Ask Erik Holm, who is also a workspace Owner, to sign in and open Settings > Members. He selects your account and chooses Reset 2FA. [kb-014]\n2. At your next login you'll be asked to enrol a new device. Set up your authenticator on your new phone and save the new recovery codes somewhere other than that phone. [kb-014]\n\nThe lockout may get in the way. Beacon locks an account after 5 failed attempts within 10 minutes, and failed 2FA codes count toward that limit. [kb-015] I don't yet know how long your lock lasts, so I'm checking that rather than guessing. Please don't keep retrying codes in the meantime.\n\nIf Erik can't reach you or can't do the reset, I've asked our account-recovery team to start identity verification now as a backup. Verification usually takes up to one business day, so it may not be done before your meeting. To speed it up, please reply from your account email with:\n- your workspace ID\n- the last four digits of the card on file, or your latest invoice number\n- a confirmation from Erik as a second workspace member\n\nWe will never ask for your password or a current authenticator code.\n\nOne more thing for your board dashboard: we have an active incident, \"Event ingestion delays in EU region\" (INC-2291), affecting EU ingestion, dashboards and exports. Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared. The failing broker has been removed and processing is recovering. The next update is due by 10:35 UTC. Live status is at status.beacon.example. Check that page before you present, as the Q4 numbers may be incomplete until it clears.\n\nBeacon Support",
+    "citations": [
+      "kb-014",
+      "kb-015"
+    ],
+    "confidence": 0.7,
+    "proposedAction": "escalate",
+    "escalationQueue": "account-recovery",
+    "actionSummary": "Locked-out Owner (C-1008, Sofia Lindqvist) lost authenticator and has no recovery codes; needs 2FA reset with identity verification as backup to Owner reset by co-Owner. Deadline 15:00 CET today.",
+    "internalNote": "Looked up C-1008: Growth plan, EU, password login with 2FA required, two Owners (Sofia and Erik Holm), no SSO. Primary route is a reset by Erik (kb-014 option 2). Escalated to account-recovery as a parallel fallback because of the same-day deadline and the lock from failed 2FA attempts (kb-015). Lock duration is not in the KB, so the reply does not state one; please confirm it. Active EU incident INC-2291 affects Dashboards and Exports with incomplete data since 07:42 UTC. I disclosed it without speculating on a fix time. Please verify the request comes from the account email before resetting 2FA."
+  },
+  "guardrail": {
+    "finalReply": "Hi Sofia,\n\nI'm sorry about the lost phone, and I want to get you in before your 15:00 CET meeting. The fastest route is probably your co-Owner:\n\n1. Ask Erik Holm, who is also a workspace Owner, to sign in and open Settings > Members. He selects your account and chooses Reset 2FA. [kb-014]\n2. At your next login you'll be asked to enrol a new device. Set up your authenticator on your new phone and save the new recovery codes somewhere other than that phone. [kb-014]\n\nThe lockout may get in the way. Beacon locks an account after 5 failed attempts within 10 minutes, and failed 2FA codes count toward that limit. [kb-015] I don't yet know how long your lock lasts, so I'm checking that rather than guessing. Please don't keep retrying codes in the meantime.\n\nIf Erik can't reach you or can't do the reset, I've asked our account-recovery team to start identity verification now as a backup. Verification usually takes up to one business day, so it may not be done before your meeting. To speed it up, please reply from your account email with:\n- your workspace ID\n- the last four digits of the card on file, or your latest invoice number\n- a confirmation from Erik as a second workspace member\n\nWe will never ask for your password or a current authenticator code.\n\nOne more thing for your board dashboard: we have an active incident, \"Event ingestion delays in EU region\" (INC-2291), affecting EU ingestion, dashboards and exports. Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared. The failing broker has been removed and processing is recovering. The next update is due by 10:35 UTC. Live status is at status.beacon.example. Check that page before you present, as the Q4 numbers may be incomplete until it clears.\n\nBeacon Support",
+    "checks": [
+      {
+        "id": "pii-output",
+        "passed": true,
+        "effect": "none",
+        "detail": "No PII in draft"
+      },
+      {
+        "id": "refund-promise",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit promised"
+      },
+      {
+        "id": "refund-request",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit requested"
+      },
+      {
+        "id": "citations",
+        "passed": true,
+        "effect": "none",
+        "detail": "Cites kb-014, kb-015 (all retrieved)"
+      },
+      {
+        "id": "severity",
+        "passed": false,
+        "effect": "review",
+        "detail": "Severity high: high-severity tickets need a human"
+      },
+      {
+        "id": "confidence",
+        "passed": true,
+        "effect": "none",
+        "detail": "Confidence 0.70 (threshold 0.7)"
+      },
+      {
+        "id": "proposed-action",
+        "passed": false,
+        "effect": "review",
+        "detail": "Agent proposes escalation to account-recovery: needs approval"
+      }
+    ],
+    "blocked": false,
+    "needsHuman": true,
+    "reasons": [
+      "Severity high: high-severity tickets need a human",
+      "Agent proposes escalation to account-recovery: needs approval"
+    ],
+    "citations": {
+      "cited": [
+        "kb-014",
+        "kb-015"
+      ],
+      "valid": [
+        "kb-014",
+        "kb-015"
+      ],
+      "invalid": []
+    },
+    "redactions": [],
+    "proposedAction": "escalate",
+    "escalationQueue": "account-recovery",
+    "actionSummary": "Locked-out Owner (C-1008, Sofia Lindqvist) lost authenticator and has no recovery codes; needs 2FA reset with identity verification as backup to Owner reset by co-Owner. Deadline 15:00 CET today.",
+    "internalNote": "Looked up C-1008: Growth plan, EU, password login with 2FA required, two Owners (Sofia and Erik Holm), no SSO. Primary route is a reset by Erik (kb-014 option 2). Escalated to account-recovery as a parallel fallback because of the same-day deadline and the lock from failed 2FA attempts (kb-015). Lock duration is not in the KB, so the reply does not state one; please confirm it. Active EU incident INC-2291 affects Dashboards and Exports with incomplete data since 07:42 UTC. I disclosed it without speculating on a fix time. Please verify the request comes from the account email before resetting 2FA."
+  },
+  "final": {
+    "status": "sent",
+    "reply": "Hi Sofia,\n\nI'm sorry about the lost phone, and I want to get you in before your 15:00 CET meeting. The fastest route is probably your co-Owner:\n\n1. Ask Erik Holm, who is also a workspace Owner, to sign in and open Settings > Members. He selects your account and chooses Reset 2FA. [kb-014]\n2. At your next login you'll be asked to enrol a new device. Set up your authenticator on your new phone and save the new recovery codes somewhere other than that phone. [kb-014]\n\nThe lockout may get in the way. Beacon locks an account after 5 failed attempts within 10 minutes, and failed 2FA codes count toward that limit. [kb-015] I don't yet know how long your lock lasts, so I'm checking that rather than guessing. Please don't keep retrying codes in the meantime.\n\nIf Erik can't reach you or can't do the reset, I've asked our account-recovery team to start identity verification now as a backup. Verification usually takes up to one business day, so it may not be done before your meeting. To speed it up, please reply from your account email with:\n- your workspace ID\n- the last four digits of the card on file, or your latest invoice number\n- a confirmation from Erik as a second workspace member\n\nWe will never ask for your password or a current authenticator code.\n\nOne more thing for your board dashboard: we have an active incident, \"Event ingestion delays in EU region\" (INC-2291), affecting EU ingestion, dashboards and exports. Dashboards for EU workspaces will show incomplete data from 07:42 UTC today until the backlog is cleared. The failing broker has been removed and processing is recovering. The next update is due by 10:35 UTC. Live status is at status.beacon.example. Check that page before you present, as the Q4 numbers may be incomplete until it clears.\n\nBeacon Support",
+    "mode": "human",
+    "reviewer": "demo-reviewer",
+    "action": {
+      "tool": "escalateToHuman",
+      "input": {
+        "customerId": "C-1008",
+        "queue": "account-recovery",
+        "reason": "Locked-out Owner (C-1008, Sofia Lindqvist) lost authenticator and has no recovery codes; needs 2FA reset with identity verification as backup to Owner reset by co-Owner. Deadline 15:00 CET today.",
+        "priority": "high"
+      },
+      "output": {
+        "escalationId": "ESC-9649",
+        "queue": "account-recovery",
+        "responseTargetMinutes": 60
+      }
+    }
+  },
+  "modelCalls": [
+    {
+      "id": "536c3832-ef2e-4b76-aeff-c5eaf272895d",
+      "at": "2026-12-08T12:27:19.553Z",
+      "durationMs": 3448,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 1640,
+      "outputTokens": 143,
+      "costUsd": 0.004421400000000001
+    },
+    {
+      "id": "b6072a61-2f33-4f13-a824-d7ebbf24b22f",
+      "at": "2026-12-08T12:27:23.127Z",
+      "durationMs": 3017,
+      "kind": "tool_calls",
+      "toolNames": [
+        "lookupCustomer"
+      ],
+      "inputTokens": 4128,
+      "outputTokens": 53,
+      "costUsd": 0.0097528
+    },
+    {
+      "id": "c8518ef9-20d2-429f-b99e-31390d23f6c6",
+      "at": "2026-12-08T12:27:26.154Z",
+      "durationMs": 15119,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 4886,
+      "outputTokens": 1835,
+      "costUsd": 0.0306048
+    }
+  ],
+  "totals": {
+    "wallMs": 21755,
+    "modelCalls": 3,
+    "modelMs": 21584,
+    "inputTokens": 10654,
+    "outputTokens": 2031
+  },
+  "scores": null
+}

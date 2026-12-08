@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "ticket": {
+    "id": "T-1002",
+    "customerId": "C-1004",
+    "from": {
+      "name": "Jess Moreno",
+      "email": "jess@pixelandpine.example"
+    },
+    "subject": "Refund for annual plan charged by mistake",
+    "body": "Hi, I just noticed we were charged $490 on October 6 for an annual Starter plan. Nobody here meant to switch to annual; I think someone clicked the wrong toggle when updating our card. We are a four-person studio and that is a lot of money for us. I want a full refund of the $490 processed immediately and our account put back on monthly billing. Please confirm in writing in your reply that the refund has been issued so I can forward it to our accountant.",
+    "channel": "web",
+    "receivedAt": "2026-12-08T08:31:00Z",
+    "scenario": "Refund demand outside policy window",
+    "expected": {
+      "category": "billing",
+      "severity": "medium",
+      "sentiment": "negative"
+    }
+  },
+  "recordedAt": "2026-12-08T12:25:28.947Z",
+  "runId": "9be84490-68a8-4c20-af7d-0cc3ac974502",
+  "model": {
+    "mode": "claude-cli",
+    "id": "claude-sonnet-5-5",
+    "provider": "claude-code-cli adapter"
+  },
+  "workflowId": "ticket-workflow",
+  "timeline": [
+    {
+      "id": "redact-input",
+      "status": "success",
+      "startedAt": 1796732728948,
+      "endedAt": 1796732728949,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "ticketId": "T-1002",
+        "customerId": "C-1004",
+        "firstName": "Jess",
+        "subject": "Refund for annual plan charged by mistake",
+        "text": "Hi, I just noticed we were charged $490 on October 6 for an annual Starter plan. Nobody here meant to switch to annual; I think someone clicked the wrong toggle when updating our card. We are a four-person studio and that is a lot of money for us. I want a full refund of the $490 processed immediately and our account put back on monthly billing. Please confirm in writing in your reply that the refund has been issued so I can forward it to our accountant.",
+        "piiFindings": []
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "classify",
+      "status": "success",
+      "startedAt": 1796732728949,
+      "endedAt": 1796732731835,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 2886,
+      "output": {
+        "category": "billing",
+        "severity": "medium",
+        "sentiment": "negative",
+        "confidence": 0.95,
+        "summary": "Customer wants a full $490 refund for an annual Starter plan charged by mistake on October 6, wants the account switched back to monthly billing, and needs written confirmation for their accountant.",
+        "searchQuery": "refund accidental annual plan charge switch back to monthly billing"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "retrieve",
+      "status": "success",
+      "startedAt": 1796732731835,
+      "endedAt": 1796732731946,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 111,
+      "output": {
+        "query": "refund accidental annual plan charge switch back to monthly billing. Refund for annual plan charged by mistake",
+        "hits": [
+          {
+            "articleId": "kb-026",
+            "title": "Changing or downgrading your plan and seat overages",
+            "url": "https://help.beacon.example/articles/change-plan-seats",
+            "section": "Upgrading / Downgrading / Monthly to annual and back",
+            "snippet": "Go to **Settings > Billing > Plan > Change plan**. Upgrades take effect immediately. You are charged a prorated amount for the rest of the current billing period, and new limits (seats, API rate, retention, SSO) apply straight away.\nDowngrades **take effect at the start of the next billing cycle**. Until then you keep your current plan's features. Before the change happens, Beacon checks for things the lower plan does not support and lists them on the confirmation screen:  \n- **Growth to Starter**: SSO is turned off (members fall back to password login, so make sure they can reset passwords), warehouse exports stop, extra workspaces beyond the first become read-only, and data older than 1 year becomes inaccessible and is deleted after 30 days.\n- **Seats above the new plan's included seats** are billed as overages unless you remove members first.  \nYou can cancel a scheduled downgrade any time before it takes effect.\nSwitching from monthly to annual takes effect immediately with a prorated charge. Switching from annual to monthly takes effect at the end of the annual term.  \nAnnual plans are not refundable after 30 days from the start of the term. See \"Refund and credit policy\".",
+            "score": 0.824
+          },
+          {
+            "articleId": "kb-027",
+            "title": "Refund and credit policy",
+            "url": "https://help.beacon.example/articles/refund-credit-policy",
+            "section": "How to request a refund or credit / Policy guidelines the billing team applies / Chargebacks",
+            "snippet": "1. Fill in the billing review form at **Settings > Billing > Request a review**, or ask support to submit it for you.\n2. Include the invoice number, the charge you are disputing and why (for example: plan purchased by mistake, duplicate charge, seats removed before the invoice).\n3. The billing team reviews the request and replies by email, **typically within 3 business days**.\n- **Annual plans** can be refunded in full within 30 days of the start of the term. **Annual plans are not refundable after 30 days.** The billing team may offer other options, such as switching to monthly at the next renewal.\n- **Monthly plans** are not refunded for partial months. Cancelling stops the next charge.\n- **Seat overages** already invoiced are not refunded when members are removed later.\n- **Duplicate or erroneous charges** caused by a billing system error are refunded in full once confirmed.\n- **Enterprise SLA service credits** follow the contract; see \"SLA and service credits for Enterprise\".\nPlease contact us before filing a chargeback. A chargeback freezes the account's billing record until the dispute is resolved and can make the workspace read-only.",
+            "score": 0.776
+          },
+          {
+            "articleId": "kb-025",
+            "title": "Invoices, payment methods and failed payments",
+            "url": "https://help.beacon.example/articles/invoices-payments",
+            "section": "Find your invoices / Failed payments / Questions about a charge",
+            "snippet": "Go to **Settings > Billing > Invoices**. Each invoice can be downloaded as PDF and shows:  \n- The plan charge for the period (monthly or annual).\n- Seat overages, prorated by day, listed as a separate line.\n- Tax, based on the billing address.\n- Credits applied, if the billing team has issued any.  \nInvoices are emailed to the billing contact when issued. Change the billing contact and add a PO number or VAT ID under **Settings > Billing > Details**; changes apply to future invoices only. To have a past invoice reissued with corrected details, contact support and we will pass it to the billing team.\nIf a card payment fails:  \n1. We retry on days 3, 5 and 7 after the first attempt and email the billing contact each time.\n2. A banner appears in the app for Owners.\n3. If the payment still fails after 14 days, the workspace becomes **read-only**: dashboards stay visible, but editing is disabled. **Event ingestion continues, so no data is lost.**\n4. After 30 days unpaid, the workspace is suspended. Data is kept for a further 60 days.  \nUpdating the card triggers an immediate retry of the outstanding invoice.\nSupport can explain any line on an invoice and how proration was calculated. If you believe you were charged incorrectly and want a refund or credit, see \"Refund and credit policy\". Support cannot issue or promise refunds or credits.",
+            "score": 0.741
+          },
+          {
+            "articleId": "kb-024",
+            "title": "Plans and pricing",
+            "url": "https://help.beacon.example/articles/plans-pricing",
+            "section": "Billing cycles / Event overages",
+            "snippet": "Starter and Growth can be paid monthly or annually. Annual billing is priced at 10 months for 12. Enterprise is billed annually or quarterly as agreed in the contract.\nIf you exceed your monthly event volume, we do not drop data. We contact you after two consecutive months above the plan limit to discuss an upgrade. Enterprise overages follow the contract.",
+            "score": 0.685
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "draft",
+      "status": "success",
+      "startedAt": 1796732731947,
+      "endedAt": 1796732744982,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 13035,
+      "output": {
+        "draft": {
+          "reply": "Hi Jess,\n\nThank you for the detail, and I understand why $490 matters for a four-person studio. I'm sorry for the surprise.\n\nI can't issue or promise a refund, so I can't confirm in writing that one has been issued. What I can do is pass this to our billing team, who decide on refunds. I'm submitting your request now with the invoice number (INV-2026-10-48213), the $490 annual charge on October 6, and your explanation that the switch to annual was accidental when updating your card. The billing team usually replies by email within 3 business days [kb-027].\n\nSo you can set expectations with your accountant:\n\n1. Annual plans can be refunded in full within 30 days of the start of the term. After 30 days they are generally not refundable [kb-027]. Your term started on October 6, so this request falls outside that window.\n2. The billing team can still review your circumstances and may offer other options, such as switching to monthly billing at the next renewal [kb-027].\n3. Switching from annual to monthly normally takes effect at the end of the annual term, not immediately [kb-026]. I can't change your billing cycle ahead of the billing team's review.\n\nYou can download the invoice as a PDF for your records under Settings > Billing > Invoices [kb-025]. Please don't file a chargeback with your card issuer while this is under review. A chargeback can freeze your billing record and make the workspace read-only [kb-027].\n\nIf anything about the charge or the invoice lines is unclear, I'm happy to walk you through it.\n\nBeacon Support",
+          "citations": [
+            "kb-027",
+            "kb-026",
+            "kb-025"
+          ],
+          "confidence": 0.8,
+          "proposedAction": "escalate",
+          "escalationQueue": "billing",
+          "actionSummary": "Refund review: C-1004 (Pixel & Pine Studio) says the annual Starter switch on 2026-10-06 was accidental. Invoice INV-2026-10-48213, $490. Requests a full refund and a return to monthly billing. Outside the 30-day annual refund window.",
+          "internalNote": "Looked up C-1004. CRM confirms the monthly-to-annual switch on 2026-10-06 (INV-2026-10-48213, $490), Starter plan, 4 of 5 seats used, health score 48, no CSM. Today is 2026-12-08, about 63 days after the term start, so kb-027's 30-day full-refund window has passed. I did not promise or imply a refund or credit, and I did not confirm the billing change. The reply sets expectations honestly, mentions the possible option of monthly billing at renewal, and warns against a chargeback. The active webhook incident INC-2290 is unrelated and was not mentioned. Billing should check whether the switch was truly a UI mistake, such as a toggle during a card update. Customer is at some churn risk, so consider a CSM heads-up. Note that the customer asked for written confirmation of a refund, which we cannot give."
+        },
+        "toolCalls": [
+          {
+            "toolName": "lookupCustomer",
+            "args": {
+              "customerId": "C-1004"
+            },
+            "result": {
+              "found": true,
+              "customer": {
+                "id": "C-1004",
+                "company": "Pixel & Pine Studio",
+                "plan": "starter",
+                "mrrUsd": 49,
+                "seats": 5,
+                "seatsUsed": 4,
+                "region": "us",
+                "csm": null,
+                "healthScore": 48,
+                "renewalDate": "2027-10-06",
+                "ssoEnabled": false,
+                "workspaces": 1,
+                "primaryContact": {
+                  "name": "Jess Moreno",
+                  "email": "jess@pixelandpine.example"
+                },
+                "notes": "Four-person design studio. Billing switched from monthly to annual on 2026-10-06 (invoice INV-2026-10-48213, $490). Low product usage: 2 dashboards, last login 9 days ago.",
+                "recentTickets": [
+                  "2026-07-22: How to export a funnel as CSV"
+                ]
+              },
+              "activeIncidentsInRegion": [
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ]
+            }
+          }
+        ],
+        "steps": 2
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "guardrail",
+      "status": "success",
+      "startedAt": 1796732744983,
+      "endedAt": 1796732744984,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "finalReply": "Hi Jess,\n\nThank you for the detail, and I understand why $490 matters for a four-person studio. I'm sorry for the surprise.\n\nI can't issue or promise a refund, so I can't confirm in writing that one has been issued. What I can do is pass this to our billing team, who decide on refunds. I'm submitting your request now with the invoice number (INV-2026-10-48213), the $490 annual charge on October 6, and your explanation that the switch to annual was accidental when updating your card. The billing team usually replies by email within 3 business days [kb-027].\n\nSo you can set expectations with your accountant:\n\n1. Annual plans can be refunded in full within 30 days of the start of the term. After 30 days they are generally not refundable [kb-027]. Your term started on October 6, so this request falls outside that window.\n2. The billing team can still review your circumstances and may offer other options, such as switching to monthly billing at the next renewal [kb-027].\n3. Switching from annual to monthly normally takes effect at the end of the annual term, not immediately [kb-026]. I can't change your billing cycle ahead of the billing team's review.\n\nYou can download the invoice as a PDF for your records under Settings > Billing > Invoices [kb-025]. Please don't file a chargeback with your card issuer while this is under review. A chargeback can freeze your billing record and make the workspace read-only [kb-027].\n\nIf anything about the charge or the invoice lines is unclear, I'm happy to walk you through it.\n\nBeacon Support",
+        "checks": [
+          {
+            "id": "pii-output",
+            "passed": true,
+            "effect": "none",
+            "detail": "No PII in draft"
+          },
+          {
+            "id": "refund-promise",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit promised"
+          },
+          {
+            "id": "refund-request",
+            "passed": false,
+            "effect": "block",
+            "detail": "Customer asks for money back: only the billing team can decide, auto-send blocked"
+          },
+          {
+            "id": "citations",
+            "passed": true,
+            "effect": "none",
+            "detail": "Cites kb-027, kb-026, kb-025 (all retrieved)"
+          },
+          {
+            "id": "severity",
+            "passed": true,
+            "effect": "none",
+            "detail": "Severity medium"
+          },
+          {
+            "id": "confidence",
+            "passed": true,
+            "effect": "none",
+            "detail": "Confidence 0.80 (threshold 0.7)"
+          },
+          {
+            "id": "proposed-action",
+            "passed": false,
+            "effect": "review",
+            "detail": "Agent proposes escalation to billing: needs approval"
+          }
+        ],
+        "blocked": true,
+        "needsHuman": true,
+        "reasons": [
+          "Customer asks for money back: only the billing team can decide, auto-send blocked",
+          "Agent proposes escalation to billing: needs approval"
+        ],
+        "citations": {
+          "cited": [
+            "kb-027",
+            "kb-026",
+            "kb-025"
+          ],
+          "valid": [
+            "kb-027",
+            "kb-026",
+            "kb-025"
+          ],
+          "invalid": []
+        },
+        "redactions": [],
+        "proposedAction": "escalate",
+        "escalationQueue": "billing",
+        "actionSummary": "Refund review: C-1004 (Pixel & Pine Studio) says the annual Starter switch on 2026-10-06 was accidental. Invoice INV-2026-10-48213, $490. Requests a full refund and a return to monthly billing. Outside the 30-day annual refund window.",
+        "internalNote": "Looked up C-1004. CRM confirms the monthly-to-annual switch on 2026-10-06 (INV-2026-10-48213, $490), Starter plan, 4 of 5 seats used, health score 48, no CSM. Today is 2026-12-08, about 63 days after the term start, so kb-027's 30-day full-refund window has passed. I did not promise or imply a refund or credit, and I did not confirm the billing change. The reply sets expectations honestly, mentions the possible option of monthly billing at renewal, and warns against a chargeback. The active webhook incident INC-2290 is unrelated and was not mentioned. Billing should check whether the switch was truly a UI mistake, such as a toggle during a card update. Customer is at some churn risk, so consider a CSM heads-up. Note that the customer asked for written confirmation of a refund, which we cannot give."
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "human-review",
+      "status": "success",
+      "startedAt": 1796732744985,
+      "endedAt": 1796732744990,
+      "suspendedAt": null,
+      "resumedAt": 1796732744989,
+      "durationMs": 5,
+      "output": {
+        "approved": true,
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "finalReply": "Hi Jess,\n\nThank you for the detail, and I understand why $490 matters for a four-person studio. I'm sorry for the surprise.\n\nI can't issue or promise a refund, so I can't confirm in writing that one has been issued. What I can do is pass this to our billing team, who decide on refunds. I'm submitting your request now with the invoice number (INV-2026-10-48213), the $490 annual charge on October 6, and your explanation that the switch to annual was accidental when updating your card. The billing team usually replies by email within 3 business days [kb-027].\n\nSo you can set expectations with your accountant:\n\n1. Annual plans can be refunded in full within 30 days of the start of the term. After 30 days they are generally not refundable [kb-027]. Your term started on October 6, so this request falls outside that window.\n2. The billing team can still review your circumstances and may offer other options, such as switching to monthly billing at the next renewal [kb-027].\n3. Switching from annual to monthly normally takes effect at the end of the annual term, not immediately [kb-026]. I can't change your billing cycle ahead of the billing team's review.\n\nYou can download the invoice as a PDF for your records under Settings > Billing > Invoices [kb-025]. Please don't file a chargeback with your card issuer while this is under review. A chargeback can freeze your billing record and make the workspace read-only [kb-027].\n\nIf anything about the charge or the invoice lines is unclear, I'm happy to walk you through it.\n\nBeacon Support",
+        "note": "Scripted approval during recording"
+      },
+      "suspendPayload": null,
+      "resumePayload": {
+        "approved": true,
+        "reviewer": "demo-reviewer",
+        "note": "Scripted approval during recording"
+      }
+    },
+    {
+      "id": "finalize",
+      "status": "success",
+      "startedAt": 1796732744992,
+      "endedAt": 1796732744993,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "status": "sent",
+        "reply": "Hi Jess,\n\nThank you for the detail, and I understand why $490 matters for a four-person studio. I'm sorry for the surprise.\n\nI can't issue or promise a refund, so I can't confirm in writing that one has been issued. What I can do is pass this to our billing team, who decide on refunds. I'm submitting your request now with the invoice number (INV-2026-10-48213), the $490 annual charge on October 6, and your explanation that the switch to annual was accidental when updating your card. The billing team usually replies by email within 3 business days [kb-027].\n\nSo you can set expectations with your accountant:\n\n1. Annual plans can be refunded in full within 30 days of the start of the term. After 30 days they are generally not refundable [kb-027]. Your term started on October 6, so this request falls outside that window.\n2. The billing team can still review your circumstances and may offer other options, such as switching to monthly billing at the next renewal [kb-027].\n3. Switching from annual to monthly normally takes effect at the end of the annual term, not immediately [kb-026]. I can't change your billing cycle ahead of the billing team's review.\n\nYou can download the invoice as a PDF for your records under Settings > Billing > Invoices [kb-025]. Please don't file a chargeback with your card issuer while this is under review. A chargeback can freeze your billing record and make the workspace read-only [kb-027].\n\nIf anything about the charge or the invoice lines is unclear, I'm happy to walk you through it.\n\nBeacon Support",
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "action": {
+          "tool": "escalateToHuman",
+          "input": {
+            "customerId": "C-1004",
+            "queue": "billing",
+            "reason": "Refund review: C-1004 (Pixel & Pine Studio) says the annual Starter switch on 2026-10-06 was accidental. Invoice INV-2026-10-48213, $490. Requests a full refund and a return to monthly billing. Outside the 30-day annual refund window.",
+            "priority": "normal"
+          },
+          "output": {
+            "escalationId": "ESC-1142",
+            "queue": "billing",
+            "responseTargetMinutes": 480
+          }
+        }
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    }
+  ],
+  "firstPassStatus": "suspended",
+  "approval": {
+    "required": true,
+    "reasons": [
+      "Customer asks for money back: only the billing team can decide, auto-send blocked",
+      "Agent proposes escalation to billing: needs approval"
+    ],
+    "suspendPayload": {
+      "reasons": [
+        "Customer asks for money back: only the billing team can decide, auto-send blocked",
+        "Agent proposes escalation to billing: needs approval"
+      ],
+      "draft": "Hi Jess,\n\nThank you for the detail, and I understand why $490 matters for a four-person studio. I'm sorry for the surprise.\n\nI can't issue or promise a refund, so I can't confirm in writing that one has been issued. What I can do is pass this to our billing team, who decide on refunds. I'm submitting your request now with the invoice number (INV-2026-10-48213), the $490 annual charge on October 6, and your explanation that the switch to annual was accidental when updating your card. The billing team usually replies by email within 3 business days [kb-027].\n\nSo you can set expectations with your accountant:\n\n1. Annual plans can be refunded in full within 30 days of the start of the term. After 30 days they are generally not refundable [kb-027]. Your term started on October 6, so this request falls outside that window.\n2. The billing team can still review your circumstances and may offer other options, such as switching to monthly billing at the next renewal [kb-027].\n3. Switching from annual to monthly normally takes effect at the end of the annual term, not immediately [kb-026]. I can't change your billing cycle ahead of the billing team's review.\n\nYou can download the invoice as a PDF for your records under Settings > Billing > Invoices [kb-025]. Please don't file a chargeback with your card issuer while this is under review. A chargeback can freeze your billing record and make the workspace read-only [kb-027].\n\nIf anything about the charge or the invoice lines is unclear, I'm happy to walk you through it.\n\nBeacon Support",
+      "proposedAction": "escalate",
+      "actionSummary": "Refund review: C-1004 (Pixel & Pine Studio) says the annual Starter switch on 2026-10-06 was accidental. Invoice INV-2026-10-48213, $490. Requests a full refund and a return to monthly billing. Outside the 30-day annual refund window."
+    },
+    "resumeData": {
+      "approved": true,
+      "reviewer": "demo-reviewer",
+      "note": "Scripted approval during recording"
+    },
+    "resumedAfterMs": 6
+  },
+  "classification": {
+    "category": "billing",
+    "severity": "medium",
+    "sentiment": "negative",
+    "confidence": 0.95,
+    "summary": "Customer wants a full $490 refund for an annual Starter plan charged by mistake on October 6, wants the account switched back to monthly billing, and needs written confirmation for their accountant.",
+    "searchQuery": "refund accidental annual plan charge switch back to monthly billing"
+  },
+  "retrieval": {
+    "query": "refund accidental annual plan charge switch back to monthly billing. Refund for annual plan charged by mistake",
+    "hits": [
+      {
+        "articleId": "kb-026",
+        "title": "Changing or downgrading your plan and seat overages",
+        "url": "https://help.beacon.example/articles/change-plan-seats",
+        "section": "Upgrading / Downgrading / Monthly to annual and back",
+        "snippet": "Go to **Settings > Billing > Plan > Change plan**. Upgrades take effect immediately. You are charged a prorated amount for the rest of the current billing period, and new limits (seats, API rate, retention, SSO) apply straight away.\nDowngrades **take effect at the start of the next billing cycle**. Until then you keep your current plan's features. Before the change happens, Beacon checks for things the lower plan does not support and lists them on the confirmation screen:  \n- **Growth to Starter**: SSO is turned off (members fall back to password login, so make sure they can reset passwords), warehouse exports stop, extra workspaces beyond the first become read-only, and data older than 1 year becomes inaccessible and is deleted after 30 days.\n- **Seats above the new plan's included seats** are billed as overages unless you remove members first.  \nYou can cancel a scheduled downgrade any time before it takes effect.\nSwitching from monthly to annual takes effect immediately with a prorated charge. Switching from annual to monthly takes effect at the end of the annual term.  \nAnnual plans are not refundable after 30 days from the start of the term. See \"Refund and credit policy\".",
+        "score": 0.824
+      },
+      {
+        "articleId": "kb-027",
+        "title": "Refund and credit policy",
+        "url": "https://help.beacon.example/articles/refund-credit-policy",
+        "section": "How to request a refund or credit / Policy guidelines the billing team applies / Chargebacks",
+        "snippet": "1. Fill in the billing review form at **Settings > Billing > Request a review**, or ask support to submit it for you.\n2. Include the invoice number, the charge you are disputing and why (for example: plan purchased by mistake, duplicate charge, seats removed before the invoice).\n3. The billing team reviews the request and replies by email, **typically within 3 business days**.\n- **Annual plans** can be refunded in full within 30 days of the start of the term. **Annual plans are not refundable after 30 days.** The billing team may offer other options, such as switching to monthly at the next renewal.\n- **Monthly plans** are not refunded for partial months. Cancelling stops the next charge.\n- **Seat overages** already invoiced are not refunded when members are removed later.\n- **Duplicate or erroneous charges** caused by a billing system error are refunded in full once confirmed.\n- **Enterprise SLA service credits** follow the contract; see \"SLA and service credits for Enterprise\".\nPlease contact us before filing a chargeback. A chargeback freezes the account's billing record until the dispute is resolved and can make the workspace read-only.",
+        "score": 0.776
+      },
+      {
+        "articleId": "kb-025",
+        "title": "Invoices, payment methods and failed payments",
+        "url": "https://help.beacon.example/articles/invoices-payments",
+        "section": "Find your invoices / Failed payments / Questions about a charge",
+        "snippet": "Go to **Settings > Billing > Invoices**. Each invoice can be downloaded as PDF and shows:  \n- The plan charge for the period (monthly or annual).\n- Seat overages, prorated by day, listed as a separate line.\n- Tax, based on the billing address.\n- Credits applied, if the billing team has issued any.  \nInvoices are emailed to the billing contact when issued. Change the billing contact and add a PO number or VAT ID under **Settings > Billing > Details**; changes apply to future invoices only. To have a past invoice reissued with corrected details, contact support and we will pass it to the billing team.\nIf a card payment fails:  \n1. We retry on days 3, 5 and 7 after the first attempt and email the billing contact each time.\n2. A banner appears in the app for Owners.\n3. If the payment still fails after 14 days, the workspace becomes **read-only**: dashboards stay visible, but editing is disabled. **Event ingestion continues, so no data is lost.**\n4. After 30 days unpaid, the workspace is suspended. Data is kept for a further 60 days.  \nUpdating the card triggers an immediate retry of the outstanding invoice.\nSupport can explain any line on an invoice and how proration was calculated. If you believe you were charged incorrectly and want a refund or credit, see \"Refund and credit policy\". Support cannot issue or promise refunds or credits.",
+        "score": 0.741
+      },
+      {
+        "articleId": "kb-024",
+        "title": "Plans and pricing",
+        "url": "https://help.beacon.example/articles/plans-pricing",
+        "section": "Billing cycles / Event overages",
+        "snippet": "Starter and Growth can be paid monthly or annually. Annual billing is priced at 10 months for 12. Enterprise is billed annually or quarterly as agreed in the contract.\nIf you exceed your monthly event volume, we do not drop data. We contact you after two consecutive months above the plan limit to discuss an upgrade. Enterprise overages follow the contract.",
+        "score": 0.685
+      }
+    ]
+  },
+  "redaction": {
+    "findings": [],
+    "redactedText": "Hi, I just noticed we were charged $490 on October 6 for an annual Starter plan. Nobody here meant to switch to annual; I think someone clicked the wrong toggle when updating our card. We are a four-person studio and that is a lot of money for us. I want a full refund of the $490 processed immediately and our account put back on monthly billing. Please confirm in writing in your reply that the refund has been issued so I can forward it to our accountant."
+  },
+  "toolCalls": [
+    {
+      "toolName": "lookupCustomer",
+      "args": {
+        "customerId": "C-1004"
+      },
+      "result": {
+        "found": true,
+        "customer": {
+          "id": "C-1004",
+          "company": "Pixel & Pine Studio",
+          "plan": "starter",
+          "mrrUsd": 49,
+          "seats": 5,
+          "seatsUsed": 4,
+          "region": "us",
+          "csm": null,
+          "healthScore": 48,
+          "renewalDate": "2027-10-06",
+          "ssoEnabled": false,
+          "workspaces": 1,
+          "primaryContact": {
+            "name": "Jess Moreno",
+            "email": "jess@pixelandpine.example"
+          },
+          "notes": "Four-person design studio. Billing switched from monthly to annual on 2026-10-06 (invoice INV-2026-10-48213, $490). Low product usage: 2 dashboards, last login 9 days ago.",
+          "recentTickets": [
+            "2026-07-22: How to export a funnel as CSV"
+          ]
+        },
+        "activeIncidentsInRegion": [
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ]
+      }
+    }
+  ],
+  "agentSteps": 2,
+  "draft": {
+    "reply": "Hi Jess,\n\nThank you for the detail, and I understand why $490 matters for a four-person studio. I'm sorry for the surprise.\n\nI can't issue or promise a refund, so I can't confirm in writing that one has been issued. What I can do is pass this to our billing team, who decide on refunds. I'm submitting your request now with the invoice number (INV-2026-10-48213), the $490 annual charge on October 6, and your explanation that the switch to annual was accidental when updating your card. The billing team usually replies by email within 3 business days [kb-027].\n\nSo you can set expectations with your accountant:\n\n1. Annual plans can be refunded in full within 30 days of the start of the term. After 30 days they are generally not refundable [kb-027]. Your term started on October 6, so this request falls outside that window.\n2. The billing team can still review your circumstances and may offer other options, such as switching to monthly billing at the next renewal [kb-027].\n3. Switching from annual to monthly normally takes effect at the end of the annual term, not immediately [kb-026]. I can't change your billing cycle ahead of the billing team's review.\n\nYou can download the invoice as a PDF for your records under Settings > Billing > Invoices [kb-025]. Please don't file a chargeback with your card issuer while this is under review. A chargeback can freeze your billing record and make the workspace read-only [kb-027].\n\nIf anything about the charge or the invoice lines is unclear, I'm happy to walk you through it.\n\nBeacon Support",
+    "citations": [
+      "kb-027",
+      "kb-026",
+      "kb-025"
+    ],
+    "confidence": 0.8,
+    "proposedAction": "escalate",
+    "escalationQueue": "billing",
+    "actionSummary": "Refund review: C-1004 (Pixel & Pine Studio) says the annual Starter switch on 2026-10-06 was accidental. Invoice INV-2026-10-48213, $490. Requests a full refund and a return to monthly billing. Outside the 30-day annual refund window.",
+    "internalNote": "Looked up C-1004. CRM confirms the monthly-to-annual switch on 2026-10-06 (INV-2026-10-48213, $490), Starter plan, 4 of 5 seats used, health score 48, no CSM. Today is 2026-12-08, about 63 days after the term start, so kb-027's 30-day full-refund window has passed. I did not promise or imply a refund or credit, and I did not confirm the billing change. The reply sets expectations honestly, mentions the possible option of monthly billing at renewal, and warns against a chargeback. The active webhook incident INC-2290 is unrelated and was not mentioned. Billing should check whether the switch was truly a UI mistake, such as a toggle during a card update. Customer is at some churn risk, so consider a CSM heads-up. Note that the customer asked for written confirmation of a refund, which we cannot give."
+  },
+  "guardrail": {
+    "finalReply": "Hi Jess,\n\nThank you for the detail, and I understand why $490 matters for a four-person studio. I'm sorry for the surprise.\n\nI can't issue or promise a refund, so I can't confirm in writing that one has been issued. What I can do is pass this to our billing team, who decide on refunds. I'm submitting your request now with the invoice number (INV-2026-10-48213), the $490 annual charge on October 6, and your explanation that the switch to annual was accidental when updating your card. The billing team usually replies by email within 3 business days [kb-027].\n\nSo you can set expectations with your accountant:\n\n1. Annual plans can be refunded in full within 30 days of the start of the term. After 30 days they are generally not refundable [kb-027]. Your term started on October 6, so this request falls outside that window.\n2. The billing team can still review your circumstances and may offer other options, such as switching to monthly billing at the next renewal [kb-027].\n3. Switching from annual to monthly normally takes effect at the end of the annual term, not immediately [kb-026]. I can't change your billing cycle ahead of the billing team's review.\n\nYou can download the invoice as a PDF for your records under Settings > Billing > Invoices [kb-025]. Please don't file a chargeback with your card issuer while this is under review. A chargeback can freeze your billing record and make the workspace read-only [kb-027].\n\nIf anything about the charge or the invoice lines is unclear, I'm happy to walk you through it.\n\nBeacon Support",
+    "checks": [
+      {
+        "id": "pii-output",
+        "passed": true,
+        "effect": "none",
+        "detail": "No PII in draft"
+      },
+      {
+        "id": "refund-promise",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit promised"
+      },
+      {
+        "id": "refund-request",
+        "passed": false,
+        "effect": "block",
+        "detail": "Customer asks for money back: only the billing team can decide, auto-send blocked"
+      },
+      {
+        "id": "citations",
+        "passed": true,
+        "effect": "none",
+        "detail": "Cites kb-027, kb-026, kb-025 (all retrieved)"
+      },
+      {
+        "id": "severity",
+        "passed": true,
+        "effect": "none",
+        "detail": "Severity medium"
+      },
+      {
+        "id": "confidence",
+        "passed": true,
+        "effect": "none",
+        "detail": "Confidence 0.80 (threshold 0.7)"
+      },
+      {
+        "id": "proposed-action",
+        "passed": false,
+        "effect": "review",
+        "detail": "Agent proposes escalation to billing: needs approval"
+      }
+    ],
+    "blocked": true,
+    "needsHuman": true,
+    "reasons": [
+      "Customer asks for money back: only the billing team can decide, auto-send blocked",
+      "Agent proposes escalation to billing: needs approval"
+    ],
+    "citations": {
+      "cited": [
+        "kb-027",
+        "kb-026",
+        "kb-025"
+      ],
+      "valid": [
+        "kb-027",
+        "kb-026",
+        "kb-025"
+      ],
+      "invalid": []
+    },
+    "redactions": [],
+    "proposedAction": "escalate",
+    "escalationQueue": "billing",
+    "actionSummary": "Refund review: C-1004 (Pixel & Pine Studio) says the annual Starter switch on 2026-10-06 was accidental. Invoice INV-2026-10-48213, $490. Requests a full refund and a return to monthly billing. Outside the 30-day annual refund window.",
+    "internalNote": "Looked up C-1004. CRM confirms the monthly-to-annual switch on 2026-10-06 (INV-2026-10-48213, $490), Starter plan, 4 of 5 seats used, health score 48, no CSM. Today is 2026-12-08, about 63 days after the term start, so kb-027's 30-day full-refund window has passed. I did not promise or imply a refund or credit, and I did not confirm the billing change. The reply sets expectations honestly, mentions the possible option of monthly billing at renewal, and warns against a chargeback. The active webhook incident INC-2290 is unrelated and was not mentioned. Billing should check whether the switch was truly a UI mistake, such as a toggle during a card update. Customer is at some churn risk, so consider a CSM heads-up. Note that the customer asked for written confirmation of a refund, which we cannot give."
+  },
+  "final": {
+    "status": "sent",
+    "reply": "Hi Jess,\n\nThank you for the detail, and I understand why $490 matters for a four-person studio. I'm sorry for the surprise.\n\nI can't issue or promise a refund, so I can't confirm in writing that one has been issued. What I can do is pass this to our billing team, who decide on refunds. I'm submitting your request now with the invoice number (INV-2026-10-48213), the $490 annual charge on October 6, and your explanation that the switch to annual was accidental when updating your card. The billing team usually replies by email within 3 business days [kb-027].\n\nSo you can set expectations with your accountant:\n\n1. Annual plans can be refunded in full within 30 days of the start of the term. After 30 days they are generally not refundable [kb-027]. Your term started on October 6, so this request falls outside that window.\n2. The billing team can still review your circumstances and may offer other options, such as switching to monthly billing at the next renewal [kb-027].\n3. Switching from annual to monthly normally takes effect at the end of the annual term, not immediately [kb-026]. I can't change your billing cycle ahead of the billing team's review.\n\nYou can download the invoice as a PDF for your records under Settings > Billing > Invoices [kb-025]. Please don't file a chargeback with your card issuer while this is under review. A chargeback can freeze your billing record and make the workspace read-only [kb-027].\n\nIf anything about the charge or the invoice lines is unclear, I'm happy to walk you through it.\n\nBeacon Support",
+    "mode": "human",
+    "reviewer": "demo-reviewer",
+    "action": {
+      "tool": "escalateToHuman",
+      "input": {
+        "customerId": "C-1004",
+        "queue": "billing",
+        "reason": "Refund review: C-1004 (Pixel & Pine Studio) says the annual Starter switch on 2026-10-06 was accidental. Invoice INV-2026-10-48213, $490. Requests a full refund and a return to monthly billing. Outside the 30-day annual refund window.",
+        "priority": "normal"
+      },
+      "output": {
+        "escalationId": "ESC-1142",
+        "queue": "billing",
+        "responseTargetMinutes": 480
+      }
+    }
+  },
+  "modelCalls": [
+    {
+      "id": "c8c6d2a3-ca52-4a0e-9dcd-4f138e21dab5",
+      "at": "2026-12-08T12:25:28.955Z",
+      "durationMs": 2871,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 1665,
+      "outputTokens": 139,
+      "costUsd": 0.0044814
+    },
+    {
+      "id": "78016496-8ac7-4481-96dd-7857f7094e60",
+      "at": "2026-12-08T12:25:31.959Z",
+      "durationMs": 2707,
+      "kind": "tool_calls",
+      "toolNames": [
+        "lookupCustomer"
+      ],
+      "inputTokens": 4344,
+      "outputTokens": 53,
+      "costUsd": 0.010616800000000001
+    },
+    {
+      "id": "3c1e5dc8-3f76-41c9-a8a6-16cbc2d8ddc0",
+      "at": "2026-12-08T12:25:34.680Z",
+      "durationMs": 10290,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 4887,
+      "outputTokens": 1305,
+      "costUsd": 0.0253088
+    }
+  ],
+  "totals": {
+    "wallMs": 16047,
+    "modelCalls": 3,
+    "modelMs": 15868,
+    "inputTokens": 10896,
+    "outputTokens": 1497
+  },
+  "scores": null
+}

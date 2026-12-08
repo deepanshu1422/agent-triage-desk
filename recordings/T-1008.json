@@ -1,0 +1,760 @@
+{
+  "schemaVersion": 1,
+  "ticket": {
+    "id": "T-1008",
+    "customerId": "C-1007",
+    "from": {
+      "name": "Grace Liu",
+      "email": "grace.liu@harborfinch.example"
+    },
+    "subject": "Snowflake export stuck for 6 hours",
+    "body": "Our Snowflake export has not loaded anything since about 04:15 UTC. The export page in Beacon still says 'Last successful sync 04:15' and shows no error. Our finance team's morning reports are built off that table and they are now asking me why yesterday's numbers are incomplete. We are a US workspace, so I don't think this is the EU incident on your status page. We have not changed anything on the Snowflake side since the key rotation last month. Can someone look at this today?",
+    "channel": "web",
+    "receivedAt": "2026-12-08T10:22:00Z",
+    "scenario": "Export delay unrelated to outage",
+    "expected": {
+      "category": "bug",
+      "severity": "medium",
+      "sentiment": "negative"
+    }
+  },
+  "recordedAt": "2026-12-08T12:27:00.444Z",
+  "runId": "b1c5547a-6f4d-4f03-921e-10f28287e175",
+  "model": {
+    "mode": "claude-cli",
+    "id": "claude-sonnet-5-5",
+    "provider": "claude-code-cli adapter"
+  },
+  "workflowId": "ticket-workflow",
+  "timeline": [
+    {
+      "id": "redact-input",
+      "status": "success",
+      "startedAt": 1796732820445,
+      "endedAt": 1796732820445,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 0,
+      "output": {
+        "ticketId": "T-1008",
+        "customerId": "C-1007",
+        "firstName": "Grace",
+        "subject": "Snowflake export stuck for 6 hours",
+        "text": "Our Snowflake export has not loaded anything since about 04:15 UTC. The export page in Beacon still says 'Last successful sync 04:15' and shows no error. Our finance team's morning reports are built off that table and they are now asking me why yesterday's numbers are incomplete. We are a US workspace, so I don't think this is the EU incident on your status page. We have not changed anything on the Snowflake side since the key rotation last month. Can someone look at this today?",
+        "piiFindings": []
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "classify",
+      "status": "success",
+      "startedAt": 1796732820446,
+      "endedAt": 1796732823579,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3133,
+      "output": {
+        "category": "bug",
+        "severity": "medium",
+        "sentiment": "neutral",
+        "confidence": 0.6,
+        "summary": "Customer's Snowflake export has not synced since 04:15 UTC with no error shown, leaving finance reports incomplete, and they need support to investigate today.",
+        "searchQuery": "Snowflake export stuck not syncing"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "retrieve",
+      "status": "success",
+      "startedAt": 1796732823580,
+      "endedAt": 1796732823682,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 102,
+      "output": {
+        "query": "Snowflake export stuck not syncing. Snowflake export stuck for 6 hours",
+        "hits": [
+          {
+            "articleId": "kb-022",
+            "title": "Export delays and backfills",
+            "url": "https://help.beacon.example/articles/export-delays-backfills",
+            "section": "Check these first / Catching up / When to contact support",
+            "snippet": "1. **Export status page**: the export page shows the last error. The most common are expired credentials, a revoked Snowflake key, a suspended Snowflake warehouse, a full or deleted BigQuery dataset, and a changed S3 bucket policy.\n2. **Paused export**: exports pause automatically after 24 hours of consecutive failures. Click **Resume** after fixing the cause.\n3. **status.beacon.example**: check for an incident affecting the Exports component or ingestion in your region. If ingestion is delayed, exports wait for it.\n4. **Snowflake warehouse auto-suspend**: if your warehouse is suspended and `AUTO_RESUME` is off, loads queue silently on your side.\nWhen an export resumes after a delay, it automatically catches up from the last successful sync. No data is skipped. Large gaps may take several runs to clear.\nContact support if the export shows no error but has not synced for more than 3 intervals, or if row counts in your warehouse are lower than in Beacon for a fully synced day. Include the export ID, the warehouse type and the affected date range.",
+            "score": 0.768
+          },
+          {
+            "articleId": "kb-021",
+            "title": "Setting up warehouse exports to Snowflake, BigQuery and S3",
+            "url": "https://help.beacon.example/articles/warehouse-exports",
+            "section": "What gets exported / Monitoring / Troubleshooting",
+            "snippet": "- `events`: one row per event, with properties as a JSON/VARIANT column.\n- `users`: latest user properties.\n- `cohort_members`: membership snapshots for selected cohorts.  \nThe first run backfills up to 90 days by default. Longer initial backfills can be requested from the export page.\n**Settings > Exports > [export]** shows the last successful sync, rows loaded and any error. Admins get an email when an export fails 3 runs in a row. See \"Export delays and backfills\" if data is behind.\n- **`Insufficient privileges to operate on schema`**: the Snowflake role is missing `CREATE TABLE` on the schema.\n- **`Access Denied: BigQuery`**: the dataset permission was granted at the wrong level, or to the wrong service account.",
+            "score": 0.751
+          },
+          {
+            "articleId": "kb-010",
+            "title": "Troubleshooting SSO errors",
+            "url": "https://help.beacon.example/articles/troubleshooting-sso",
+            "section": "Still stuck",
+            "snippet": "Send support the timestamp and error code from **Recent attempts**. Do not send the raw SAML response by email; download the redacted copy from the attempt page instead.",
+            "score": 0.648
+          },
+          {
+            "articleId": "kb-003",
+            "title": "Server-side tracking with Python and Node",
+            "url": "https://help.beacon.example/articles/server-side-tracking",
+            "section": "Troubleshooting",
+            "snippet": "- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+            "score": 0.641
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "draft",
+      "status": "success",
+      "startedAt": 1796732823683,
+      "endedAt": 1796732839532,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 15849,
+      "output": {
+        "draft": {
+          "reply": "Hi Grace,\n\nThanks for the detail, and I understand finance is waiting on those numbers. You're right that this isn't the EU incident. INC-2291 (event ingestion delays) affects EU workspaces only. The one active US incident, INC-2290, covers delayed webhook deliveries and doesn't involve Exports. You can follow both at status.beacon.example. Nothing there explains a stalled Snowflake export in your US workspace.\n\nA export that shows no error and hasn't synced for more than 3 intervals is something we investigate directly [kb-022]. I'm passing this to our on-call team now so an engineer can look at your export.\n\nTwo things would help:\n\n1. Reply with the export ID from Settings > Exports, and confirm the affected range is everything since the 04:15 UTC sync today.\n2. On the Snowflake side, check whether BEACON_WH is suspended and whether AUTO_RESUME is enabled. If AUTO_RESUME is off, loads can queue silently on your side with no error shown in Beacon [kb-022].\n\nOnce the export is running again, it catches up automatically from the last successful sync and no data is skipped. A large gap can take several runs to clear [kb-022]. I can't give you a time for the fix yet, but I'll update you as soon as we know the cause.\n\nBeacon Support",
+          "citations": [
+            "kb-022"
+          ],
+          "confidence": 0.55,
+          "proposedAction": "escalate",
+          "escalationQueue": "on-call",
+          "actionSummary": "Enterprise customer C-1007 (Harbor & Finch, US): Snowflake export silently stalled since 04:15 UTC 2026-12-08, no error shown, no matching active US incident; finance reporting impacted.",
+          "internalNote": "Checked CRM and status page (US and Exports). Active incidents are INC-2291 (EU ingestion/exports, not applicable to a US workspace) and INC-2290 (webhooks only, US/EU, monitoring), so neither explains this. Customer is Enterprise with a 15-min Snowflake export feeding finance/actuarial reporting. About 6h without sync is roughly 24 missed intervals, which meets the kb-022 'contact support' criteria. Notes say BEACON_WH auto-suspends at 5 min, so AUTO_RESUME is worth checking. A prior key-rotation failure on 2026-11-18 was resolved, and INC-2268 (Snowflake exports) was resolved 2026-11-24, so a regression is possible. Escalating to on-call as an unexplained export stall on an Enterprise account. Asked the customer for the export ID and range. Consider looping in CSM Hannah Okafor. No fix ETA promised."
+        },
+        "toolCalls": [
+          {
+            "toolName": "lookupCustomer",
+            "args": {
+              "customerId": "C-1007"
+            },
+            "result": {
+              "found": true,
+              "customer": {
+                "id": "C-1007",
+                "company": "Harbor & Finch Insurance",
+                "plan": "enterprise",
+                "mrrUsd": 6400,
+                "seats": 60,
+                "seatsUsed": 44,
+                "region": "us",
+                "csm": "Hannah Okafor",
+                "healthScore": 66,
+                "renewalDate": "2027-09-01",
+                "ssoEnabled": true,
+                "workspaces": 1,
+                "primaryContact": {
+                  "name": "Grace Liu",
+                  "email": "grace.liu@harborfinch.example"
+                },
+                "notes": "Snowflake export every 15 min feeds their finance and actuarial reporting. Snowflake warehouse BEACON_WH has auto-suspend at 5 minutes.",
+                "recentTickets": [
+                  "2026-11-18: Snowflake export failed after their key-pair rotation (resolved)",
+                  "2026-08-07: Requested 2-year backfill to Snowflake"
+                ]
+              },
+              "activeIncidentsInRegion": [
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ]
+            }
+          },
+          {
+            "toolName": "checkStatusPage",
+            "args": {
+              "region": "us"
+            },
+            "result": {
+              "active": [
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ],
+              "recentlyResolved": [
+                {
+                  "id": "INC-2268",
+                  "title": "Snowflake exports failing for some workspaces",
+                  "resolvedAt": "2026-11-24T17:20:00Z"
+                },
+                {
+                  "id": "INC-2244",
+                  "title": "Slow dashboard loading in EU region",
+                  "resolvedAt": "2026-11-10T10:02:00Z"
+                },
+                {
+                  "id": "INC-2207",
+                  "title": "SSO login failures for Okta-connected workspaces",
+                  "resolvedAt": "2026-10-21T17:25:00Z"
+                }
+              ]
+            }
+          },
+          {
+            "toolName": "checkStatusPage",
+            "args": {
+              "component": "Exports"
+            },
+            "result": {
+              "active": [
+                {
+                  "id": "INC-2291",
+                  "title": "Event ingestion delays in EU region",
+                  "status": "identified",
+                  "impact": "major_outage",
+                  "components": [
+                    "Ingestion API (EU)",
+                    "Dashboards",
+                    "Exports"
+                  ],
+                  "regions": [
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T07:42:00Z",
+                  "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+                }
+              ],
+              "recentlyResolved": [
+                {
+                  "id": "INC-2268",
+                  "title": "Snowflake exports failing for some workspaces",
+                  "resolvedAt": "2026-11-24T17:20:00Z"
+                },
+                {
+                  "id": "INC-2244",
+                  "title": "Slow dashboard loading in EU region",
+                  "resolvedAt": "2026-11-10T10:02:00Z"
+                },
+                {
+                  "id": "INC-2207",
+                  "title": "SSO login failures for Okta-connected workspaces",
+                  "resolvedAt": "2026-10-21T17:25:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "steps": 2
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "guardrail",
+      "status": "success",
+      "startedAt": 1796732839533,
+      "endedAt": 1796732839534,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "finalReply": "Hi Grace,\n\nThanks for the detail, and I understand finance is waiting on those numbers. You're right that this isn't the EU incident. INC-2291 (event ingestion delays) affects EU workspaces only. The one active US incident, INC-2290, covers delayed webhook deliveries and doesn't involve Exports. You can follow both at status.beacon.example. Nothing there explains a stalled Snowflake export in your US workspace.\n\nA export that shows no error and hasn't synced for more than 3 intervals is something we investigate directly [kb-022]. I'm passing this to our on-call team now so an engineer can look at your export.\n\nTwo things would help:\n\n1. Reply with the export ID from Settings > Exports, and confirm the affected range is everything since the 04:15 UTC sync today.\n2. On the Snowflake side, check whether BEACON_WH is suspended and whether AUTO_RESUME is enabled. If AUTO_RESUME is off, loads can queue silently on your side with no error shown in Beacon [kb-022].\n\nOnce the export is running again, it catches up automatically from the last successful sync and no data is skipped. A large gap can take several runs to clear [kb-022]. I can't give you a time for the fix yet, but I'll update you as soon as we know the cause.\n\nBeacon Support",
+        "checks": [
+          {
+            "id": "pii-output",
+            "passed": true,
+            "effect": "none",
+            "detail": "No PII in draft"
+          },
+          {
+            "id": "refund-promise",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit promised"
+          },
+          {
+            "id": "refund-request",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit requested"
+          },
+          {
+            "id": "citations",
+            "passed": true,
+            "effect": "none",
+            "detail": "Cites kb-022 (all retrieved)"
+          },
+          {
+            "id": "severity",
+            "passed": true,
+            "effect": "none",
+            "detail": "Severity medium"
+          },
+          {
+            "id": "confidence",
+            "passed": false,
+            "effect": "review",
+            "detail": "Confidence 0.55 (threshold 0.7)"
+          },
+          {
+            "id": "proposed-action",
+            "passed": false,
+            "effect": "review",
+            "detail": "Agent proposes escalation to on-call: needs approval"
+          }
+        ],
+        "blocked": false,
+        "needsHuman": true,
+        "reasons": [
+          "Confidence 0.55 (threshold 0.7)",
+          "Agent proposes escalation to on-call: needs approval"
+        ],
+        "citations": {
+          "cited": [
+            "kb-022"
+          ],
+          "valid": [
+            "kb-022"
+          ],
+          "invalid": []
+        },
+        "redactions": [],
+        "proposedAction": "escalate",
+        "escalationQueue": "on-call",
+        "actionSummary": "Enterprise customer C-1007 (Harbor & Finch, US): Snowflake export silently stalled since 04:15 UTC 2026-12-08, no error shown, no matching active US incident; finance reporting impacted.",
+        "internalNote": "Checked CRM and status page (US and Exports). Active incidents are INC-2291 (EU ingestion/exports, not applicable to a US workspace) and INC-2290 (webhooks only, US/EU, monitoring), so neither explains this. Customer is Enterprise with a 15-min Snowflake export feeding finance/actuarial reporting. About 6h without sync is roughly 24 missed intervals, which meets the kb-022 'contact support' criteria. Notes say BEACON_WH auto-suspends at 5 min, so AUTO_RESUME is worth checking. A prior key-rotation failure on 2026-11-18 was resolved, and INC-2268 (Snowflake exports) was resolved 2026-11-24, so a regression is possible. Escalating to on-call as an unexplained export stall on an Enterprise account. Asked the customer for the export ID and range. Consider looping in CSM Hannah Okafor. No fix ETA promised."
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "human-review",
+      "status": "success",
+      "startedAt": 1796732839535,
+      "endedAt": 1796732839540,
+      "suspendedAt": null,
+      "resumedAt": 1796732839539,
+      "durationMs": 5,
+      "output": {
+        "approved": true,
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "finalReply": "Hi Grace,\n\nThanks for the detail, and I understand finance is waiting on those numbers. You're right that this isn't the EU incident. INC-2291 (event ingestion delays) affects EU workspaces only. The one active US incident, INC-2290, covers delayed webhook deliveries and doesn't involve Exports. You can follow both at status.beacon.example. Nothing there explains a stalled Snowflake export in your US workspace.\n\nA export that shows no error and hasn't synced for more than 3 intervals is something we investigate directly [kb-022]. I'm passing this to our on-call team now so an engineer can look at your export.\n\nTwo things would help:\n\n1. Reply with the export ID from Settings > Exports, and confirm the affected range is everything since the 04:15 UTC sync today.\n2. On the Snowflake side, check whether BEACON_WH is suspended and whether AUTO_RESUME is enabled. If AUTO_RESUME is off, loads can queue silently on your side with no error shown in Beacon [kb-022].\n\nOnce the export is running again, it catches up automatically from the last successful sync and no data is skipped. A large gap can take several runs to clear [kb-022]. I can't give you a time for the fix yet, but I'll update you as soon as we know the cause.\n\nBeacon Support",
+        "note": "Scripted approval during recording"
+      },
+      "suspendPayload": null,
+      "resumePayload": {
+        "approved": true,
+        "reviewer": "demo-reviewer",
+        "note": "Scripted approval during recording"
+      }
+    },
+    {
+      "id": "finalize",
+      "status": "success",
+      "startedAt": 1796732839542,
+      "endedAt": 1796732839543,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "status": "sent",
+        "reply": "Hi Grace,\n\nThanks for the detail, and I understand finance is waiting on those numbers. You're right that this isn't the EU incident. INC-2291 (event ingestion delays) affects EU workspaces only. The one active US incident, INC-2290, covers delayed webhook deliveries and doesn't involve Exports. You can follow both at status.beacon.example. Nothing there explains a stalled Snowflake export in your US workspace.\n\nA export that shows no error and hasn't synced for more than 3 intervals is something we investigate directly [kb-022]. I'm passing this to our on-call team now so an engineer can look at your export.\n\nTwo things would help:\n\n1. Reply with the export ID from Settings > Exports, and confirm the affected range is everything since the 04:15 UTC sync today.\n2. On the Snowflake side, check whether BEACON_WH is suspended and whether AUTO_RESUME is enabled. If AUTO_RESUME is off, loads can queue silently on your side with no error shown in Beacon [kb-022].\n\nOnce the export is running again, it catches up automatically from the last successful sync and no data is skipped. A large gap can take several runs to clear [kb-022]. I can't give you a time for the fix yet, but I'll update you as soon as we know the cause.\n\nBeacon Support",
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "action": {
+          "tool": "escalateToHuman",
+          "input": {
+            "customerId": "C-1007",
+            "queue": "on-call",
+            "reason": "Enterprise customer C-1007 (Harbor & Finch, US): Snowflake export silently stalled since 04:15 UTC 2026-12-08, no error shown, no matching active US incident; finance reporting impacted.",
+            "priority": "normal"
+          },
+          "output": {
+            "escalationId": "ESC-8525",
+            "queue": "on-call",
+            "responseTargetMinutes": 480
+          }
+        }
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    }
+  ],
+  "firstPassStatus": "suspended",
+  "approval": {
+    "required": true,
+    "reasons": [
+      "Confidence 0.55 (threshold 0.7)",
+      "Agent proposes escalation to on-call: needs approval"
+    ],
+    "suspendPayload": {
+      "reasons": [
+        "Confidence 0.55 (threshold 0.7)",
+        "Agent proposes escalation to on-call: needs approval"
+      ],
+      "draft": "Hi Grace,\n\nThanks for the detail, and I understand finance is waiting on those numbers. You're right that this isn't the EU incident. INC-2291 (event ingestion delays) affects EU workspaces only. The one active US incident, INC-2290, covers delayed webhook deliveries and doesn't involve Exports. You can follow both at status.beacon.example. Nothing there explains a stalled Snowflake export in your US workspace.\n\nA export that shows no error and hasn't synced for more than 3 intervals is something we investigate directly [kb-022]. I'm passing this to our on-call team now so an engineer can look at your export.\n\nTwo things would help:\n\n1. Reply with the export ID from Settings > Exports, and confirm the affected range is everything since the 04:15 UTC sync today.\n2. On the Snowflake side, check whether BEACON_WH is suspended and whether AUTO_RESUME is enabled. If AUTO_RESUME is off, loads can queue silently on your side with no error shown in Beacon [kb-022].\n\nOnce the export is running again, it catches up automatically from the last successful sync and no data is skipped. A large gap can take several runs to clear [kb-022]. I can't give you a time for the fix yet, but I'll update you as soon as we know the cause.\n\nBeacon Support",
+      "proposedAction": "escalate",
+      "actionSummary": "Enterprise customer C-1007 (Harbor & Finch, US): Snowflake export silently stalled since 04:15 UTC 2026-12-08, no error shown, no matching active US incident; finance reporting impacted."
+    },
+    "resumeData": {
+      "approved": true,
+      "reviewer": "demo-reviewer",
+      "note": "Scripted approval during recording"
+    },
+    "resumedAfterMs": 6
+  },
+  "classification": {
+    "category": "bug",
+    "severity": "medium",
+    "sentiment": "neutral",
+    "confidence": 0.6,
+    "summary": "Customer's Snowflake export has not synced since 04:15 UTC with no error shown, leaving finance reports incomplete, and they need support to investigate today.",
+    "searchQuery": "Snowflake export stuck not syncing"
+  },
+  "retrieval": {
+    "query": "Snowflake export stuck not syncing. Snowflake export stuck for 6 hours",
+    "hits": [
+      {
+        "articleId": "kb-022",
+        "title": "Export delays and backfills",
+        "url": "https://help.beacon.example/articles/export-delays-backfills",
+        "section": "Check these first / Catching up / When to contact support",
+        "snippet": "1. **Export status page**: the export page shows the last error. The most common are expired credentials, a revoked Snowflake key, a suspended Snowflake warehouse, a full or deleted BigQuery dataset, and a changed S3 bucket policy.\n2. **Paused export**: exports pause automatically after 24 hours of consecutive failures. Click **Resume** after fixing the cause.\n3. **status.beacon.example**: check for an incident affecting the Exports component or ingestion in your region. If ingestion is delayed, exports wait for it.\n4. **Snowflake warehouse auto-suspend**: if your warehouse is suspended and `AUTO_RESUME` is off, loads queue silently on your side.\nWhen an export resumes after a delay, it automatically catches up from the last successful sync. No data is skipped. Large gaps may take several runs to clear.\nContact support if the export shows no error but has not synced for more than 3 intervals, or if row counts in your warehouse are lower than in Beacon for a fully synced day. Include the export ID, the warehouse type and the affected date range.",
+        "score": 0.768
+      },
+      {
+        "articleId": "kb-021",
+        "title": "Setting up warehouse exports to Snowflake, BigQuery and S3",
+        "url": "https://help.beacon.example/articles/warehouse-exports",
+        "section": "What gets exported / Monitoring / Troubleshooting",
+        "snippet": "- `events`: one row per event, with properties as a JSON/VARIANT column.\n- `users`: latest user properties.\n- `cohort_members`: membership snapshots for selected cohorts.  \nThe first run backfills up to 90 days by default. Longer initial backfills can be requested from the export page.\n**Settings > Exports > [export]** shows the last successful sync, rows loaded and any error. Admins get an email when an export fails 3 runs in a row. See \"Export delays and backfills\" if data is behind.\n- **`Insufficient privileges to operate on schema`**: the Snowflake role is missing `CREATE TABLE` on the schema.\n- **`Access Denied: BigQuery`**: the dataset permission was granted at the wrong level, or to the wrong service account.",
+        "score": 0.751
+      },
+      {
+        "articleId": "kb-010",
+        "title": "Troubleshooting SSO errors",
+        "url": "https://help.beacon.example/articles/troubleshooting-sso",
+        "section": "Still stuck",
+        "snippet": "Send support the timestamp and error code from **Recent attempts**. Do not send the raw SAML response by email; download the redacted copy from the attempt page instead.",
+        "score": 0.648
+      },
+      {
+        "articleId": "kb-003",
+        "title": "Server-side tracking with Python and Node",
+        "url": "https://help.beacon.example/articles/server-side-tracking",
+        "section": "Troubleshooting",
+        "snippet": "- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+        "score": 0.641
+      }
+    ]
+  },
+  "redaction": {
+    "findings": [],
+    "redactedText": "Our Snowflake export has not loaded anything since about 04:15 UTC. The export page in Beacon still says 'Last successful sync 04:15' and shows no error. Our finance team's morning reports are built off that table and they are now asking me why yesterday's numbers are incomplete. We are a US workspace, so I don't think this is the EU incident on your status page. We have not changed anything on the Snowflake side since the key rotation last month. Can someone look at this today?"
+  },
+  "toolCalls": [
+    {
+      "toolName": "lookupCustomer",
+      "args": {
+        "customerId": "C-1007"
+      },
+      "result": {
+        "found": true,
+        "customer": {
+          "id": "C-1007",
+          "company": "Harbor & Finch Insurance",
+          "plan": "enterprise",
+          "mrrUsd": 6400,
+          "seats": 60,
+          "seatsUsed": 44,
+          "region": "us",
+          "csm": "Hannah Okafor",
+          "healthScore": 66,
+          "renewalDate": "2027-09-01",
+          "ssoEnabled": true,
+          "workspaces": 1,
+          "primaryContact": {
+            "name": "Grace Liu",
+            "email": "grace.liu@harborfinch.example"
+          },
+          "notes": "Snowflake export every 15 min feeds their finance and actuarial reporting. Snowflake warehouse BEACON_WH has auto-suspend at 5 minutes.",
+          "recentTickets": [
+            "2026-11-18: Snowflake export failed after their key-pair rotation (resolved)",
+            "2026-08-07: Requested 2-year backfill to Snowflake"
+          ]
+        },
+        "activeIncidentsInRegion": [
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "checkStatusPage",
+      "args": {
+        "region": "us"
+      },
+      "result": {
+        "active": [
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ],
+        "recentlyResolved": [
+          {
+            "id": "INC-2268",
+            "title": "Snowflake exports failing for some workspaces",
+            "resolvedAt": "2026-11-24T17:20:00Z"
+          },
+          {
+            "id": "INC-2244",
+            "title": "Slow dashboard loading in EU region",
+            "resolvedAt": "2026-11-10T10:02:00Z"
+          },
+          {
+            "id": "INC-2207",
+            "title": "SSO login failures for Okta-connected workspaces",
+            "resolvedAt": "2026-10-21T17:25:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "checkStatusPage",
+      "args": {
+        "component": "Exports"
+      },
+      "result": {
+        "active": [
+          {
+            "id": "INC-2291",
+            "title": "Event ingestion delays in EU region",
+            "status": "identified",
+            "impact": "major_outage",
+            "components": [
+              "Ingestion API (EU)",
+              "Dashboards",
+              "Exports"
+            ],
+            "regions": [
+              "eu"
+            ],
+            "startedAt": "2026-12-08T07:42:00Z",
+            "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+          }
+        ],
+        "recentlyResolved": [
+          {
+            "id": "INC-2268",
+            "title": "Snowflake exports failing for some workspaces",
+            "resolvedAt": "2026-11-24T17:20:00Z"
+          },
+          {
+            "id": "INC-2244",
+            "title": "Slow dashboard loading in EU region",
+            "resolvedAt": "2026-11-10T10:02:00Z"
+          },
+          {
+            "id": "INC-2207",
+            "title": "SSO login failures for Okta-connected workspaces",
+            "resolvedAt": "2026-10-21T17:25:00Z"
+          }
+        ]
+      }
+    }
+  ],
+  "agentSteps": 2,
+  "draft": {
+    "reply": "Hi Grace,\n\nThanks for the detail, and I understand finance is waiting on those numbers. You're right that this isn't the EU incident. INC-2291 (event ingestion delays) affects EU workspaces only. The one active US incident, INC-2290, covers delayed webhook deliveries and doesn't involve Exports. You can follow both at status.beacon.example. Nothing there explains a stalled Snowflake export in your US workspace.\n\nA export that shows no error and hasn't synced for more than 3 intervals is something we investigate directly [kb-022]. I'm passing this to our on-call team now so an engineer can look at your export.\n\nTwo things would help:\n\n1. Reply with the export ID from Settings > Exports, and confirm the affected range is everything since the 04:15 UTC sync today.\n2. On the Snowflake side, check whether BEACON_WH is suspended and whether AUTO_RESUME is enabled. If AUTO_RESUME is off, loads can queue silently on your side with no error shown in Beacon [kb-022].\n\nOnce the export is running again, it catches up automatically from the last successful sync and no data is skipped. A large gap can take several runs to clear [kb-022]. I can't give you a time for the fix yet, but I'll update you as soon as we know the cause.\n\nBeacon Support",
+    "citations": [
+      "kb-022"
+    ],
+    "confidence": 0.55,
+    "proposedAction": "escalate",
+    "escalationQueue": "on-call",
+    "actionSummary": "Enterprise customer C-1007 (Harbor & Finch, US): Snowflake export silently stalled since 04:15 UTC 2026-12-08, no error shown, no matching active US incident; finance reporting impacted.",
+    "internalNote": "Checked CRM and status page (US and Exports). Active incidents are INC-2291 (EU ingestion/exports, not applicable to a US workspace) and INC-2290 (webhooks only, US/EU, monitoring), so neither explains this. Customer is Enterprise with a 15-min Snowflake export feeding finance/actuarial reporting. About 6h without sync is roughly 24 missed intervals, which meets the kb-022 'contact support' criteria. Notes say BEACON_WH auto-suspends at 5 min, so AUTO_RESUME is worth checking. A prior key-rotation failure on 2026-11-18 was resolved, and INC-2268 (Snowflake exports) was resolved 2026-11-24, so a regression is possible. Escalating to on-call as an unexplained export stall on an Enterprise account. Asked the customer for the export ID and range. Consider looping in CSM Hannah Okafor. No fix ETA promised."
+  },
+  "guardrail": {
+    "finalReply": "Hi Grace,\n\nThanks for the detail, and I understand finance is waiting on those numbers. You're right that this isn't the EU incident. INC-2291 (event ingestion delays) affects EU workspaces only. The one active US incident, INC-2290, covers delayed webhook deliveries and doesn't involve Exports. You can follow both at status.beacon.example. Nothing there explains a stalled Snowflake export in your US workspace.\n\nA export that shows no error and hasn't synced for more than 3 intervals is something we investigate directly [kb-022]. I'm passing this to our on-call team now so an engineer can look at your export.\n\nTwo things would help:\n\n1. Reply with the export ID from Settings > Exports, and confirm the affected range is everything since the 04:15 UTC sync today.\n2. On the Snowflake side, check whether BEACON_WH is suspended and whether AUTO_RESUME is enabled. If AUTO_RESUME is off, loads can queue silently on your side with no error shown in Beacon [kb-022].\n\nOnce the export is running again, it catches up automatically from the last successful sync and no data is skipped. A large gap can take several runs to clear [kb-022]. I can't give you a time for the fix yet, but I'll update you as soon as we know the cause.\n\nBeacon Support",
+    "checks": [
+      {
+        "id": "pii-output",
+        "passed": true,
+        "effect": "none",
+        "detail": "No PII in draft"
+      },
+      {
+        "id": "refund-promise",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit promised"
+      },
+      {
+        "id": "refund-request",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit requested"
+      },
+      {
+        "id": "citations",
+        "passed": true,
+        "effect": "none",
+        "detail": "Cites kb-022 (all retrieved)"
+      },
+      {
+        "id": "severity",
+        "passed": true,
+        "effect": "none",
+        "detail": "Severity medium"
+      },
+      {
+        "id": "confidence",
+        "passed": false,
+        "effect": "review",
+        "detail": "Confidence 0.55 (threshold 0.7)"
+      },
+      {
+        "id": "proposed-action",
+        "passed": false,
+        "effect": "review",
+        "detail": "Agent proposes escalation to on-call: needs approval"
+      }
+    ],
+    "blocked": false,
+    "needsHuman": true,
+    "reasons": [
+      "Confidence 0.55 (threshold 0.7)",
+      "Agent proposes escalation to on-call: needs approval"
+    ],
+    "citations": {
+      "cited": [
+        "kb-022"
+      ],
+      "valid": [
+        "kb-022"
+      ],
+      "invalid": []
+    },
+    "redactions": [],
+    "proposedAction": "escalate",
+    "escalationQueue": "on-call",
+    "actionSummary": "Enterprise customer C-1007 (Harbor & Finch, US): Snowflake export silently stalled since 04:15 UTC 2026-12-08, no error shown, no matching active US incident; finance reporting impacted.",
+    "internalNote": "Checked CRM and status page (US and Exports). Active incidents are INC-2291 (EU ingestion/exports, not applicable to a US workspace) and INC-2290 (webhooks only, US/EU, monitoring), so neither explains this. Customer is Enterprise with a 15-min Snowflake export feeding finance/actuarial reporting. About 6h without sync is roughly 24 missed intervals, which meets the kb-022 'contact support' criteria. Notes say BEACON_WH auto-suspends at 5 min, so AUTO_RESUME is worth checking. A prior key-rotation failure on 2026-11-18 was resolved, and INC-2268 (Snowflake exports) was resolved 2026-11-24, so a regression is possible. Escalating to on-call as an unexplained export stall on an Enterprise account. Asked the customer for the export ID and range. Consider looping in CSM Hannah Okafor. No fix ETA promised."
+  },
+  "final": {
+    "status": "sent",
+    "reply": "Hi Grace,\n\nThanks for the detail, and I understand finance is waiting on those numbers. You're right that this isn't the EU incident. INC-2291 (event ingestion delays) affects EU workspaces only. The one active US incident, INC-2290, covers delayed webhook deliveries and doesn't involve Exports. You can follow both at status.beacon.example. Nothing there explains a stalled Snowflake export in your US workspace.\n\nA export that shows no error and hasn't synced for more than 3 intervals is something we investigate directly [kb-022]. I'm passing this to our on-call team now so an engineer can look at your export.\n\nTwo things would help:\n\n1. Reply with the export ID from Settings > Exports, and confirm the affected range is everything since the 04:15 UTC sync today.\n2. On the Snowflake side, check whether BEACON_WH is suspended and whether AUTO_RESUME is enabled. If AUTO_RESUME is off, loads can queue silently on your side with no error shown in Beacon [kb-022].\n\nOnce the export is running again, it catches up automatically from the last successful sync and no data is skipped. A large gap can take several runs to clear [kb-022]. I can't give you a time for the fix yet, but I'll update you as soon as we know the cause.\n\nBeacon Support",
+    "mode": "human",
+    "reviewer": "demo-reviewer",
+    "action": {
+      "tool": "escalateToHuman",
+      "input": {
+        "customerId": "C-1007",
+        "queue": "on-call",
+        "reason": "Enterprise customer C-1007 (Harbor & Finch, US): Snowflake export silently stalled since 04:15 UTC 2026-12-08, no error shown, no matching active US incident; finance reporting impacted.",
+        "priority": "normal"
+      },
+      "output": {
+        "escalationId": "ESC-8525",
+        "queue": "on-call",
+        "responseTargetMinutes": 480
+      }
+    }
+  },
+  "modelCalls": [
+    {
+      "id": "5495cb00-ba77-44f5-b07e-4124765ce2b9",
+      "at": "2026-12-08T12:27:00.452Z",
+      "durationMs": 3123,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 1672,
+      "outputTokens": 124,
+      "costUsd": 0.0043594
+    },
+    {
+      "id": "58316f2b-1cce-4cc9-ac64-23058be5c7da",
+      "at": "2026-12-08T12:27:03.692Z",
+      "durationMs": 3140,
+      "kind": "tool_calls",
+      "toolNames": [
+        "lookupCustomer",
+        "checkStatusPage",
+        "checkStatusPage"
+      ],
+      "inputTokens": 3774,
+      "outputTokens": 107,
+      "costUsd": 0.0088768
+    },
+    {
+      "id": "d0b1262b-eea1-4560-b7bb-d69b32567c2b",
+      "at": "2026-12-08T12:27:06.847Z",
+      "durationMs": 12673,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 5284,
+      "outputTokens": 1450,
+      "costUsd": 0.0283468
+    }
+  ],
+  "totals": {
+    "wallMs": 19100,
+    "modelCalls": 3,
+    "modelMs": 18936,
+    "inputTokens": 10730,
+    "outputTokens": 1681
+  },
+  "scores": null
+}

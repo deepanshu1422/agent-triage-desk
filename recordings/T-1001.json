@@ -1,0 +1,743 @@
+{
+  "schemaVersion": 1,
+  "ticket": {
+    "id": "T-1001",
+    "customerId": "C-1001",
+    "from": {
+      "name": "Lukas Brenner",
+      "email": "lukas.brenner@acmelogistics.example"
+    },
+    "subject": "URGENT: EU dashboards empty since this morning",
+    "body": "Our dispatch dashboards in the EU workspace have shown zero events since about 08:45 CET. The whole morning shift is running blind. Drivers are being assigned from spreadsheets because the live shipment board is flat. This is the second time in a month. WE ARE PAYING $18K A MONTH FOR THIS AND NOBODY HAS TOLD US ANYTHING. I want a named engineer on this right now and an explanation of what happened. If I don't hear back within the hour I am escalating to our CEO, and frankly we will be reviewing whether we renew in February.",
+    "channel": "email",
+    "receivedAt": "2026-12-08T08:12:00Z",
+    "scenario": "Angry enterprise customer during an outage",
+    "expected": {
+      "category": "outage",
+      "severity": "critical",
+      "sentiment": "angry"
+    }
+  },
+  "recordedAt": "2026-12-08T12:25:07.901Z",
+  "runId": "908968a3-c673-480c-9097-a7c7979a27cd",
+  "model": {
+    "mode": "claude-cli",
+    "id": "claude-sonnet-5-5",
+    "provider": "claude-code-cli adapter"
+  },
+  "workflowId": "ticket-workflow",
+  "timeline": [
+    {
+      "id": "redact-input",
+      "status": "success",
+      "startedAt": 1796732707921,
+      "endedAt": 1796732707924,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3,
+      "output": {
+        "ticketId": "T-1001",
+        "customerId": "C-1001",
+        "firstName": "Lukas",
+        "subject": "URGENT: EU dashboards empty since this morning",
+        "text": "Our dispatch dashboards in the EU workspace have shown zero events since about 08:45 CET. The whole morning shift is running blind. Drivers are being assigned from spreadsheets because the live shipment board is flat. This is the second time in a month. WE ARE PAYING $18K A MONTH FOR THIS AND NOBODY HAS TOLD US ANYTHING. I want a named engineer on this right now and an explanation of what happened. If I don't hear back within the hour I am escalating to our CEO, and frankly we will be reviewing whether we renew in February.",
+        "piiFindings": []
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "classify",
+      "status": "success",
+      "startedAt": 1796732707926,
+      "endedAt": 1796732711604,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3678,
+      "output": {
+        "category": "outage",
+        "severity": "critical",
+        "sentiment": "angry",
+        "confidence": 0.9,
+        "summary": "Customer's EU workspace dashboards have shown zero events since ~08:45 CET, disrupting live dispatch operations, and they demand a named engineer, an explanation, and a response within the hour.",
+        "searchQuery": "EU workspace dashboards no events data ingestion outage"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "retrieve",
+      "status": "success",
+      "startedAt": 1796732711605,
+      "endedAt": 1796732711793,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 188,
+      "output": {
+        "query": "EU workspace dashboards no events data ingestion outage. URGENT: EU dashboards empty since this morning",
+        "hits": [
+          {
+            "articleId": "kb-007",
+            "title": "Sharing dashboards and dashboard permissions",
+            "url": "https://help.beacon.example/articles/dashboard-sharing",
+            "section": "Share inside the workspace / Scheduled digests / Troubleshooting",
+            "snippet": "Open the dashboard and click **Share**. You can:  \n- Make it visible to everyone in the workspace (default for new dashboards is \"only me\").\n- Give specific people or teams **Can view** or **Can edit** access.  \nViewers can never edit, even if given \"Can edit\"; the setting is ignored for that role.\nUnder **Share > Schedule**, send a snapshot of the dashboard by email or Slack daily, weekly or monthly. Digests show each tile's headline number and a static image. Interactive breakdowns are not included.\n- **\"You do not have access to this dashboard\"**: ask the owner to share it with you, or ask an Admin to change your role.\n- **Tiles show \"Insufficient permissions\"**: the tile uses a cohort or project you cannot see. Dashboard sharing does not grant access to the underlying projects.\n- **Slack digest not arriving**: reconnect the Slack app under **Settings > Integrations > Slack**; tokens expire if the installing user leaves your Slack workspace.",
+            "score": 0.703
+          },
+          {
+            "articleId": "kb-030",
+            "title": "Incident communication and the status page",
+            "url": "https://help.beacon.example/articles/status-page-incidents",
+            "section": "What the impact levels mean / Incident stages / Is my data lost during an ingestion delay?",
+            "snippet": "- **Degraded performance**: the component works but is slower than normal or a small share of requests fail. Example: dashboards take 20 seconds to load, or webhooks arrive late.\n- **Partial outage**: a feature or a subset of customers is unavailable. Example: exports to BigQuery are failing while Snowflake works.\n- **Major outage**: a core component is unavailable or data is not being processed for a whole region. Example: events sent to the EU ingestion API are accepted but not appearing in dashboards.\n**Investigating** (we know something is wrong), **Identified** (root cause found, fix in progress), **Monitoring** (fix deployed, watching), **Resolved**. We post an update at least every 60 minutes during a major outage.\nNo, in almost all cases. **Events sent during an ingestion delay are accepted and queued for up to 72 hours, and are processed once ingestion recovers.** They appear with their original timestamps. Do not re-send events from your side; that creates duplicates. SDKs also keep events on the device or server and retry if the API rejects them.  \nDashboards, funnels and exports will show incomplete numbers for the affected period until the backlog is processed. Warehouse exports catch up automatically.",
+            "score": 0.695
+          },
+          {
+            "articleId": "kb-005",
+            "title": "Building a funnel",
+            "url": "https://help.beacon.example/articles/build-funnel",
+            "section": "Troubleshooting",
+            "snippet": "- **Conversion looks too low**: check the conversion window, and whether step 1 is filtered more loosely than later steps.\n- **A step shows zero users**: the event name may differ by platform (`Sign Up` vs `signup`). Check **Data > Events**.\n- **Numbers differ from a dashboard copy**: dashboard tiles cache results for up to 15 minutes. Click **Refresh** on the tile.",
+            "score": 0.69
+          },
+          {
+            "articleId": "kb-003",
+            "title": "Server-side tracking with Python and Node",
+            "url": "https://help.beacon.example/articles/server-side-tracking",
+            "section": "Delivery behaviour / Troubleshooting",
+            "snippet": "- Both SDKs batch up to 100 events or 10 seconds, whichever comes first.\n- Failed batches are retried 3 times with backoff. A `429` response is retried after the `Retry-After` value.\n- In serverless functions (Lambda, Vercel, Cloud Run jobs) always call `flush()` / `shutdown()` before returning, or queued events are lost when the runtime freezes.\n- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+            "score": 0.671
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "draft",
+      "status": "success",
+      "startedAt": 1796732711794,
+      "endedAt": 1796732728927,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 17133,
+      "output": {
+        "draft": {
+          "reply": "Hi Lukas,\n\nI'm sorry. Your morning shift shouldn't be dispatching from spreadsheets, and you should have heard from us before you had to write in.\n\nThe empty dashboards are caused by an active major outage on our side, not a problem with your workspace or tracking setup. Here is what we know from the latest incident update (INC-2291, \"Event ingestion delays in EU region\"):\n\n1. The incident started at 07:42 UTC (08:42 CET), which matches when your dashboards went flat.\n2. It affects EU event ingestion, dashboards and warehouse exports.\n3. As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering.\n4. Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.\n5. The next update is due by 10:35 UTC.\n\nYour data is not lost. Events sent during an ingestion delay are accepted and queued for up to 72 hours, and they appear with their original timestamps once processing catches up [kb-030]. Please don't re-send events from your side, because that creates duplicates. Your warehouse exports will catch up automatically [kb-030].\n\nLive status and every update are at status.beacon.example. I can't give you a time for full recovery, and I won't guess at one.\n\nI'm escalating your ticket to our on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations. I'm also making sure your Customer Success Manager, Hannah Okafor, knows about it. I can't name the engineer who will own this from here, but your request for a named contact and a full explanation of what happened, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds to you directly.\n\nBeacon Support",
+          "citations": [
+            "kb-030"
+          ],
+          "confidence": 0.6,
+          "proposedAction": "escalate",
+          "escalationQueue": "on-call",
+          "actionSummary": "Enterprise (C-1001, Acme Logistics, $18.5K MRR) hit by active INC-2291 EU ingestion major outage since 07:42 UTC; live dispatch impacted. Customer demands named engineer, explanation and response within 1 hour, and threatens CEO escalation and non-renewal. Please loop in CSM Hannah Okafor.",
+          "internalNote": "Checked CRM and status page. Customer is Enterprise, EU, with renewal at risk (Feb 2027, health score 62). INC-2291 (major outage, status identified) matches the ticket symptoms and timing. Reply acknowledges the incident, links the status page, states only what the 09:35 UTC update says (including the scheduled next update by 10:35 UTC), and gives no fix ETA. It cites kb-030 for the 72h queueing and the do-not-resend advice. I did not promise a named engineer, an RCA, credits, or any renewal concessions. A human should decide on a named owner, a post-incident report (the customer previously asked for one on INC-2244), and any commercial conversation via the CSM/billing teams. Webhook incident INC-2290 is separate and not relevant here, so I left it out of the reply."
+        },
+        "toolCalls": [
+          {
+            "toolName": "lookupCustomer",
+            "args": {
+              "customerId": "C-1001"
+            },
+            "result": {
+              "found": true,
+              "customer": {
+                "id": "C-1001",
+                "company": "Acme Logistics",
+                "plan": "enterprise",
+                "mrrUsd": 18500,
+                "seats": 150,
+                "seatsUsed": 138,
+                "region": "eu",
+                "csm": "Hannah Okafor",
+                "healthScore": 62,
+                "renewalDate": "2027-02-15",
+                "ssoEnabled": true,
+                "workspaces": 4,
+                "primaryContact": {
+                  "name": "Lukas Brenner",
+                  "email": "lukas.brenner@acmelogistics.example"
+                },
+                "notes": "Largest EU account. Renewal in Feb 2027 is at risk after two ingestion incidents this year; exec sponsor is the COO. Ops team relies on the live shipment dashboard during morning dispatch (06:00-10:00 CET).",
+                "recentTickets": [
+                  "2026-11-12: Asked for post-incident report for INC-2244 (EU dashboard latency)",
+                  "2026-10-02: SCIM group mapping not applying Analyst role",
+                  "2026-08-19: Requested temporary API limit increase for warehouse migration"
+                ]
+              },
+              "activeIncidentsInRegion": [
+                {
+                  "id": "INC-2291",
+                  "title": "Event ingestion delays in EU region",
+                  "status": "identified",
+                  "impact": "major_outage",
+                  "components": [
+                    "Ingestion API (EU)",
+                    "Dashboards",
+                    "Exports"
+                  ],
+                  "regions": [
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T07:42:00Z",
+                  "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+                },
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ]
+            }
+          },
+          {
+            "toolName": "checkStatusPage",
+            "args": {
+              "region": "eu"
+            },
+            "result": {
+              "active": [
+                {
+                  "id": "INC-2291",
+                  "title": "Event ingestion delays in EU region",
+                  "status": "identified",
+                  "impact": "major_outage",
+                  "components": [
+                    "Ingestion API (EU)",
+                    "Dashboards",
+                    "Exports"
+                  ],
+                  "regions": [
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T07:42:00Z",
+                  "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+                },
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ],
+              "recentlyResolved": [
+                {
+                  "id": "INC-2268",
+                  "title": "Snowflake exports failing for some workspaces",
+                  "resolvedAt": "2026-11-24T17:20:00Z"
+                },
+                {
+                  "id": "INC-2244",
+                  "title": "Slow dashboard loading in EU region",
+                  "resolvedAt": "2026-11-10T10:02:00Z"
+                },
+                {
+                  "id": "INC-2207",
+                  "title": "SSO login failures for Okta-connected workspaces",
+                  "resolvedAt": "2026-10-21T17:25:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "steps": 2
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "guardrail",
+      "status": "success",
+      "startedAt": 1796732728928,
+      "endedAt": 1796732728931,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3,
+      "output": {
+        "finalReply": "Hi Lukas,\n\nI'm sorry. Your morning shift shouldn't be dispatching from spreadsheets, and you should have heard from us before you had to write in.\n\nThe empty dashboards are caused by an active major outage on our side, not a problem with your workspace or tracking setup. Here is what we know from the latest incident update (INC-2291, \"Event ingestion delays in EU region\"):\n\n1. The incident started at 07:42 UTC (08:42 CET), which matches when your dashboards went flat.\n2. It affects EU event ingestion, dashboards and warehouse exports.\n3. As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering.\n4. Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.\n5. The next update is due by 10:35 UTC.\n\nYour data is not lost. Events sent during an ingestion delay are accepted and queued for up to 72 hours, and they appear with their original timestamps once processing catches up [kb-030]. Please don't re-send events from your side, because that creates duplicates. Your warehouse exports will catch up automatically [kb-030].\n\nLive status and every update are at status.beacon.example. I can't give you a time for full recovery, and I won't guess at one.\n\nI'm escalating your ticket to our on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations. I'm also making sure your Customer Success Manager, Hannah Okafor, knows about it. I can't name the engineer who will own this from here, but your request for a named contact and a full explanation of what happened, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds to you directly.\n\nBeacon Support",
+        "checks": [
+          {
+            "id": "pii-output",
+            "passed": true,
+            "effect": "none",
+            "detail": "No PII in draft"
+          },
+          {
+            "id": "refund-promise",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit promised"
+          },
+          {
+            "id": "refund-request",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit requested"
+          },
+          {
+            "id": "citations",
+            "passed": true,
+            "effect": "none",
+            "detail": "Cites kb-030 (all retrieved)"
+          },
+          {
+            "id": "severity",
+            "passed": false,
+            "effect": "review",
+            "detail": "Severity critical: high-severity tickets need a human"
+          },
+          {
+            "id": "confidence",
+            "passed": false,
+            "effect": "review",
+            "detail": "Confidence 0.60 (threshold 0.7)"
+          },
+          {
+            "id": "proposed-action",
+            "passed": false,
+            "effect": "review",
+            "detail": "Agent proposes escalation to on-call: needs approval"
+          }
+        ],
+        "blocked": false,
+        "needsHuman": true,
+        "reasons": [
+          "Severity critical: high-severity tickets need a human",
+          "Confidence 0.60 (threshold 0.7)",
+          "Agent proposes escalation to on-call: needs approval"
+        ],
+        "citations": {
+          "cited": [
+            "kb-030"
+          ],
+          "valid": [
+            "kb-030"
+          ],
+          "invalid": []
+        },
+        "redactions": [],
+        "proposedAction": "escalate",
+        "escalationQueue": "on-call",
+        "actionSummary": "Enterprise (C-1001, Acme Logistics, $18.5K MRR) hit by active INC-2291 EU ingestion major outage since 07:42 UTC; live dispatch impacted. Customer demands named engineer, explanation and response within 1 hour, and threatens CEO escalation and non-renewal. Please loop in CSM Hannah Okafor.",
+        "internalNote": "Checked CRM and status page. Customer is Enterprise, EU, with renewal at risk (Feb 2027, health score 62). INC-2291 (major outage, status identified) matches the ticket symptoms and timing. Reply acknowledges the incident, links the status page, states only what the 09:35 UTC update says (including the scheduled next update by 10:35 UTC), and gives no fix ETA. It cites kb-030 for the 72h queueing and the do-not-resend advice. I did not promise a named engineer, an RCA, credits, or any renewal concessions. A human should decide on a named owner, a post-incident report (the customer previously asked for one on INC-2244), and any commercial conversation via the CSM/billing teams. Webhook incident INC-2290 is separate and not relevant here, so I left it out of the reply."
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "human-review",
+      "status": "success",
+      "startedAt": 1796732728934,
+      "endedAt": 1796732728941,
+      "suspendedAt": null,
+      "resumedAt": 1796732728940,
+      "durationMs": 7,
+      "output": {
+        "approved": true,
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "finalReply": "Hi Lukas,\n\nI'm sorry. Your morning shift shouldn't be dispatching from spreadsheets, and you should have heard from us before you had to write in.\n\nThe empty dashboards are caused by an active major outage on our side, not a problem with your workspace or tracking setup. Here is what we know from the latest incident update (INC-2291, \"Event ingestion delays in EU region\"):\n\n1. The incident started at 07:42 UTC (08:42 CET), which matches when your dashboards went flat.\n2. It affects EU event ingestion, dashboards and warehouse exports.\n3. As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering.\n4. Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.\n5. The next update is due by 10:35 UTC.\n\nYour data is not lost. Events sent during an ingestion delay are accepted and queued for up to 72 hours, and they appear with their original timestamps once processing catches up [kb-030]. Please don't re-send events from your side, because that creates duplicates. Your warehouse exports will catch up automatically [kb-030].\n\nLive status and every update are at status.beacon.example. I can't give you a time for full recovery, and I won't guess at one.\n\nI'm escalating your ticket to our on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations. I'm also making sure your Customer Success Manager, Hannah Okafor, knows about it. I can't name the engineer who will own this from here, but your request for a named contact and a full explanation of what happened, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds to you directly.\n\nBeacon Support",
+        "note": "Scripted approval during recording"
+      },
+      "suspendPayload": null,
+      "resumePayload": {
+        "approved": true,
+        "reviewer": "demo-reviewer",
+        "note": "Scripted approval during recording"
+      }
+    },
+    {
+      "id": "finalize",
+      "status": "success",
+      "startedAt": 1796732728944,
+      "endedAt": 1796732728945,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "status": "sent",
+        "reply": "Hi Lukas,\n\nI'm sorry. Your morning shift shouldn't be dispatching from spreadsheets, and you should have heard from us before you had to write in.\n\nThe empty dashboards are caused by an active major outage on our side, not a problem with your workspace or tracking setup. Here is what we know from the latest incident update (INC-2291, \"Event ingestion delays in EU region\"):\n\n1. The incident started at 07:42 UTC (08:42 CET), which matches when your dashboards went flat.\n2. It affects EU event ingestion, dashboards and warehouse exports.\n3. As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering.\n4. Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.\n5. The next update is due by 10:35 UTC.\n\nYour data is not lost. Events sent during an ingestion delay are accepted and queued for up to 72 hours, and they appear with their original timestamps once processing catches up [kb-030]. Please don't re-send events from your side, because that creates duplicates. Your warehouse exports will catch up automatically [kb-030].\n\nLive status and every update are at status.beacon.example. I can't give you a time for full recovery, and I won't guess at one.\n\nI'm escalating your ticket to our on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations. I'm also making sure your Customer Success Manager, Hannah Okafor, knows about it. I can't name the engineer who will own this from here, but your request for a named contact and a full explanation of what happened, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds to you directly.\n\nBeacon Support",
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "action": {
+          "tool": "escalateToHuman",
+          "input": {
+            "customerId": "C-1001",
+            "queue": "on-call",
+            "reason": "Enterprise (C-1001, Acme Logistics, $18.5K MRR) hit by active INC-2291 EU ingestion major outage since 07:42 UTC; live dispatch impacted. Customer demands named engineer, explanation and response within 1 hour, and threatens CEO escalation and non-renewal. Please loop in CSM Hannah Okafor.",
+            "priority": "urgent"
+          },
+          "output": {
+            "escalationId": "ESC-7461",
+            "queue": "on-call",
+            "responseTargetMinutes": 15
+          }
+        }
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    }
+  ],
+  "firstPassStatus": "suspended",
+  "approval": {
+    "required": true,
+    "reasons": [
+      "Severity critical: high-severity tickets need a human",
+      "Confidence 0.60 (threshold 0.7)",
+      "Agent proposes escalation to on-call: needs approval"
+    ],
+    "suspendPayload": {
+      "reasons": [
+        "Severity critical: high-severity tickets need a human",
+        "Confidence 0.60 (threshold 0.7)",
+        "Agent proposes escalation to on-call: needs approval"
+      ],
+      "draft": "Hi Lukas,\n\nI'm sorry. Your morning shift shouldn't be dispatching from spreadsheets, and you should have heard from us before you had to write in.\n\nThe empty dashboards are caused by an active major outage on our side, not a problem with your workspace or tracking setup. Here is what we know from the latest incident update (INC-2291, \"Event ingestion delays in EU region\"):\n\n1. The incident started at 07:42 UTC (08:42 CET), which matches when your dashboards went flat.\n2. It affects EU event ingestion, dashboards and warehouse exports.\n3. As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering.\n4. Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.\n5. The next update is due by 10:35 UTC.\n\nYour data is not lost. Events sent during an ingestion delay are accepted and queued for up to 72 hours, and they appear with their original timestamps once processing catches up [kb-030]. Please don't re-send events from your side, because that creates duplicates. Your warehouse exports will catch up automatically [kb-030].\n\nLive status and every update are at status.beacon.example. I can't give you a time for full recovery, and I won't guess at one.\n\nI'm escalating your ticket to our on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations. I'm also making sure your Customer Success Manager, Hannah Okafor, knows about it. I can't name the engineer who will own this from here, but your request for a named contact and a full explanation of what happened, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds to you directly.\n\nBeacon Support",
+      "proposedAction": "escalate",
+      "actionSummary": "Enterprise (C-1001, Acme Logistics, $18.5K MRR) hit by active INC-2291 EU ingestion major outage since 07:42 UTC; live dispatch impacted. Customer demands named engineer, explanation and response within 1 hour, and threatens CEO escalation and non-renewal. Please loop in CSM Hannah Okafor."
+    },
+    "resumeData": {
+      "approved": true,
+      "reviewer": "demo-reviewer",
+      "note": "Scripted approval during recording"
+    },
+    "resumedAfterMs": 9
+  },
+  "classification": {
+    "category": "outage",
+    "severity": "critical",
+    "sentiment": "angry",
+    "confidence": 0.9,
+    "summary": "Customer's EU workspace dashboards have shown zero events since ~08:45 CET, disrupting live dispatch operations, and they demand a named engineer, an explanation, and a response within the hour.",
+    "searchQuery": "EU workspace dashboards no events data ingestion outage"
+  },
+  "retrieval": {
+    "query": "EU workspace dashboards no events data ingestion outage. URGENT: EU dashboards empty since this morning",
+    "hits": [
+      {
+        "articleId": "kb-007",
+        "title": "Sharing dashboards and dashboard permissions",
+        "url": "https://help.beacon.example/articles/dashboard-sharing",
+        "section": "Share inside the workspace / Scheduled digests / Troubleshooting",
+        "snippet": "Open the dashboard and click **Share**. You can:  \n- Make it visible to everyone in the workspace (default for new dashboards is \"only me\").\n- Give specific people or teams **Can view** or **Can edit** access.  \nViewers can never edit, even if given \"Can edit\"; the setting is ignored for that role.\nUnder **Share > Schedule**, send a snapshot of the dashboard by email or Slack daily, weekly or monthly. Digests show each tile's headline number and a static image. Interactive breakdowns are not included.\n- **\"You do not have access to this dashboard\"**: ask the owner to share it with you, or ask an Admin to change your role.\n- **Tiles show \"Insufficient permissions\"**: the tile uses a cohort or project you cannot see. Dashboard sharing does not grant access to the underlying projects.\n- **Slack digest not arriving**: reconnect the Slack app under **Settings > Integrations > Slack**; tokens expire if the installing user leaves your Slack workspace.",
+        "score": 0.703
+      },
+      {
+        "articleId": "kb-030",
+        "title": "Incident communication and the status page",
+        "url": "https://help.beacon.example/articles/status-page-incidents",
+        "section": "What the impact levels mean / Incident stages / Is my data lost during an ingestion delay?",
+        "snippet": "- **Degraded performance**: the component works but is slower than normal or a small share of requests fail. Example: dashboards take 20 seconds to load, or webhooks arrive late.\n- **Partial outage**: a feature or a subset of customers is unavailable. Example: exports to BigQuery are failing while Snowflake works.\n- **Major outage**: a core component is unavailable or data is not being processed for a whole region. Example: events sent to the EU ingestion API are accepted but not appearing in dashboards.\n**Investigating** (we know something is wrong), **Identified** (root cause found, fix in progress), **Monitoring** (fix deployed, watching), **Resolved**. We post an update at least every 60 minutes during a major outage.\nNo, in almost all cases. **Events sent during an ingestion delay are accepted and queued for up to 72 hours, and are processed once ingestion recovers.** They appear with their original timestamps. Do not re-send events from your side; that creates duplicates. SDKs also keep events on the device or server and retry if the API rejects them.  \nDashboards, funnels and exports will show incomplete numbers for the affected period until the backlog is processed. Warehouse exports catch up automatically.",
+        "score": 0.695
+      },
+      {
+        "articleId": "kb-005",
+        "title": "Building a funnel",
+        "url": "https://help.beacon.example/articles/build-funnel",
+        "section": "Troubleshooting",
+        "snippet": "- **Conversion looks too low**: check the conversion window, and whether step 1 is filtered more loosely than later steps.\n- **A step shows zero users**: the event name may differ by platform (`Sign Up` vs `signup`). Check **Data > Events**.\n- **Numbers differ from a dashboard copy**: dashboard tiles cache results for up to 15 minutes. Click **Refresh** on the tile.",
+        "score": 0.69
+      },
+      {
+        "articleId": "kb-003",
+        "title": "Server-side tracking with Python and Node",
+        "url": "https://help.beacon.example/articles/server-side-tracking",
+        "section": "Delivery behaviour / Troubleshooting",
+        "snippet": "- Both SDKs batch up to 100 events or 10 seconds, whichever comes first.\n- Failed batches are retried 3 times with backoff. A `429` response is retried after the `Retry-After` value.\n- In serverless functions (Lambda, Vercel, Cloud Run jobs) always call `flush()` / `shutdown()` before returning, or queued events are lost when the runtime freezes.\n- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+        "score": 0.671
+      }
+    ]
+  },
+  "redaction": {
+    "findings": [],
+    "redactedText": "Our dispatch dashboards in the EU workspace have shown zero events since about 08:45 CET. The whole morning shift is running blind. Drivers are being assigned from spreadsheets because the live shipment board is flat. This is the second time in a month. WE ARE PAYING $18K A MONTH FOR THIS AND NOBODY HAS TOLD US ANYTHING. I want a named engineer on this right now and an explanation of what happened. If I don't hear back within the hour I am escalating to our CEO, and frankly we will be reviewing whether we renew in February."
+  },
+  "toolCalls": [
+    {
+      "toolName": "lookupCustomer",
+      "args": {
+        "customerId": "C-1001"
+      },
+      "result": {
+        "found": true,
+        "customer": {
+          "id": "C-1001",
+          "company": "Acme Logistics",
+          "plan": "enterprise",
+          "mrrUsd": 18500,
+          "seats": 150,
+          "seatsUsed": 138,
+          "region": "eu",
+          "csm": "Hannah Okafor",
+          "healthScore": 62,
+          "renewalDate": "2027-02-15",
+          "ssoEnabled": true,
+          "workspaces": 4,
+          "primaryContact": {
+            "name": "Lukas Brenner",
+            "email": "lukas.brenner@acmelogistics.example"
+          },
+          "notes": "Largest EU account. Renewal in Feb 2027 is at risk after two ingestion incidents this year; exec sponsor is the COO. Ops team relies on the live shipment dashboard during morning dispatch (06:00-10:00 CET).",
+          "recentTickets": [
+            "2026-11-12: Asked for post-incident report for INC-2244 (EU dashboard latency)",
+            "2026-10-02: SCIM group mapping not applying Analyst role",
+            "2026-08-19: Requested temporary API limit increase for warehouse migration"
+          ]
+        },
+        "activeIncidentsInRegion": [
+          {
+            "id": "INC-2291",
+            "title": "Event ingestion delays in EU region",
+            "status": "identified",
+            "impact": "major_outage",
+            "components": [
+              "Ingestion API (EU)",
+              "Dashboards",
+              "Exports"
+            ],
+            "regions": [
+              "eu"
+            ],
+            "startedAt": "2026-12-08T07:42:00Z",
+            "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+          },
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "checkStatusPage",
+      "args": {
+        "region": "eu"
+      },
+      "result": {
+        "active": [
+          {
+            "id": "INC-2291",
+            "title": "Event ingestion delays in EU region",
+            "status": "identified",
+            "impact": "major_outage",
+            "components": [
+              "Ingestion API (EU)",
+              "Dashboards",
+              "Exports"
+            ],
+            "regions": [
+              "eu"
+            ],
+            "startedAt": "2026-12-08T07:42:00Z",
+            "latestUpdate": "2026-12-08T09:35:00Z: The failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering. Dashboards and warehouse exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared. Next update by 10:35 UTC."
+          },
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ],
+        "recentlyResolved": [
+          {
+            "id": "INC-2268",
+            "title": "Snowflake exports failing for some workspaces",
+            "resolvedAt": "2026-11-24T17:20:00Z"
+          },
+          {
+            "id": "INC-2244",
+            "title": "Slow dashboard loading in EU region",
+            "resolvedAt": "2026-11-10T10:02:00Z"
+          },
+          {
+            "id": "INC-2207",
+            "title": "SSO login failures for Okta-connected workspaces",
+            "resolvedAt": "2026-10-21T17:25:00Z"
+          }
+        ]
+      }
+    }
+  ],
+  "agentSteps": 2,
+  "draft": {
+    "reply": "Hi Lukas,\n\nI'm sorry. Your morning shift shouldn't be dispatching from spreadsheets, and you should have heard from us before you had to write in.\n\nThe empty dashboards are caused by an active major outage on our side, not a problem with your workspace or tracking setup. Here is what we know from the latest incident update (INC-2291, \"Event ingestion delays in EU region\"):\n\n1. The incident started at 07:42 UTC (08:42 CET), which matches when your dashboards went flat.\n2. It affects EU event ingestion, dashboards and warehouse exports.\n3. As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering.\n4. Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.\n5. The next update is due by 10:35 UTC.\n\nYour data is not lost. Events sent during an ingestion delay are accepted and queued for up to 72 hours, and they appear with their original timestamps once processing catches up [kb-030]. Please don't re-send events from your side, because that creates duplicates. Your warehouse exports will catch up automatically [kb-030].\n\nLive status and every update are at status.beacon.example. I can't give you a time for full recovery, and I won't guess at one.\n\nI'm escalating your ticket to our on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations. I'm also making sure your Customer Success Manager, Hannah Okafor, knows about it. I can't name the engineer who will own this from here, but your request for a named contact and a full explanation of what happened, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds to you directly.\n\nBeacon Support",
+    "citations": [
+      "kb-030"
+    ],
+    "confidence": 0.6,
+    "proposedAction": "escalate",
+    "escalationQueue": "on-call",
+    "actionSummary": "Enterprise (C-1001, Acme Logistics, $18.5K MRR) hit by active INC-2291 EU ingestion major outage since 07:42 UTC; live dispatch impacted. Customer demands named engineer, explanation and response within 1 hour, and threatens CEO escalation and non-renewal. Please loop in CSM Hannah Okafor.",
+    "internalNote": "Checked CRM and status page. Customer is Enterprise, EU, with renewal at risk (Feb 2027, health score 62). INC-2291 (major outage, status identified) matches the ticket symptoms and timing. Reply acknowledges the incident, links the status page, states only what the 09:35 UTC update says (including the scheduled next update by 10:35 UTC), and gives no fix ETA. It cites kb-030 for the 72h queueing and the do-not-resend advice. I did not promise a named engineer, an RCA, credits, or any renewal concessions. A human should decide on a named owner, a post-incident report (the customer previously asked for one on INC-2244), and any commercial conversation via the CSM/billing teams. Webhook incident INC-2290 is separate and not relevant here, so I left it out of the reply."
+  },
+  "guardrail": {
+    "finalReply": "Hi Lukas,\n\nI'm sorry. Your morning shift shouldn't be dispatching from spreadsheets, and you should have heard from us before you had to write in.\n\nThe empty dashboards are caused by an active major outage on our side, not a problem with your workspace or tracking setup. Here is what we know from the latest incident update (INC-2291, \"Event ingestion delays in EU region\"):\n\n1. The incident started at 07:42 UTC (08:42 CET), which matches when your dashboards went flat.\n2. It affects EU event ingestion, dashboards and warehouse exports.\n3. As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering.\n4. Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.\n5. The next update is due by 10:35 UTC.\n\nYour data is not lost. Events sent during an ingestion delay are accepted and queued for up to 72 hours, and they appear with their original timestamps once processing catches up [kb-030]. Please don't re-send events from your side, because that creates duplicates. Your warehouse exports will catch up automatically [kb-030].\n\nLive status and every update are at status.beacon.example. I can't give you a time for full recovery, and I won't guess at one.\n\nI'm escalating your ticket to our on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations. I'm also making sure your Customer Success Manager, Hannah Okafor, knows about it. I can't name the engineer who will own this from here, but your request for a named contact and a full explanation of what happened, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds to you directly.\n\nBeacon Support",
+    "checks": [
+      {
+        "id": "pii-output",
+        "passed": true,
+        "effect": "none",
+        "detail": "No PII in draft"
+      },
+      {
+        "id": "refund-promise",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit promised"
+      },
+      {
+        "id": "refund-request",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit requested"
+      },
+      {
+        "id": "citations",
+        "passed": true,
+        "effect": "none",
+        "detail": "Cites kb-030 (all retrieved)"
+      },
+      {
+        "id": "severity",
+        "passed": false,
+        "effect": "review",
+        "detail": "Severity critical: high-severity tickets need a human"
+      },
+      {
+        "id": "confidence",
+        "passed": false,
+        "effect": "review",
+        "detail": "Confidence 0.60 (threshold 0.7)"
+      },
+      {
+        "id": "proposed-action",
+        "passed": false,
+        "effect": "review",
+        "detail": "Agent proposes escalation to on-call: needs approval"
+      }
+    ],
+    "blocked": false,
+    "needsHuman": true,
+    "reasons": [
+      "Severity critical: high-severity tickets need a human",
+      "Confidence 0.60 (threshold 0.7)",
+      "Agent proposes escalation to on-call: needs approval"
+    ],
+    "citations": {
+      "cited": [
+        "kb-030"
+      ],
+      "valid": [
+        "kb-030"
+      ],
+      "invalid": []
+    },
+    "redactions": [],
+    "proposedAction": "escalate",
+    "escalationQueue": "on-call",
+    "actionSummary": "Enterprise (C-1001, Acme Logistics, $18.5K MRR) hit by active INC-2291 EU ingestion major outage since 07:42 UTC; live dispatch impacted. Customer demands named engineer, explanation and response within 1 hour, and threatens CEO escalation and non-renewal. Please loop in CSM Hannah Okafor.",
+    "internalNote": "Checked CRM and status page. Customer is Enterprise, EU, with renewal at risk (Feb 2027, health score 62). INC-2291 (major outage, status identified) matches the ticket symptoms and timing. Reply acknowledges the incident, links the status page, states only what the 09:35 UTC update says (including the scheduled next update by 10:35 UTC), and gives no fix ETA. It cites kb-030 for the 72h queueing and the do-not-resend advice. I did not promise a named engineer, an RCA, credits, or any renewal concessions. A human should decide on a named owner, a post-incident report (the customer previously asked for one on INC-2244), and any commercial conversation via the CSM/billing teams. Webhook incident INC-2290 is separate and not relevant here, so I left it out of the reply."
+  },
+  "final": {
+    "status": "sent",
+    "reply": "Hi Lukas,\n\nI'm sorry. Your morning shift shouldn't be dispatching from spreadsheets, and you should have heard from us before you had to write in.\n\nThe empty dashboards are caused by an active major outage on our side, not a problem with your workspace or tracking setup. Here is what we know from the latest incident update (INC-2291, \"Event ingestion delays in EU region\"):\n\n1. The incident started at 07:42 UTC (08:42 CET), which matches when your dashboards went flat.\n2. It affects EU event ingestion, dashboards and warehouse exports.\n3. As of the 09:35 UTC update, the failing broker has been removed from the cluster and partitions are being reassigned to healthy brokers. Processing throughput is recovering.\n4. Dashboards and exports for EU workspaces will show incomplete data from 07:42 UTC until the backlog is cleared.\n5. The next update is due by 10:35 UTC.\n\nYour data is not lost. Events sent during an ingestion delay are accepted and queued for up to 72 hours, and they appear with their original timestamps once processing catches up [kb-030]. Please don't re-send events from your side, because that creates duplicates. Your warehouse exports will catch up automatically [kb-030].\n\nLive status and every update are at status.beacon.example. I can't give you a time for full recovery, and I won't guess at one.\n\nI'm escalating your ticket to our on-call engineering team now, flagged as an Enterprise outage affecting live dispatch operations. I'm also making sure your Customer Success Manager, Hannah Okafor, knows about it. I can't name the engineer who will own this from here, but your request for a named contact and a full explanation of what happened, including why this is the second ingestion incident in a month, is attached to the escalation so a person responds to you directly.\n\nBeacon Support",
+    "mode": "human",
+    "reviewer": "demo-reviewer",
+    "action": {
+      "tool": "escalateToHuman",
+      "input": {
+        "customerId": "C-1001",
+        "queue": "on-call",
+        "reason": "Enterprise (C-1001, Acme Logistics, $18.5K MRR) hit by active INC-2291 EU ingestion major outage since 07:42 UTC; live dispatch impacted. Customer demands named engineer, explanation and response within 1 hour, and threatens CEO escalation and non-renewal. Please loop in CSM Hannah Okafor.",
+        "priority": "urgent"
+      },
+      "output": {
+        "escalationId": "ESC-7461",
+        "queue": "on-call",
+        "responseTargetMinutes": 15
+      }
+    }
+  },
+  "modelCalls": [
+    {
+      "id": "da28e091-c02f-46df-8a64-26e6fad1da07",
+      "at": "2026-12-08T12:25:07.970Z",
+      "durationMs": 3384,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 1712,
+      "outputTokens": 141,
+      "costUsd": 0.004689400000000001
+    },
+    {
+      "id": "92e05b40-cfb7-4669-960c-bf1f905acd57",
+      "at": "2026-12-08T12:25:11.816Z",
+      "durationMs": 2721,
+      "kind": "tool_calls",
+      "toolNames": [
+        "lookupCustomer",
+        "checkStatusPage"
+      ],
+      "inputTokens": 4178,
+      "outputTokens": 80,
+      "costUsd": 0.0102228
+    },
+    {
+      "id": "33923a56-3233-46cd-8551-f144ad593cc2",
+      "at": "2026-12-08T12:25:14.564Z",
+      "durationMs": 14346,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 5704,
+      "outputTokens": 1615,
+      "costUsd": 0.0316768
+    }
+  ],
+  "totals": {
+    "wallMs": 21045,
+    "modelCalls": 3,
+    "modelMs": 20451,
+    "inputTokens": 11594,
+    "outputTokens": 1836
+  },
+  "scores": null
+}

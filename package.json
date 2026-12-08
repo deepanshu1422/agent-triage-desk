@@ -11,7 +11,8 @@
     "eval": "tsx scripts/eval.ts",
     "index-kb": "tsx scripts/index-kb.ts",
     "web:dev": "npm --prefix web run dev",
-    "web:build": "npm --prefix web ci && npm --prefix web run build"
+    "web:build": "npm --prefix web ci && npm --prefix web run build",
+    "sync-web": "tsx scripts/sync-web-data.ts"
   },
   "author": "Deepanshu Udhwani",
   "license": "MIT",

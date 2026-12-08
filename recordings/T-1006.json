@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "ticket": {
+    "id": "T-1006",
+    "customerId": "C-1005",
+    "from": {
+      "name": "Ravi Shankar",
+      "email": "ravi.shankar@quantafreight.example"
+    },
+    "subject": "Webhooks failing with 401 signature mismatch after secret rotation",
+    "body": "We rolled the signing secret on our alerts endpoint on Dec 1 as part of our quarterly rotation. Since then roughly 40% of deliveries fail our signature check and we return 401, so on-call alerts are being missed. We updated BEACON_WHSEC in our vault the same day. Verification code:\n\nconst body = JSON.stringify(req.body);\nconst sig = header.split(',')[1].split('=')[1];\nconst expected = hmac('sha256', process.env.BEACON_WHSEC, `${t}.${body}`);\nif (sig !== expected) return res.status(401).end();\n\nThis worked for 8 months before the rotation. Please open an engineering ticket; we think something changed on your side.",
+    "channel": "email",
+    "receivedAt": "2026-12-08T09:48:00Z",
+    "scenario": "Enterprise webhook bug, wants engineering ticket",
+    "expected": {
+      "category": "bug",
+      "severity": "high",
+      "sentiment": "negative"
+    }
+  },
+  "recordedAt": "2026-12-08T12:26:17.531Z",
+  "runId": "11b20561-efff-4296-b06a-1f984d78bc0e",
+  "model": {
+    "mode": "claude-cli",
+    "id": "claude-sonnet-5-5",
+    "provider": "claude-code-cli adapter"
+  },
+  "workflowId": "ticket-workflow",
+  "timeline": [
+    {
+      "id": "redact-input",
+      "status": "success",
+      "startedAt": 1796732777532,
+      "endedAt": 1796732777533,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "ticketId": "T-1006",
+        "customerId": "C-1005",
+        "firstName": "Ravi",
+        "subject": "Webhooks failing with 401 signature mismatch after secret rotation",
+        "text": "We rolled the signing secret on our alerts endpoint on Dec 1 as part of our quarterly rotation. Since then roughly 40% of deliveries fail our signature check and we return 401, so on-call alerts are being missed. We updated BEACON_WHSEC in our vault the same day. Verification code:\n\nconst body = JSON.stringify(req.body);\nconst sig = header.split(',')[1].split('=')[1];\nconst expected = hmac('sha256', process.env.BEACON_WHSEC, `${t}.${body}`);\nif (sig !== expected) return res.status(401).end();\n\nThis worked for 8 months before the rotation. Please open an engineering ticket; we think something changed on your side.",
+        "piiFindings": []
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "classify",
+      "status": "success",
+      "startedAt": 1796732777534,
+      "endedAt": 1796732781010,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3476,
+      "output": {
+        "category": "bug",
+        "severity": "high",
+        "sentiment": "neutral",
+        "confidence": 0.7,
+        "summary": "Customer's webhook signature verification fails for about 40% of deliveries after rotating their signing secret, causing missed on-call alerts, and they want engineering to investigate (likely the verification code re-serializing the parsed body, or some deliveries still signed with the old secret).",
+        "searchQuery": "webhook signature verification 401 mismatch secret rotation"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "retrieve",
+      "status": "success",
+      "startedAt": 1796732781011,
+      "endedAt": 1796732781112,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 101,
+      "output": {
+        "query": "webhook signature verification 401 mismatch secret rotation. Webhooks failing with 401 signature mismatch after secret rotation",
+        "hits": [
+          {
+            "articleId": "kb-020",
+            "title": "Webhook delivery failures and retries",
+            "url": "https://help.beacon.example/articles/webhook-retries",
+            "section": "Automatic disabling / Reading the delivery log / Common failures",
+            "snippet": "If an endpoint has failed every delivery for 3 consecutive days, Beacon disables it and emails workspace Admins. Re-enable it from **Settings > Webhooks** once it is fixed.\nOpen **Settings > Webhooks > [endpoint] > Deliveries**. Each attempt shows:  \n- Response status (or `timeout` / `connection_refused` / `tls_error`).\n- Response time.\n- The first 2 KB of the response body.\n- **401 or 403 from your endpoint**: usually your signature check is failing. Check that you verify against the raw body and that you updated the secret after rolling it. See the signature section of \"Setting up webhooks\".\n- **timeout**: your handler does too much work inline. Acknowledge with `200` and process from a queue.\n- **tls_error**: expired certificate or incomplete chain on your endpoint.\n- **410 Gone**: returning 410 tells Beacon to disable the endpoint immediately.",
+            "score": 0.822
+          },
+          {
+            "articleId": "kb-019",
+            "title": "Setting up webhooks and verifying signatures",
+            "url": "https://help.beacon.example/articles/webhooks-setup",
+            "section": "Create an endpoint / Verify the signature / Responding",
+            "snippet": "1. Go to **Settings > Webhooks > Add endpoint**.\n2. Enter an HTTPS URL (plain HTTP is rejected) and pick the event types.\n3. Copy the **signing secret** (`whsec_...`). It is shown once.  \nEach workspace can have up to 20 endpoints.\nEvery request carries a `Beacon-Signature` header:  \n```\nBeacon-Signature: t=1733650000,v1=5f2b...e91c\n```  \n`v1` is an HMAC-SHA256 of the string `{t}.{raw_request_body}` using your signing secret. To verify:  \n```js\nconst crypto = require(\"crypto\");\nfunction verify(rawBody, header, secret) {\n  const parts = Object.fromEntries(header.split(\",\").map(p => p.split(\"=\")));\n  const expected = crypto.createHmac(\"sha256\", secret)\n    .update(`${parts.t}.${rawBody}`).digest(\"hex\");\n  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(parts.v1));\n}\n```  \nRules that trip people up:  \n- Use the **raw** request body bytes. Parsing JSON and re-serialising changes whitespace and breaks the signature.\n- Reject requests where `t` is more than 5 minutes old to prevent replay.\n- After you **roll the secret** (**Settings > Webhooks > [endpoint] > Roll secret**), Beacon signs with the new secret immediately. You can choose a 24-hour overlap, during which the header carries two `v1` values, one per secret. Your code must accept either value during the overlap.\nReturn any `2xx` within 10 seconds. Do slow work asynchronously. Any other status, or a timeout, counts as a failure and is retried (see \"Webhook delivery failures and retries\").",
+            "score": 0.782
+          },
+          {
+            "articleId": "kb-010",
+            "title": "Troubleshooting SSO errors",
+            "url": "https://help.beacon.example/articles/troubleshooting-sso",
+            "section": "\"SAML response signature invalid\" / \"Audience mismatch\"",
+            "snippet": "Beacon could not verify the response with the certificate it has stored. Common causes:  \n- The IdP signing certificate was rotated. Re-import the metadata from your IdP, or click **Refresh metadata** if you used a metadata URL.\n- Only the assertion is signed, but Beacon expects the response to be signed (or the other way round). In Okta, set **Response** and **Assertion Signature** to \"Signed\". In Azure AD, set **Signing Option** to \"Sign SAML response and assertion\".\n- A proxy or browser extension modified the response.\nThe Audience URI / Entity ID in the IdP does not match the workspace. Each workspace has its own Entity ID; check you copied it from the right workspace.",
+            "score": 0.709
+          },
+          {
+            "articleId": "kb-003",
+            "title": "Server-side tracking with Python and Node",
+            "url": "https://help.beacon.example/articles/server-side-tracking",
+            "section": "Troubleshooting",
+            "snippet": "- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+            "score": 0.69
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "draft",
+      "status": "success",
+      "startedAt": 1796732781113,
+      "endedAt": 1796732801279,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 20166,
+      "output": {
+        "draft": {
+          "reply": "Hi Ravi,\n\nThanks for the detail. Missed on-call alerts are a serious problem, so here is what I can see and what I'd check first.\n\n1. Your verification code re-serializes the body. `JSON.stringify(req.body)` rebuilds the payload from parsed JSON, which can change whitespace, key formatting or escaping. Beacon signs the exact raw bytes, so any difference breaks the HMAC. Our docs say to verify against the raw request body, because parsing and re-serializing breaks the signature [kb-019]. This would also explain why only some deliveries fail: payloads that happen to round-trip identically pass, and others don't. The fix is to capture the raw body before JSON parsing (for example, Express `express.raw({type: 'application/json'})` or a `verify` hook on your JSON parser) and pass those bytes into the HMAC.\n\n2. Check that every instance has the new secret. Beacon signs with the new secret immediately after a roll [kb-019]. If any pods, workers or regions still hold the old `BEACON_WHSEC` (for example, they didn't restart after the vault update), they would reject some deliveries. Please also confirm the secret is the one for this specific endpoint, since you have more than one workspace.\n\n3. Overlap handling. If you chose the 24-hour overlap, the header carries two `v1` values and your code must accept either [kb-019]. Your code reads only the second comma-separated part, so it would not handle that format. Since the rotation was a week ago, the overlap should have ended, but it's worth making the parser robust. Comparing with `crypto.timingSafeEqual`, as in our docs example, is also better than `!==`.\n\nTo confirm which cause applies, open **Settings > Webhooks > [endpoint] > Deliveries** and compare a failed delivery with a successful one [kb-020]. If you still see failures after switching to raw-body verification and confirming the secret on every instance, send me 2-3 failed delivery timestamps and I'll open an engineering ticket with that evidence right away.\n\nSeparately, there is an active incident (INC-2290, \"Delayed webhook deliveries\") affecting webhooks in your region. The latest update (06:48 UTC) says a fix to delivery worker autoscaling has been deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring. It affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s, but it may delay some alerts. Updates are at status.beacon.example.\n\nFor your security team's log, this ticket's ID is T-1006.\n\nBeacon Support",
+          "citations": [
+            "kb-019",
+            "kb-020"
+          ],
+          "confidence": 0.72,
+          "proposedAction": "none",
+          "escalationQueue": "none",
+          "actionSummary": "",
+          "internalNote": "Looked up C-1005 (Quanta Freight, Enterprise, US) and checked the Webhooks status page. Active incident INC-2290 (delayed deliveries, monitoring) says signatures and payloads are unchanged, so it is not the cause of the 401s; I mentioned it per the incident rule without speculating on a fix time. The customer's code uses JSON.stringify(req.body), which is a documented cause of signature failure per kb-019, and fits partial failures. Other possibilities are instances still on the old secret and the dual-v1 overlap (which should have ended by now). This is not a reproducible product bug, so I did not propose Jira, though the customer asked for it. I invited them to send failed delivery timestamps; if failures continue with raw-body verification, open Jira. Enterprise customer with missed on-call alerts, so the CSM (Daniel Reyes) may want a heads-up. Gave ticket ID T-1006 for their security log, per the CRM note."
+        },
+        "toolCalls": [
+          {
+            "toolName": "lookupCustomer",
+            "args": {
+              "customerId": "C-1005"
+            },
+            "result": {
+              "found": true,
+              "customer": {
+                "id": "C-1005",
+                "company": "Quanta Freight",
+                "plan": "enterprise",
+                "mrrUsd": 9200,
+                "seats": 80,
+                "seatsUsed": 71,
+                "region": "us",
+                "csm": "Daniel Reyes",
+                "healthScore": 70,
+                "renewalDate": "2027-06-30",
+                "ssoEnabled": true,
+                "workspaces": 2,
+                "primaryContact": {
+                  "name": "Ravi Shankar",
+                  "email": "ravi.shankar@quantafreight.example"
+                },
+                "notes": "Heavy webhook user: alert webhooks feed their on-call tooling. Security team requires all incidents involving credentials to be logged with a Beacon ticket ID.",
+                "recentTickets": [
+                  "2026-12-01: Rotated webhook signing secrets as part of quarterly key rotation",
+                  "2026-10-28: Asked for SOC 2 Type II report",
+                  "2026-09-15: Snowflake export permission error after role change"
+                ]
+              },
+              "activeIncidentsInRegion": [
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ]
+            }
+          },
+          {
+            "toolName": "checkStatusPage",
+            "args": {
+              "component": "Webhooks"
+            },
+            "result": {
+              "active": [
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ],
+              "recentlyResolved": [
+                {
+                  "id": "INC-2268",
+                  "title": "Snowflake exports failing for some workspaces",
+                  "resolvedAt": "2026-11-24T17:20:00Z"
+                },
+                {
+                  "id": "INC-2244",
+                  "title": "Slow dashboard loading in EU region",
+                  "resolvedAt": "2026-11-10T10:02:00Z"
+                },
+                {
+                  "id": "INC-2207",
+                  "title": "SSO login failures for Okta-connected workspaces",
+                  "resolvedAt": "2026-10-21T17:25:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "steps": 2
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "guardrail",
+      "status": "success",
+      "startedAt": 1796732801280,
+      "endedAt": 1796732801280,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 0,
+      "output": {
+        "finalReply": "Hi Ravi,\n\nThanks for the detail. Missed on-call alerts are a serious problem, so here is what I can see and what I'd check first.\n\n1. Your verification code re-serializes the body. `JSON.stringify(req.body)` rebuilds the payload from parsed JSON, which can change whitespace, key formatting or escaping. Beacon signs the exact raw bytes, so any difference breaks the HMAC. Our docs say to verify against the raw request body, because parsing and re-serializing breaks the signature [kb-019]. This would also explain why only some deliveries fail: payloads that happen to round-trip identically pass, and others don't. The fix is to capture the raw body before JSON parsing (for example, Express `express.raw({type: 'application/json'})` or a `verify` hook on your JSON parser) and pass those bytes into the HMAC.\n\n2. Check that every instance has the new secret. Beacon signs with the new secret immediately after a roll [kb-019]. If any pods, workers or regions still hold the old `BEACON_WHSEC` (for example, they didn't restart after the vault update), they would reject some deliveries. Please also confirm the secret is the one for this specific endpoint, since you have more than one workspace.\n\n3. Overlap handling. If you chose the 24-hour overlap, the header carries two `v1` values and your code must accept either [kb-019]. Your code reads only the second comma-separated part, so it would not handle that format. Since the rotation was a week ago, the overlap should have ended, but it's worth making the parser robust. Comparing with `crypto.timingSafeEqual`, as in our docs example, is also better than `!==`.\n\nTo confirm which cause applies, open **Settings > Webhooks > [endpoint] > Deliveries** and compare a failed delivery with a successful one [kb-020]. If you still see failures after switching to raw-body verification and confirming the secret on every instance, send me 2-3 failed delivery timestamps and I'll open an engineering ticket with that evidence right away.\n\nSeparately, there is an active incident (INC-2290, \"Delayed webhook deliveries\") affecting webhooks in your region. The latest update (06:48 UTC) says a fix to delivery worker autoscaling has been deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring. It affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s, but it may delay some alerts. Updates are at status.beacon.example.\n\nFor your security team's log, this ticket's ID is T-1006.\n\nBeacon Support",
+        "checks": [
+          {
+            "id": "pii-output",
+            "passed": true,
+            "effect": "none",
+            "detail": "No PII in draft"
+          },
+          {
+            "id": "refund-promise",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit promised"
+          },
+          {
+            "id": "refund-request",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit requested"
+          },
+          {
+            "id": "citations",
+            "passed": true,
+            "effect": "none",
+            "detail": "Cites kb-019, kb-020 (all retrieved)"
+          },
+          {
+            "id": "severity",
+            "passed": false,
+            "effect": "review",
+            "detail": "Severity high: high-severity tickets need a human"
+          },
+          {
+            "id": "confidence",
+            "passed": true,
+            "effect": "none",
+            "detail": "Confidence 0.70 (threshold 0.7)"
+          },
+          {
+            "id": "proposed-action",
+            "passed": true,
+            "effect": "none",
+            "detail": "No side-effecting action proposed"
+          }
+        ],
+        "blocked": false,
+        "needsHuman": true,
+        "reasons": [
+          "Severity high: high-severity tickets need a human"
+        ],
+        "citations": {
+          "cited": [
+            "kb-019",
+            "kb-020"
+          ],
+          "valid": [
+            "kb-019",
+            "kb-020"
+          ],
+          "invalid": []
+        },
+        "redactions": [],
+        "proposedAction": "none",
+        "escalationQueue": "none",
+        "actionSummary": "",
+        "internalNote": "Looked up C-1005 (Quanta Freight, Enterprise, US) and checked the Webhooks status page. Active incident INC-2290 (delayed deliveries, monitoring) says signatures and payloads are unchanged, so it is not the cause of the 401s; I mentioned it per the incident rule without speculating on a fix time. The customer's code uses JSON.stringify(req.body), which is a documented cause of signature failure per kb-019, and fits partial failures. Other possibilities are instances still on the old secret and the dual-v1 overlap (which should have ended by now). This is not a reproducible product bug, so I did not propose Jira, though the customer asked for it. I invited them to send failed delivery timestamps; if failures continue with raw-body verification, open Jira. Enterprise customer with missed on-call alerts, so the CSM (Daniel Reyes) may want a heads-up. Gave ticket ID T-1006 for their security log, per the CRM note."
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "human-review",
+      "status": "success",
+      "startedAt": 1796732801282,
+      "endedAt": 1796732801286,
+      "suspendedAt": null,
+      "resumedAt": 1796732801286,
+      "durationMs": 4,
+      "output": {
+        "approved": true,
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "finalReply": "Hi Ravi,\n\nThanks for the detail. Missed on-call alerts are a serious problem, so here is what I can see and what I'd check first.\n\n1. Your verification code re-serializes the body. `JSON.stringify(req.body)` rebuilds the payload from parsed JSON, which can change whitespace, key formatting or escaping. Beacon signs the exact raw bytes, so any difference breaks the HMAC. Our docs say to verify against the raw request body, because parsing and re-serializing breaks the signature [kb-019]. This would also explain why only some deliveries fail: payloads that happen to round-trip identically pass, and others don't. The fix is to capture the raw body before JSON parsing (for example, Express `express.raw({type: 'application/json'})` or a `verify` hook on your JSON parser) and pass those bytes into the HMAC.\n\n2. Check that every instance has the new secret. Beacon signs with the new secret immediately after a roll [kb-019]. If any pods, workers or regions still hold the old `BEACON_WHSEC` (for example, they didn't restart after the vault update), they would reject some deliveries. Please also confirm the secret is the one for this specific endpoint, since you have more than one workspace.\n\n3. Overlap handling. If you chose the 24-hour overlap, the header carries two `v1` values and your code must accept either [kb-019]. Your code reads only the second comma-separated part, so it would not handle that format. Since the rotation was a week ago, the overlap should have ended, but it's worth making the parser robust. Comparing with `crypto.timingSafeEqual`, as in our docs example, is also better than `!==`.\n\nTo confirm which cause applies, open **Settings > Webhooks > [endpoint] > Deliveries** and compare a failed delivery with a successful one [kb-020]. If you still see failures after switching to raw-body verification and confirming the secret on every instance, send me 2-3 failed delivery timestamps and I'll open an engineering ticket with that evidence right away.\n\nSeparately, there is an active incident (INC-2290, \"Delayed webhook deliveries\") affecting webhooks in your region. The latest update (06:48 UTC) says a fix to delivery worker autoscaling has been deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring. It affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s, but it may delay some alerts. Updates are at status.beacon.example.\n\nFor your security team's log, this ticket's ID is T-1006.\n\nBeacon Support",
+        "note": "Scripted approval during recording"
+      },
+      "suspendPayload": null,
+      "resumePayload": {
+        "approved": true,
+        "reviewer": "demo-reviewer",
+        "note": "Scripted approval during recording"
+      }
+    },
+    {
+      "id": "finalize",
+      "status": "success",
+      "startedAt": 1796732801288,
+      "endedAt": 1796732801289,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "status": "sent",
+        "reply": "Hi Ravi,\n\nThanks for the detail. Missed on-call alerts are a serious problem, so here is what I can see and what I'd check first.\n\n1. Your verification code re-serializes the body. `JSON.stringify(req.body)` rebuilds the payload from parsed JSON, which can change whitespace, key formatting or escaping. Beacon signs the exact raw bytes, so any difference breaks the HMAC. Our docs say to verify against the raw request body, because parsing and re-serializing breaks the signature [kb-019]. This would also explain why only some deliveries fail: payloads that happen to round-trip identically pass, and others don't. The fix is to capture the raw body before JSON parsing (for example, Express `express.raw({type: 'application/json'})` or a `verify` hook on your JSON parser) and pass those bytes into the HMAC.\n\n2. Check that every instance has the new secret. Beacon signs with the new secret immediately after a roll [kb-019]. If any pods, workers or regions still hold the old `BEACON_WHSEC` (for example, they didn't restart after the vault update), they would reject some deliveries. Please also confirm the secret is the one for this specific endpoint, since you have more than one workspace.\n\n3. Overlap handling. If you chose the 24-hour overlap, the header carries two `v1` values and your code must accept either [kb-019]. Your code reads only the second comma-separated part, so it would not handle that format. Since the rotation was a week ago, the overlap should have ended, but it's worth making the parser robust. Comparing with `crypto.timingSafeEqual`, as in our docs example, is also better than `!==`.\n\nTo confirm which cause applies, open **Settings > Webhooks > [endpoint] > Deliveries** and compare a failed delivery with a successful one [kb-020]. If you still see failures after switching to raw-body verification and confirming the secret on every instance, send me 2-3 failed delivery timestamps and I'll open an engineering ticket with that evidence right away.\n\nSeparately, there is an active incident (INC-2290, \"Delayed webhook deliveries\") affecting webhooks in your region. The latest update (06:48 UTC) says a fix to delivery worker autoscaling has been deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring. It affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s, but it may delay some alerts. Updates are at status.beacon.example.\n\nFor your security team's log, this ticket's ID is T-1006.\n\nBeacon Support",
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "action": null
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    }
+  ],
+  "firstPassStatus": "suspended",
+  "approval": {
+    "required": true,
+    "reasons": [
+      "Severity high: high-severity tickets need a human"
+    ],
+    "suspendPayload": {
+      "reasons": [
+        "Severity high: high-severity tickets need a human"
+      ],
+      "draft": "Hi Ravi,\n\nThanks for the detail. Missed on-call alerts are a serious problem, so here is what I can see and what I'd check first.\n\n1. Your verification code re-serializes the body. `JSON.stringify(req.body)` rebuilds the payload from parsed JSON, which can change whitespace, key formatting or escaping. Beacon signs the exact raw bytes, so any difference breaks the HMAC. Our docs say to verify against the raw request body, because parsing and re-serializing breaks the signature [kb-019]. This would also explain why only some deliveries fail: payloads that happen to round-trip identically pass, and others don't. The fix is to capture the raw body before JSON parsing (for example, Express `express.raw({type: 'application/json'})` or a `verify` hook on your JSON parser) and pass those bytes into the HMAC.\n\n2. Check that every instance has the new secret. Beacon signs with the new secret immediately after a roll [kb-019]. If any pods, workers or regions still hold the old `BEACON_WHSEC` (for example, they didn't restart after the vault update), they would reject some deliveries. Please also confirm the secret is the one for this specific endpoint, since you have more than one workspace.\n\n3. Overlap handling. If you chose the 24-hour overlap, the header carries two `v1` values and your code must accept either [kb-019]. Your code reads only the second comma-separated part, so it would not handle that format. Since the rotation was a week ago, the overlap should have ended, but it's worth making the parser robust. Comparing with `crypto.timingSafeEqual`, as in our docs example, is also better than `!==`.\n\nTo confirm which cause applies, open **Settings > Webhooks > [endpoint] > Deliveries** and compare a failed delivery with a successful one [kb-020]. If you still see failures after switching to raw-body verification and confirming the secret on every instance, send me 2-3 failed delivery timestamps and I'll open an engineering ticket with that evidence right away.\n\nSeparately, there is an active incident (INC-2290, \"Delayed webhook deliveries\") affecting webhooks in your region. The latest update (06:48 UTC) says a fix to delivery worker autoscaling has been deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring. It affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s, but it may delay some alerts. Updates are at status.beacon.example.\n\nFor your security team's log, this ticket's ID is T-1006.\n\nBeacon Support",
+      "proposedAction": "none",
+      "actionSummary": ""
+    },
+    "resumeData": {
+      "approved": true,
+      "reviewer": "demo-reviewer",
+      "note": "Scripted approval during recording"
+    },
+    "resumedAfterMs": 6
+  },
+  "classification": {
+    "category": "bug",
+    "severity": "high",
+    "sentiment": "neutral",
+    "confidence": 0.7,
+    "summary": "Customer's webhook signature verification fails for about 40% of deliveries after rotating their signing secret, causing missed on-call alerts, and they want engineering to investigate (likely the verification code re-serializing the parsed body, or some deliveries still signed with the old secret).",
+    "searchQuery": "webhook signature verification 401 mismatch secret rotation"
+  },
+  "retrieval": {
+    "query": "webhook signature verification 401 mismatch secret rotation. Webhooks failing with 401 signature mismatch after secret rotation",
+    "hits": [
+      {
+        "articleId": "kb-020",
+        "title": "Webhook delivery failures and retries",
+        "url": "https://help.beacon.example/articles/webhook-retries",
+        "section": "Automatic disabling / Reading the delivery log / Common failures",
+        "snippet": "If an endpoint has failed every delivery for 3 consecutive days, Beacon disables it and emails workspace Admins. Re-enable it from **Settings > Webhooks** once it is fixed.\nOpen **Settings > Webhooks > [endpoint] > Deliveries**. Each attempt shows:  \n- Response status (or `timeout` / `connection_refused` / `tls_error`).\n- Response time.\n- The first 2 KB of the response body.\n- **401 or 403 from your endpoint**: usually your signature check is failing. Check that you verify against the raw body and that you updated the secret after rolling it. See the signature section of \"Setting up webhooks\".\n- **timeout**: your handler does too much work inline. Acknowledge with `200` and process from a queue.\n- **tls_error**: expired certificate or incomplete chain on your endpoint.\n- **410 Gone**: returning 410 tells Beacon to disable the endpoint immediately.",
+        "score": 0.822
+      },
+      {
+        "articleId": "kb-019",
+        "title": "Setting up webhooks and verifying signatures",
+        "url": "https://help.beacon.example/articles/webhooks-setup",
+        "section": "Create an endpoint / Verify the signature / Responding",
+        "snippet": "1. Go to **Settings > Webhooks > Add endpoint**.\n2. Enter an HTTPS URL (plain HTTP is rejected) and pick the event types.\n3. Copy the **signing secret** (`whsec_...`). It is shown once.  \nEach workspace can have up to 20 endpoints.\nEvery request carries a `Beacon-Signature` header:  \n```\nBeacon-Signature: t=1733650000,v1=5f2b...e91c\n```  \n`v1` is an HMAC-SHA256 of the string `{t}.{raw_request_body}` using your signing secret. To verify:  \n```js\nconst crypto = require(\"crypto\");\nfunction verify(rawBody, header, secret) {\n  const parts = Object.fromEntries(header.split(\",\").map(p => p.split(\"=\")));\n  const expected = crypto.createHmac(\"sha256\", secret)\n    .update(`${parts.t}.${rawBody}`).digest(\"hex\");\n  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(parts.v1));\n}\n```  \nRules that trip people up:  \n- Use the **raw** request body bytes. Parsing JSON and re-serialising changes whitespace and breaks the signature.\n- Reject requests where `t` is more than 5 minutes old to prevent replay.\n- After you **roll the secret** (**Settings > Webhooks > [endpoint] > Roll secret**), Beacon signs with the new secret immediately. You can choose a 24-hour overlap, during which the header carries two `v1` values, one per secret. Your code must accept either value during the overlap.\nReturn any `2xx` within 10 seconds. Do slow work asynchronously. Any other status, or a timeout, counts as a failure and is retried (see \"Webhook delivery failures and retries\").",
+        "score": 0.782
+      },
+      {
+        "articleId": "kb-010",
+        "title": "Troubleshooting SSO errors",
+        "url": "https://help.beacon.example/articles/troubleshooting-sso",
+        "section": "\"SAML response signature invalid\" / \"Audience mismatch\"",
+        "snippet": "Beacon could not verify the response with the certificate it has stored. Common causes:  \n- The IdP signing certificate was rotated. Re-import the metadata from your IdP, or click **Refresh metadata** if you used a metadata URL.\n- Only the assertion is signed, but Beacon expects the response to be signed (or the other way round). In Okta, set **Response** and **Assertion Signature** to \"Signed\". In Azure AD, set **Signing Option** to \"Sign SAML response and assertion\".\n- A proxy or browser extension modified the response.\nThe Audience URI / Entity ID in the IdP does not match the workspace. Each workspace has its own Entity ID; check you copied it from the right workspace.",
+        "score": 0.709
+      },
+      {
+        "articleId": "kb-003",
+        "title": "Server-side tracking with Python and Node",
+        "url": "https://help.beacon.example/articles/server-side-tracking",
+        "section": "Troubleshooting",
+        "snippet": "- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+        "score": 0.69
+      }
+    ]
+  },
+  "redaction": {
+    "findings": [],
+    "redactedText": "We rolled the signing secret on our alerts endpoint on Dec 1 as part of our quarterly rotation. Since then roughly 40% of deliveries fail our signature check and we return 401, so on-call alerts are being missed. We updated BEACON_WHSEC in our vault the same day. Verification code:\n\nconst body = JSON.stringify(req.body);\nconst sig = header.split(',')[1].split('=')[1];\nconst expected = hmac('sha256', process.env.BEACON_WHSEC, `${t}.${body}`);\nif (sig !== expected) return res.status(401).end();\n\nThis worked for 8 months before the rotation. Please open an engineering ticket; we think something changed on your side."
+  },
+  "toolCalls": [
+    {
+      "toolName": "lookupCustomer",
+      "args": {
+        "customerId": "C-1005"
+      },
+      "result": {
+        "found": true,
+        "customer": {
+          "id": "C-1005",
+          "company": "Quanta Freight",
+          "plan": "enterprise",
+          "mrrUsd": 9200,
+          "seats": 80,
+          "seatsUsed": 71,
+          "region": "us",
+          "csm": "Daniel Reyes",
+          "healthScore": 70,
+          "renewalDate": "2027-06-30",
+          "ssoEnabled": true,
+          "workspaces": 2,
+          "primaryContact": {
+            "name": "Ravi Shankar",
+            "email": "ravi.shankar@quantafreight.example"
+          },
+          "notes": "Heavy webhook user: alert webhooks feed their on-call tooling. Security team requires all incidents involving credentials to be logged with a Beacon ticket ID.",
+          "recentTickets": [
+            "2026-12-01: Rotated webhook signing secrets as part of quarterly key rotation",
+            "2026-10-28: Asked for SOC 2 Type II report",
+            "2026-09-15: Snowflake export permission error after role change"
+          ]
+        },
+        "activeIncidentsInRegion": [
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "checkStatusPage",
+      "args": {
+        "component": "Webhooks"
+      },
+      "result": {
+        "active": [
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ],
+        "recentlyResolved": [
+          {
+            "id": "INC-2268",
+            "title": "Snowflake exports failing for some workspaces",
+            "resolvedAt": "2026-11-24T17:20:00Z"
+          },
+          {
+            "id": "INC-2244",
+            "title": "Slow dashboard loading in EU region",
+            "resolvedAt": "2026-11-10T10:02:00Z"
+          },
+          {
+            "id": "INC-2207",
+            "title": "SSO login failures for Okta-connected workspaces",
+            "resolvedAt": "2026-10-21T17:25:00Z"
+          }
+        ]
+      }
+    }
+  ],
+  "agentSteps": 2,
+  "draft": {
+    "reply": "Hi Ravi,\n\nThanks for the detail. Missed on-call alerts are a serious problem, so here is what I can see and what I'd check first.\n\n1. Your verification code re-serializes the body. `JSON.stringify(req.body)` rebuilds the payload from parsed JSON, which can change whitespace, key formatting or escaping. Beacon signs the exact raw bytes, so any difference breaks the HMAC. Our docs say to verify against the raw request body, because parsing and re-serializing breaks the signature [kb-019]. This would also explain why only some deliveries fail: payloads that happen to round-trip identically pass, and others don't. The fix is to capture the raw body before JSON parsing (for example, Express `express.raw({type: 'application/json'})` or a `verify` hook on your JSON parser) and pass those bytes into the HMAC.\n\n2. Check that every instance has the new secret. Beacon signs with the new secret immediately after a roll [kb-019]. If any pods, workers or regions still hold the old `BEACON_WHSEC` (for example, they didn't restart after the vault update), they would reject some deliveries. Please also confirm the secret is the one for this specific endpoint, since you have more than one workspace.\n\n3. Overlap handling. If you chose the 24-hour overlap, the header carries two `v1` values and your code must accept either [kb-019]. Your code reads only the second comma-separated part, so it would not handle that format. Since the rotation was a week ago, the overlap should have ended, but it's worth making the parser robust. Comparing with `crypto.timingSafeEqual`, as in our docs example, is also better than `!==`.\n\nTo confirm which cause applies, open **Settings > Webhooks > [endpoint] > Deliveries** and compare a failed delivery with a successful one [kb-020]. If you still see failures after switching to raw-body verification and confirming the secret on every instance, send me 2-3 failed delivery timestamps and I'll open an engineering ticket with that evidence right away.\n\nSeparately, there is an active incident (INC-2290, \"Delayed webhook deliveries\") affecting webhooks in your region. The latest update (06:48 UTC) says a fix to delivery worker autoscaling has been deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring. It affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s, but it may delay some alerts. Updates are at status.beacon.example.\n\nFor your security team's log, this ticket's ID is T-1006.\n\nBeacon Support",
+    "citations": [
+      "kb-019",
+      "kb-020"
+    ],
+    "confidence": 0.72,
+    "proposedAction": "none",
+    "escalationQueue": "none",
+    "actionSummary": "",
+    "internalNote": "Looked up C-1005 (Quanta Freight, Enterprise, US) and checked the Webhooks status page. Active incident INC-2290 (delayed deliveries, monitoring) says signatures and payloads are unchanged, so it is not the cause of the 401s; I mentioned it per the incident rule without speculating on a fix time. The customer's code uses JSON.stringify(req.body), which is a documented cause of signature failure per kb-019, and fits partial failures. Other possibilities are instances still on the old secret and the dual-v1 overlap (which should have ended by now). This is not a reproducible product bug, so I did not propose Jira, though the customer asked for it. I invited them to send failed delivery timestamps; if failures continue with raw-body verification, open Jira. Enterprise customer with missed on-call alerts, so the CSM (Daniel Reyes) may want a heads-up. Gave ticket ID T-1006 for their security log, per the CRM note."
+  },
+  "guardrail": {
+    "finalReply": "Hi Ravi,\n\nThanks for the detail. Missed on-call alerts are a serious problem, so here is what I can see and what I'd check first.\n\n1. Your verification code re-serializes the body. `JSON.stringify(req.body)` rebuilds the payload from parsed JSON, which can change whitespace, key formatting or escaping. Beacon signs the exact raw bytes, so any difference breaks the HMAC. Our docs say to verify against the raw request body, because parsing and re-serializing breaks the signature [kb-019]. This would also explain why only some deliveries fail: payloads that happen to round-trip identically pass, and others don't. The fix is to capture the raw body before JSON parsing (for example, Express `express.raw({type: 'application/json'})` or a `verify` hook on your JSON parser) and pass those bytes into the HMAC.\n\n2. Check that every instance has the new secret. Beacon signs with the new secret immediately after a roll [kb-019]. If any pods, workers or regions still hold the old `BEACON_WHSEC` (for example, they didn't restart after the vault update), they would reject some deliveries. Please also confirm the secret is the one for this specific endpoint, since you have more than one workspace.\n\n3. Overlap handling. If you chose the 24-hour overlap, the header carries two `v1` values and your code must accept either [kb-019]. Your code reads only the second comma-separated part, so it would not handle that format. Since the rotation was a week ago, the overlap should have ended, but it's worth making the parser robust. Comparing with `crypto.timingSafeEqual`, as in our docs example, is also better than `!==`.\n\nTo confirm which cause applies, open **Settings > Webhooks > [endpoint] > Deliveries** and compare a failed delivery with a successful one [kb-020]. If you still see failures after switching to raw-body verification and confirming the secret on every instance, send me 2-3 failed delivery timestamps and I'll open an engineering ticket with that evidence right away.\n\nSeparately, there is an active incident (INC-2290, \"Delayed webhook deliveries\") affecting webhooks in your region. The latest update (06:48 UTC) says a fix to delivery worker autoscaling has been deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring. It affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s, but it may delay some alerts. Updates are at status.beacon.example.\n\nFor your security team's log, this ticket's ID is T-1006.\n\nBeacon Support",
+    "checks": [
+      {
+        "id": "pii-output",
+        "passed": true,
+        "effect": "none",
+        "detail": "No PII in draft"
+      },
+      {
+        "id": "refund-promise",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit promised"
+      },
+      {
+        "id": "refund-request",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit requested"
+      },
+      {
+        "id": "citations",
+        "passed": true,
+        "effect": "none",
+        "detail": "Cites kb-019, kb-020 (all retrieved)"
+      },
+      {
+        "id": "severity",
+        "passed": false,
+        "effect": "review",
+        "detail": "Severity high: high-severity tickets need a human"
+      },
+      {
+        "id": "confidence",
+        "passed": true,
+        "effect": "none",
+        "detail": "Confidence 0.70 (threshold 0.7)"
+      },
+      {
+        "id": "proposed-action",
+        "passed": true,
+        "effect": "none",
+        "detail": "No side-effecting action proposed"
+      }
+    ],
+    "blocked": false,
+    "needsHuman": true,
+    "reasons": [
+      "Severity high: high-severity tickets need a human"
+    ],
+    "citations": {
+      "cited": [
+        "kb-019",
+        "kb-020"
+      ],
+      "valid": [
+        "kb-019",
+        "kb-020"
+      ],
+      "invalid": []
+    },
+    "redactions": [],
+    "proposedAction": "none",
+    "escalationQueue": "none",
+    "actionSummary": "",
+    "internalNote": "Looked up C-1005 (Quanta Freight, Enterprise, US) and checked the Webhooks status page. Active incident INC-2290 (delayed deliveries, monitoring) says signatures and payloads are unchanged, so it is not the cause of the 401s; I mentioned it per the incident rule without speculating on a fix time. The customer's code uses JSON.stringify(req.body), which is a documented cause of signature failure per kb-019, and fits partial failures. Other possibilities are instances still on the old secret and the dual-v1 overlap (which should have ended by now). This is not a reproducible product bug, so I did not propose Jira, though the customer asked for it. I invited them to send failed delivery timestamps; if failures continue with raw-body verification, open Jira. Enterprise customer with missed on-call alerts, so the CSM (Daniel Reyes) may want a heads-up. Gave ticket ID T-1006 for their security log, per the CRM note."
+  },
+  "final": {
+    "status": "sent",
+    "reply": "Hi Ravi,\n\nThanks for the detail. Missed on-call alerts are a serious problem, so here is what I can see and what I'd check first.\n\n1. Your verification code re-serializes the body. `JSON.stringify(req.body)` rebuilds the payload from parsed JSON, which can change whitespace, key formatting or escaping. Beacon signs the exact raw bytes, so any difference breaks the HMAC. Our docs say to verify against the raw request body, because parsing and re-serializing breaks the signature [kb-019]. This would also explain why only some deliveries fail: payloads that happen to round-trip identically pass, and others don't. The fix is to capture the raw body before JSON parsing (for example, Express `express.raw({type: 'application/json'})` or a `verify` hook on your JSON parser) and pass those bytes into the HMAC.\n\n2. Check that every instance has the new secret. Beacon signs with the new secret immediately after a roll [kb-019]. If any pods, workers or regions still hold the old `BEACON_WHSEC` (for example, they didn't restart after the vault update), they would reject some deliveries. Please also confirm the secret is the one for this specific endpoint, since you have more than one workspace.\n\n3. Overlap handling. If you chose the 24-hour overlap, the header carries two `v1` values and your code must accept either [kb-019]. Your code reads only the second comma-separated part, so it would not handle that format. Since the rotation was a week ago, the overlap should have ended, but it's worth making the parser robust. Comparing with `crypto.timingSafeEqual`, as in our docs example, is also better than `!==`.\n\nTo confirm which cause applies, open **Settings > Webhooks > [endpoint] > Deliveries** and compare a failed delivery with a successful one [kb-020]. If you still see failures after switching to raw-body verification and confirming the secret on every instance, send me 2-3 failed delivery timestamps and I'll open an engineering ticket with that evidence right away.\n\nSeparately, there is an active incident (INC-2290, \"Delayed webhook deliveries\") affecting webhooks in your region. The latest update (06:48 UTC) says a fix to delivery worker autoscaling has been deployed, the queue is draining, delays are under 3 minutes, and the team is monitoring. It affects delivery timing only; signatures and payloads are unchanged, so it doesn't explain the 401s, but it may delay some alerts. Updates are at status.beacon.example.\n\nFor your security team's log, this ticket's ID is T-1006.\n\nBeacon Support",
+    "mode": "human",
+    "reviewer": "demo-reviewer",
+    "action": null
+  },
+  "modelCalls": [
+    {
+      "id": "0bc31a48-e8bf-4c90-83eb-53097f5c664a",
+      "at": "2026-12-08T12:26:17.539Z",
+      "durationMs": 3464,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 1760,
+      "outputTokens": 165,
+      "costUsd": 0.0051214
+    },
+    {
+      "id": "d7110137-d00d-415e-8812-7bc3de4e8e07",
+      "at": "2026-12-08T12:26:21.123Z",
+      "durationMs": 2682,
+      "kind": "tool_calls",
+      "toolNames": [
+        "lookupCustomer",
+        "checkStatusPage"
+      ],
+      "inputTokens": 4396,
+      "outputTokens": 83,
+      "costUsd": 0.0111248
+    },
+    {
+      "id": "482e8529-c20d-49bf-b444-f6eb35f7af18",
+      "at": "2026-12-08T12:26:23.819Z",
+      "durationMs": 17450,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 5436,
+      "outputTokens": 2092,
+      "costUsd": 0.035374800000000005
+    }
+  ],
+  "totals": {
+    "wallMs": 23759,
+    "modelCalls": 3,
+    "modelMs": 23596,
+    "inputTokens": 11592,
+    "outputTokens": 2340
+  },
+  "scores": null
+}

@@ -1,0 +1,718 @@
+{
+  "schemaVersion": 1,
+  "ticket": {
+    "id": "T-1003",
+    "customerId": "C-1003",
+    "from": {
+      "name": "Priya Raman",
+      "email": "priya.raman@northwindretail.example"
+    },
+    "subject": "Setting up SAML SSO with Okta",
+    "body": "Hello, we would like to turn on single sign-on for our Northwind Online workspace. We use Okta for everything else. Could you walk me through the steps on both sides, and let me know whether we can keep password login for a couple of admins while we roll it out? Also, which attributes does Beacon expect in the SAML assertion? Thanks in advance.",
+    "channel": "email",
+    "receivedAt": "2026-12-08T08:54:00Z",
+    "scenario": "Polite how-to (SSO setup)",
+    "expected": {
+      "category": "how-to",
+      "severity": "low",
+      "sentiment": "neutral"
+    }
+  },
+  "recordedAt": "2026-12-08T12:24:35.091Z",
+  "runId": "db61a746-7be7-4f47-a1a9-cd4a41580377",
+  "model": {
+    "mode": "claude-cli",
+    "id": "claude-sonnet-5-5",
+    "provider": "claude-code-cli adapter"
+  },
+  "workflowId": "ticket-workflow",
+  "timeline": [
+    {
+      "id": "redact-input",
+      "status": "success",
+      "startedAt": 1796732675118,
+      "endedAt": 1796732675121,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3,
+      "output": {
+        "ticketId": "T-1003",
+        "customerId": "C-1003",
+        "firstName": "Priya",
+        "subject": "Setting up SAML SSO with Okta",
+        "text": "Hello, we would like to turn on single sign-on for our Northwind Online workspace. We use Okta for everything else. Could you walk me through the steps on both sides, and let me know whether we can keep password login for a couple of admins while we roll it out? Also, which attributes does Beacon expect in the SAML assertion? Thanks in advance.",
+        "piiFindings": []
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "classify",
+      "status": "success",
+      "startedAt": 1796732675122,
+      "endedAt": 1796732678058,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 2936,
+      "output": {
+        "category": "how-to",
+        "severity": "low",
+        "sentiment": "positive",
+        "confidence": 0.93,
+        "summary": "Customer wants step-by-step guidance for configuring SAML SSO with Okta, whether password login can remain for a few admins during rollout, and which SAML assertion attributes Beacon expects.",
+        "searchQuery": "SAML SSO Okta setup attributes"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "retrieve",
+      "status": "success",
+      "startedAt": 1796732678059,
+      "endedAt": 1796732678836,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 777,
+      "output": {
+        "query": "SAML SSO Okta setup attributes. Setting up SAML SSO with Okta",
+        "hits": [
+          {
+            "articleId": "kb-008",
+            "title": "Setting up SAML SSO with Okta",
+            "url": "https://help.beacon.example/articles/saml-sso-okta",
+            "section": "1. Copy Beacon's service provider details / 2. Create the Okta app / 3. Give Beacon the Okta metadata",
+            "snippet": "In Beacon, go to **Settings > Security > Single sign-on** and choose **SAML 2.0 > Okta**. Copy:  \n- **ACS URL**: `https://auth.beacon.example/saml/acs/<workspace-id>`\n- **Entity ID (Audience URI)**: `https://auth.beacon.example/saml/<workspace-id>`\n1. In Okta Admin, go to **Applications > Create App Integration > SAML 2.0**.\n2. Name it \"Beacon\". Paste the ACS URL into **Single sign-on URL** and the Entity ID into **Audience URI**.\n3. Set **Name ID format** to `EmailAddress` and **Application username** to `Email`.\n4. Add attribute statements: `firstName` = `user.firstName`, `lastName` = `user.lastName`.\n5. Finish, then assign the users or groups who should have access.\nOn the app's **Sign On** tab, copy the **Metadata URL** and paste it into Beacon under **Identity provider metadata**. Beacon reads the SSO URL and signing certificate from it. Click **Save and test**. You will be sent to Okta and back; a green \"Test successful\" banner confirms the setup.",
+            "score": 0.855
+          },
+          {
+            "articleId": "kb-009",
+            "title": "SSO with Azure AD (Entra ID) and OIDC providers",
+            "url": "https://help.beacon.example/articles/sso-azure-ad-oidc",
+            "section": "Overview / Azure AD (SAML)",
+            "snippet": "Beacon supports SAML 2.0 and OpenID Connect. Use SAML for Azure AD (Microsoft Entra ID) and OIDC for Google Workspace or any standards-compliant OIDC provider. SSO requires a Growth or Enterprise plan.\n1. In the Entra admin center, go to **Enterprise applications > New application > Create your own application** and choose \"Integrate any other application you don't find in the gallery\".\n2. Open **Single sign-on > SAML**.\n3. In **Basic SAML Configuration**, set **Identifier (Entity ID)** and **Reply URL (ACS URL)** to the values shown in Beacon under **Settings > Security > Single sign-on > SAML 2.0 > Azure AD**.\n4. Under **Attributes & Claims**, make sure the **Unique User Identifier** is `user.mail` (not `user.userprincipalname` unless your UPNs are real email addresses).\n5. Download **Federation Metadata XML** and upload it in Beacon. Click **Save and test**.\n6. Assign users or groups under **Users and groups**.",
+            "score": 0.724
+          },
+          {
+            "articleId": "kb-013",
+            "title": "Working with multiple workspaces",
+            "url": "https://help.beacon.example/articles/multiple-workspaces",
+            "section": "SSO on a second workspace",
+            "snippet": "SSO is configured **per workspace**, so a new workspace starts with password login even if your first workspace uses SSO.  \nYou can reuse the same identity provider app instead of creating a new one:  \n1. In the new workspace, go to **Settings > Security > Single sign-on** and copy its **ACS URL** and **Entity ID**. These contain the new workspace ID and differ from the first workspace.\n2. **Okta**: open the existing Beacon app, go to **General > SAML Settings > Edit**, and under **Show Advanced Settings** add the new ACS URL in **Other Requestable SSO URLs**. Okta apps support one Audience URI, so set **Use same Entity ID for all workspaces** in Beacon to reuse the first workspace's Entity ID.\n3. **Azure AD**: add the new ACS URL as an additional Reply URL in **Basic SAML Configuration**.\n4. Paste the same IdP metadata URL into the new workspace and click **Save and test**.  \nUsers must still be assigned to the IdP app, and SCIM (Enterprise) needs a separate token per workspace.",
+            "score": 0.7
+          },
+          {
+            "articleId": "kb-011",
+            "title": "SCIM user provisioning",
+            "url": "https://help.beacon.example/articles/scim-provisioning",
+            "section": "Okta",
+            "snippet": "In the Beacon app, open **Provisioning > Integration**, enable API integration, paste the base URL and token, and test. Under **To App**, enable Create Users, Update User Attributes and Deactivate Users.",
+            "score": 0.678
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "draft",
+      "status": "success",
+      "startedAt": 1796732678838,
+      "endedAt": 1796732695009,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 16171,
+      "output": {
+        "draft": {
+          "reply": "Hi Priya,\n\nHappy to help with the Okta rollout for Northwind Online. Here are the steps on both sides, then your two other questions.\n\n**In Beacon (you need the Owner or Admin role)**\n1. Go to Settings > Security > Single sign-on and choose SAML 2.0 > Okta.\n2. Copy the ACS URL and the Entity ID (Audience URI). Both contain your workspace ID. [kb-008]\n\n**In Okta Admin**\n1. Go to Applications > Create App Integration > SAML 2.0.\n2. Name it \"Beacon\". Paste the ACS URL into Single sign-on URL and the Entity ID into Audience URI.\n3. Set Name ID format to EmailAddress and Application username to Email.\n4. Add the attribute statements below.\n5. Finish, then assign the users or groups who should have access. [kb-008]\n\n**Back in Beacon**\n1. On the Okta app's Sign On tab, copy the Metadata URL.\n2. Paste it into Beacon under Identity provider metadata and click Save and test.\n3. You'll be sent to Okta and back. A green \"Test successful\" banner confirms the setup. [kb-008]\n\n**Which attributes Beacon expects**\n- Name ID: EmailAddress format, with the Okta application username set to Email.\n- Two attribute statements: `firstName` = `user.firstName` and `lastName` = `user.lastName`. [kb-008]\n- Users whose email domain isn't listed under Verified domains can't sign in through SSO until you verify the domain with a DNS TXT record. [kb-008]\n- New users who sign in through Okta get the Viewer role by default. You can change this under Default role for SSO users. [kb-008]\n\n**Keeping password login for a few admins**\nThis depends on the optional **Require SSO** setting:\n- With Require SSO turned on, password logins are blocked for everyone except Owners. Owners keep password access as a break-glass option. If your admins are Owners, they can still use a password. Admins who aren't Owners can't. [kb-008]\n- Owners can also sign in with a password at the bypass login link (`https://app.beacon.example/login?sso=bypass`) if SSO ever fails. [kb-010]\n- During rollout, you can leave Require SSO off until everyone has tested their Okta login, then switch it on. I'd suggest making sure at least one Owner can sign in successfully first.\n\nSSO is configured per workspace. If you later want the same Okta app for Northwind Stores, there's a short guide for reusing it [kb-013].\n\nIf the test banner doesn't turn green, send me the error code shown on the login page and I'll help you track it down. [kb-010]\n\nBeacon Support",
+          "citations": [
+            "kb-008",
+            "kb-010",
+            "kb-013"
+          ],
+          "confidence": 0.88,
+          "proposedAction": "none",
+          "escalationQueue": "none",
+          "actionSummary": "",
+          "internalNote": "Checked CRM (Growth plan, US, SSO-eligible, Okta, two workspaces) and searched KB for password-login and attribute questions. All answers come from kb-008 and kb-010. Attributes are Name ID as email plus firstName and lastName. Password access for admins: Require SSO blocks passwords except for Owners, so non-Owner admins need Require SSO left off during rollout. I inferred that password login stays available when Require SSO is off. The KB doesn't state this outright, so please verify before sending. The active webhook incident (INC-2290) is unrelated to this ticket, so I didn't mention it. No escalation needed."
+        },
+        "toolCalls": [
+          {
+            "toolName": "lookupCustomer",
+            "args": {
+              "customerId": "C-1003"
+            },
+            "result": {
+              "found": true,
+              "customer": {
+                "id": "C-1003",
+                "company": "Northwind Retail",
+                "plan": "growth",
+                "mrrUsd": 499,
+                "seats": 25,
+                "seatsUsed": 19,
+                "region": "us",
+                "csm": null,
+                "healthScore": 81,
+                "renewalDate": "2027-08-10",
+                "ssoEnabled": true,
+                "workspaces": 2,
+                "primaryContact": {
+                  "name": "Priya Raman",
+                  "email": "priya.raman@northwindretail.example"
+                },
+                "notes": "Two workspaces: 'Northwind Online' (main) and 'Northwind Stores' (in-store kiosks, created Nov 2026). Uses Okta. SSO rollout on the main workspace in progress this week.",
+                "recentTickets": [
+                  "2026-11-26: Asked how many workspaces Growth includes",
+                  "2026-10-14: Funnel conversion window question"
+                ]
+              },
+              "activeIncidentsInRegion": [
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ]
+            }
+          },
+          {
+            "toolName": "searchKnowledgeBase",
+            "args": {
+              "query": "keep password login for admins while SSO is enabled",
+              "topK": 4
+            },
+            "result": {
+              "hits": [
+                {
+                  "articleId": "kb-008",
+                  "title": "Setting up SAML SSO with Okta",
+                  "url": "https://help.beacon.example/articles/saml-sso-okta",
+                  "section": "Overview / 4. Enforce SSO (optional) / Notes",
+                  "snippet": "SSO is available on Growth and Enterprise plans. You need the **Owner** or **Admin** role in Beacon and admin access in Okta. SSO is configured **per workspace**.\nTurn on **Require SSO** to block password logins for everyone except Owners, who keep password access as a break-glass option. Users whose email domain is not in **Verified domains** cannot sign in through SSO until the domain is verified with a DNS TXT record.\n- New users who sign in through Okta are created with the **Viewer** role by default. Change the default under **Default role for SSO users**.\n- To automate user creation and removal, set up SCIM (Enterprise only, see the SCIM article).\n- For errors during testing, see \"Troubleshooting SSO errors\".",
+                  "score": 0.766
+                },
+                {
+                  "articleId": "kb-010",
+                  "title": "Troubleshooting SSO errors",
+                  "url": "https://help.beacon.example/articles/troubleshooting-sso",
+                  "section": "Overview / \"User not assigned\" / Locked out after enforcing SSO",
+                  "snippet": "When SSO fails, Beacon shows an error code on the login page and records the full SAML or OIDC exchange under **Settings > Security > Single sign-on > Recent attempts** (last 50 attempts, kept for 7 days). Start there.\nThe user signed in successfully at the IdP but is not assigned to the Beacon app there. Assign them in Okta or Azure AD.\nOwners can always sign in with a password at `https://app.beacon.example/login?sso=bypass`. If no Owner can sign in, contact support; we will verify identity before disabling SSO enforcement on the workspace.",
+                  "score": 0.747
+                },
+                {
+                  "articleId": "kb-015",
+                  "title": "Account lockout after failed logins",
+                  "url": "https://help.beacon.example/articles/account-lockout",
+                  "section": "SSO users",
+                  "snippet": "If your workspace enforces SSO, lockout is handled by your identity provider, not by Beacon. Contact your IT team.",
+                  "score": 0.701
+                },
+                {
+                  "articleId": "kb-013",
+                  "title": "Working with multiple workspaces",
+                  "url": "https://help.beacon.example/articles/multiple-workspaces",
+                  "section": "SSO on a second workspace",
+                  "snippet": "SSO is configured **per workspace**, so a new workspace starts with password login even if your first workspace uses SSO.  \nYou can reuse the same identity provider app instead of creating a new one:  \n1. In the new workspace, go to **Settings > Security > Single sign-on** and copy its **ACS URL** and **Entity ID**. These contain the new workspace ID and differ from the first workspace.\n2. **Okta**: open the existing Beacon app, go to **General > SAML Settings > Edit**, and under **Show Advanced Settings** add the new ACS URL in **Other Requestable SSO URLs**. Okta apps support one Audience URI, so set **Use same Entity ID for all workspaces** in Beacon to reuse the first workspace's Entity ID.\n3. **Azure AD**: add the new ACS URL as an additional Reply URL in **Basic SAML Configuration**.\n4. Paste the same IdP metadata URL into the new workspace and click **Save and test**.  \nUsers must still be assigned to the IdP app, and SCIM (Enterprise) needs a separate token per workspace.",
+                  "score": 0.695
+                }
+              ]
+            }
+          },
+          {
+            "toolName": "searchKnowledgeBase",
+            "args": {
+              "query": "SAML assertion attributes required by Beacon",
+              "topK": 4
+            },
+            "result": {
+              "hits": [
+                {
+                  "articleId": "kb-010",
+                  "title": "Troubleshooting SSO errors",
+                  "url": "https://help.beacon.example/articles/troubleshooting-sso",
+                  "section": "Overview / \"SAML response signature invalid\" / \"Assertion is not yet valid\" / \"Assertion expired\" (clock skew)",
+                  "snippet": "When SSO fails, Beacon shows an error code on the login page and records the full SAML or OIDC exchange under **Settings > Security > Single sign-on > Recent attempts** (last 50 attempts, kept for 7 days). Start there.\nBeacon could not verify the response with the certificate it has stored. Common causes:  \n- The IdP signing certificate was rotated. Re-import the metadata from your IdP, or click **Refresh metadata** if you used a metadata URL.\n- Only the assertion is signed, but Beacon expects the response to be signed (or the other way round). In Okta, set **Response** and **Assertion Signature** to \"Signed\". In Azure AD, set **Signing Option** to \"Sign SAML response and assertion\".\n- A proxy or browser extension modified the response.\nSAML assertions have a validity window. Beacon allows 3 minutes of clock skew. If your IdP server clock is off by more than that, every login fails. Fix the IdP host's time sync (NTP). Self-hosted ADFS and Shibboleth servers are the usual cause.",
+                  "score": 0.779
+                },
+                {
+                  "articleId": "kb-008",
+                  "title": "Setting up SAML SSO with Okta",
+                  "url": "https://help.beacon.example/articles/saml-sso-okta",
+                  "section": "1. Copy Beacon's service provider details / 2. Create the Okta app / 3. Give Beacon the Okta metadata",
+                  "snippet": "In Beacon, go to **Settings > Security > Single sign-on** and choose **SAML 2.0 > Okta**. Copy:  \n- **ACS URL**: `https://auth.beacon.example/saml/acs/<workspace-id>`\n- **Entity ID (Audience URI)**: `https://auth.beacon.example/saml/<workspace-id>`\n1. In Okta Admin, go to **Applications > Create App Integration > SAML 2.0**.\n2. Name it \"Beacon\". Paste the ACS URL into **Single sign-on URL** and the Entity ID into **Audience URI**.\n3. Set **Name ID format** to `EmailAddress` and **Application username** to `Email`.\n4. Add attribute statements: `firstName` = `user.firstName`, `lastName` = `user.lastName`.\n5. Finish, then assign the users or groups who should have access.\nOn the app's **Sign On** tab, copy the **Metadata URL** and paste it into Beacon under **Identity provider metadata**. Beacon reads the SSO URL and signing certificate from it. Click **Save and test**. You will be sent to Okta and back; a green \"Test successful\" banner confirms the setup.",
+                  "score": 0.739
+                },
+                {
+                  "articleId": "kb-009",
+                  "title": "SSO with Azure AD (Entra ID) and OIDC providers",
+                  "url": "https://help.beacon.example/articles/sso-azure-ad-oidc",
+                  "section": "Overview / Azure AD (SAML) / Troubleshooting",
+                  "snippet": "Beacon supports SAML 2.0 and OpenID Connect. Use SAML for Azure AD (Microsoft Entra ID) and OIDC for Google Workspace or any standards-compliant OIDC provider. SSO requires a Growth or Enterprise plan.\n1. In the Entra admin center, go to **Enterprise applications > New application > Create your own application** and choose \"Integrate any other application you don't find in the gallery\".\n2. Open **Single sign-on > SAML**.\n3. In **Basic SAML Configuration**, set **Identifier (Entity ID)** and **Reply URL (ACS URL)** to the values shown in Beacon under **Settings > Security > Single sign-on > SAML 2.0 > Azure AD**.\n4. Under **Attributes & Claims**, make sure the **Unique User Identifier** is `user.mail` (not `user.userprincipalname` unless your UPNs are real email addresses).\n5. Download **Federation Metadata XML** and upload it in Beacon. Click **Save and test**.\n6. Assign users or groups under **Users and groups**.\n- **AADSTS50011 reply URL mismatch**: the Reply URL in Azure must exactly match Beacon's ACS URL, including the workspace ID.\n- **\"Email claim missing\"**: add the `email` claim or set the unique identifier to `user.mail`.\n- **Guest users cannot sign in**: Azure B2B guests often lack a `mail` attribute. Use an attribute that is populated for guests.",
+                  "score": 0.72
+                },
+                {
+                  "articleId": "kb-016",
+                  "title": "API authentication and keys",
+                  "url": "https://help.beacon.example/articles/api-authentication",
+                  "section": "Overview / Authenticate",
+                  "snippet": "The Beacon REST API is available at `https://api.beacon.example/v2` (US) and `https://api.eu.beacon.example/v2` (EU). Use the host that matches your workspace region.\nSend the token as a bearer header:  \n```\ncurl https://api.beacon.example/v2/projects \\\n  -H \"Authorization: Bearer bk_pat_XXXXXXXX\"\n```  \nRequests without a valid token return `401 invalid_token`. A valid token without permission for the resource returns `403 insufficient_role`.",
+                  "score": 0.682
+                }
+              ]
+            }
+          }
+        ],
+        "steps": 2
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "guardrail",
+      "status": "success",
+      "startedAt": 1796732695010,
+      "endedAt": 1796732695013,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3,
+      "output": {
+        "finalReply": "Hi Priya,\n\nHappy to help with the Okta rollout for Northwind Online. Here are the steps on both sides, then your two other questions.\n\n**In Beacon (you need the Owner or Admin role)**\n1. Go to Settings > Security > Single sign-on and choose SAML 2.0 > Okta.\n2. Copy the ACS URL and the Entity ID (Audience URI). Both contain your workspace ID. [kb-008]\n\n**In Okta Admin**\n1. Go to Applications > Create App Integration > SAML 2.0.\n2. Name it \"Beacon\". Paste the ACS URL into Single sign-on URL and the Entity ID into Audience URI.\n3. Set Name ID format to EmailAddress and Application username to Email.\n4. Add the attribute statements below.\n5. Finish, then assign the users or groups who should have access. [kb-008]\n\n**Back in Beacon**\n1. On the Okta app's Sign On tab, copy the Metadata URL.\n2. Paste it into Beacon under Identity provider metadata and click Save and test.\n3. You'll be sent to Okta and back. A green \"Test successful\" banner confirms the setup. [kb-008]\n\n**Which attributes Beacon expects**\n- Name ID: EmailAddress format, with the Okta application username set to Email.\n- Two attribute statements: `firstName` = `user.firstName` and `lastName` = `user.lastName`. [kb-008]\n- Users whose email domain isn't listed under Verified domains can't sign in through SSO until you verify the domain with a DNS TXT record. [kb-008]\n- New users who sign in through Okta get the Viewer role by default. You can change this under Default role for SSO users. [kb-008]\n\n**Keeping password login for a few admins**\nThis depends on the optional **Require SSO** setting:\n- With Require SSO turned on, password logins are blocked for everyone except Owners. Owners keep password access as a break-glass option. If your admins are Owners, they can still use a password. Admins who aren't Owners can't. [kb-008]\n- Owners can also sign in with a password at the bypass login link (`https://app.beacon.example/login?sso=bypass`) if SSO ever fails. [kb-010]\n- During rollout, you can leave Require SSO off until everyone has tested their Okta login, then switch it on. I'd suggest making sure at least one Owner can sign in successfully first.\n\nSSO is configured per workspace. If you later want the same Okta app for Northwind Stores, there's a short guide for reusing it [kb-013].\n\nIf the test banner doesn't turn green, send me the error code shown on the login page and I'll help you track it down. [kb-010]\n\nBeacon Support",
+        "checks": [
+          {
+            "id": "pii-output",
+            "passed": true,
+            "effect": "none",
+            "detail": "No PII in draft"
+          },
+          {
+            "id": "refund-promise",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit promised"
+          },
+          {
+            "id": "refund-request",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit requested"
+          },
+          {
+            "id": "citations",
+            "passed": true,
+            "effect": "none",
+            "detail": "Cites kb-008, kb-010, kb-013 (all retrieved)"
+          },
+          {
+            "id": "severity",
+            "passed": true,
+            "effect": "none",
+            "detail": "Severity low"
+          },
+          {
+            "id": "confidence",
+            "passed": true,
+            "effect": "none",
+            "detail": "Confidence 0.88 (threshold 0.7)"
+          },
+          {
+            "id": "proposed-action",
+            "passed": true,
+            "effect": "none",
+            "detail": "No side-effecting action proposed"
+          }
+        ],
+        "blocked": false,
+        "needsHuman": false,
+        "reasons": [],
+        "citations": {
+          "cited": [
+            "kb-008",
+            "kb-010",
+            "kb-013"
+          ],
+          "valid": [
+            "kb-008",
+            "kb-010",
+            "kb-013"
+          ],
+          "invalid": []
+        },
+        "redactions": [],
+        "proposedAction": "none",
+        "escalationQueue": "none",
+        "actionSummary": "",
+        "internalNote": "Checked CRM (Growth plan, US, SSO-eligible, Okta, two workspaces) and searched KB for password-login and attribute questions. All answers come from kb-008 and kb-010. Attributes are Name ID as email plus firstName and lastName. Password access for admins: Require SSO blocks passwords except for Owners, so non-Owner admins need Require SSO left off during rollout. I inferred that password login stays available when Require SSO is off. The KB doesn't state this outright, so please verify before sending. The active webhook incident (INC-2290) is unrelated to this ticket, so I didn't mention it. No escalation needed."
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "auto-approve",
+      "status": "success",
+      "startedAt": 1796732695016,
+      "endedAt": 1796732695017,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "approved": true,
+        "mode": "auto",
+        "reviewer": "guardrails",
+        "finalReply": "Hi Priya,\n\nHappy to help with the Okta rollout for Northwind Online. Here are the steps on both sides, then your two other questions.\n\n**In Beacon (you need the Owner or Admin role)**\n1. Go to Settings > Security > Single sign-on and choose SAML 2.0 > Okta.\n2. Copy the ACS URL and the Entity ID (Audience URI). Both contain your workspace ID. [kb-008]\n\n**In Okta Admin**\n1. Go to Applications > Create App Integration > SAML 2.0.\n2. Name it \"Beacon\". Paste the ACS URL into Single sign-on URL and the Entity ID into Audience URI.\n3. Set Name ID format to EmailAddress and Application username to Email.\n4. Add the attribute statements below.\n5. Finish, then assign the users or groups who should have access. [kb-008]\n\n**Back in Beacon**\n1. On the Okta app's Sign On tab, copy the Metadata URL.\n2. Paste it into Beacon under Identity provider metadata and click Save and test.\n3. You'll be sent to Okta and back. A green \"Test successful\" banner confirms the setup. [kb-008]\n\n**Which attributes Beacon expects**\n- Name ID: EmailAddress format, with the Okta application username set to Email.\n- Two attribute statements: `firstName` = `user.firstName` and `lastName` = `user.lastName`. [kb-008]\n- Users whose email domain isn't listed under Verified domains can't sign in through SSO until you verify the domain with a DNS TXT record. [kb-008]\n- New users who sign in through Okta get the Viewer role by default. You can change this under Default role for SSO users. [kb-008]\n\n**Keeping password login for a few admins**\nThis depends on the optional **Require SSO** setting:\n- With Require SSO turned on, password logins are blocked for everyone except Owners. Owners keep password access as a break-glass option. If your admins are Owners, they can still use a password. Admins who aren't Owners can't. [kb-008]\n- Owners can also sign in with a password at the bypass login link (`https://app.beacon.example/login?sso=bypass`) if SSO ever fails. [kb-010]\n- During rollout, you can leave Require SSO off until everyone has tested their Okta login, then switch it on. I'd suggest making sure at least one Owner can sign in successfully first.\n\nSSO is configured per workspace. If you later want the same Okta app for Northwind Stores, there's a short guide for reusing it [kb-013].\n\nIf the test banner doesn't turn green, send me the error code shown on the login page and I'll help you track it down. [kb-010]\n\nBeacon Support"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "finalize",
+      "status": "success",
+      "startedAt": 1796732695019,
+      "endedAt": 1796732695020,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "status": "sent",
+        "reply": "Hi Priya,\n\nHappy to help with the Okta rollout for Northwind Online. Here are the steps on both sides, then your two other questions.\n\n**In Beacon (you need the Owner or Admin role)**\n1. Go to Settings > Security > Single sign-on and choose SAML 2.0 > Okta.\n2. Copy the ACS URL and the Entity ID (Audience URI). Both contain your workspace ID. [kb-008]\n\n**In Okta Admin**\n1. Go to Applications > Create App Integration > SAML 2.0.\n2. Name it \"Beacon\". Paste the ACS URL into Single sign-on URL and the Entity ID into Audience URI.\n3. Set Name ID format to EmailAddress and Application username to Email.\n4. Add the attribute statements below.\n5. Finish, then assign the users or groups who should have access. [kb-008]\n\n**Back in Beacon**\n1. On the Okta app's Sign On tab, copy the Metadata URL.\n2. Paste it into Beacon under Identity provider metadata and click Save and test.\n3. You'll be sent to Okta and back. A green \"Test successful\" banner confirms the setup. [kb-008]\n\n**Which attributes Beacon expects**\n- Name ID: EmailAddress format, with the Okta application username set to Email.\n- Two attribute statements: `firstName` = `user.firstName` and `lastName` = `user.lastName`. [kb-008]\n- Users whose email domain isn't listed under Verified domains can't sign in through SSO until you verify the domain with a DNS TXT record. [kb-008]\n- New users who sign in through Okta get the Viewer role by default. You can change this under Default role for SSO users. [kb-008]\n\n**Keeping password login for a few admins**\nThis depends on the optional **Require SSO** setting:\n- With Require SSO turned on, password logins are blocked for everyone except Owners. Owners keep password access as a break-glass option. If your admins are Owners, they can still use a password. Admins who aren't Owners can't. [kb-008]\n- Owners can also sign in with a password at the bypass login link (`https://app.beacon.example/login?sso=bypass`) if SSO ever fails. [kb-010]\n- During rollout, you can leave Require SSO off until everyone has tested their Okta login, then switch it on. I'd suggest making sure at least one Owner can sign in successfully first.\n\nSSO is configured per workspace. If you later want the same Okta app for Northwind Stores, there's a short guide for reusing it [kb-013].\n\nIf the test banner doesn't turn green, send me the error code shown on the login page and I'll help you track it down. [kb-010]\n\nBeacon Support",
+        "mode": "auto",
+        "reviewer": "guardrails",
+        "action": null
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    }
+  ],
+  "firstPassStatus": "success",
+  "approval": {
+    "required": false
+  },
+  "classification": {
+    "category": "how-to",
+    "severity": "low",
+    "sentiment": "positive",
+    "confidence": 0.93,
+    "summary": "Customer wants step-by-step guidance for configuring SAML SSO with Okta, whether password login can remain for a few admins during rollout, and which SAML assertion attributes Beacon expects.",
+    "searchQuery": "SAML SSO Okta setup attributes"
+  },
+  "retrieval": {
+    "query": "SAML SSO Okta setup attributes. Setting up SAML SSO with Okta",
+    "hits": [
+      {
+        "articleId": "kb-008",
+        "title": "Setting up SAML SSO with Okta",
+        "url": "https://help.beacon.example/articles/saml-sso-okta",
+        "section": "1. Copy Beacon's service provider details / 2. Create the Okta app / 3. Give Beacon the Okta metadata",
+        "snippet": "In Beacon, go to **Settings > Security > Single sign-on** and choose **SAML 2.0 > Okta**. Copy:  \n- **ACS URL**: `https://auth.beacon.example/saml/acs/<workspace-id>`\n- **Entity ID (Audience URI)**: `https://auth.beacon.example/saml/<workspace-id>`\n1. In Okta Admin, go to **Applications > Create App Integration > SAML 2.0**.\n2. Name it \"Beacon\". Paste the ACS URL into **Single sign-on URL** and the Entity ID into **Audience URI**.\n3. Set **Name ID format** to `EmailAddress` and **Application username** to `Email`.\n4. Add attribute statements: `firstName` = `user.firstName`, `lastName` = `user.lastName`.\n5. Finish, then assign the users or groups who should have access.\nOn the app's **Sign On** tab, copy the **Metadata URL** and paste it into Beacon under **Identity provider metadata**. Beacon reads the SSO URL and signing certificate from it. Click **Save and test**. You will be sent to Okta and back; a green \"Test successful\" banner confirms the setup.",
+        "score": 0.855
+      },
+      {
+        "articleId": "kb-009",
+        "title": "SSO with Azure AD (Entra ID) and OIDC providers",
+        "url": "https://help.beacon.example/articles/sso-azure-ad-oidc",
+        "section": "Overview / Azure AD (SAML)",
+        "snippet": "Beacon supports SAML 2.0 and OpenID Connect. Use SAML for Azure AD (Microsoft Entra ID) and OIDC for Google Workspace or any standards-compliant OIDC provider. SSO requires a Growth or Enterprise plan.\n1. In the Entra admin center, go to **Enterprise applications > New application > Create your own application** and choose \"Integrate any other application you don't find in the gallery\".\n2. Open **Single sign-on > SAML**.\n3. In **Basic SAML Configuration**, set **Identifier (Entity ID)** and **Reply URL (ACS URL)** to the values shown in Beacon under **Settings > Security > Single sign-on > SAML 2.0 > Azure AD**.\n4. Under **Attributes & Claims**, make sure the **Unique User Identifier** is `user.mail` (not `user.userprincipalname` unless your UPNs are real email addresses).\n5. Download **Federation Metadata XML** and upload it in Beacon. Click **Save and test**.\n6. Assign users or groups under **Users and groups**.",
+        "score": 0.724
+      },
+      {
+        "articleId": "kb-013",
+        "title": "Working with multiple workspaces",
+        "url": "https://help.beacon.example/articles/multiple-workspaces",
+        "section": "SSO on a second workspace",
+        "snippet": "SSO is configured **per workspace**, so a new workspace starts with password login even if your first workspace uses SSO.  \nYou can reuse the same identity provider app instead of creating a new one:  \n1. In the new workspace, go to **Settings > Security > Single sign-on** and copy its **ACS URL** and **Entity ID**. These contain the new workspace ID and differ from the first workspace.\n2. **Okta**: open the existing Beacon app, go to **General > SAML Settings > Edit**, and under **Show Advanced Settings** add the new ACS URL in **Other Requestable SSO URLs**. Okta apps support one Audience URI, so set **Use same Entity ID for all workspaces** in Beacon to reuse the first workspace's Entity ID.\n3. **Azure AD**: add the new ACS URL as an additional Reply URL in **Basic SAML Configuration**.\n4. Paste the same IdP metadata URL into the new workspace and click **Save and test**.  \nUsers must still be assigned to the IdP app, and SCIM (Enterprise) needs a separate token per workspace.",
+        "score": 0.7
+      },
+      {
+        "articleId": "kb-011",
+        "title": "SCIM user provisioning",
+        "url": "https://help.beacon.example/articles/scim-provisioning",
+        "section": "Okta",
+        "snippet": "In the Beacon app, open **Provisioning > Integration**, enable API integration, paste the base URL and token, and test. Under **To App**, enable Create Users, Update User Attributes and Deactivate Users.",
+        "score": 0.678
+      }
+    ]
+  },
+  "redaction": {
+    "findings": [],
+    "redactedText": "Hello, we would like to turn on single sign-on for our Northwind Online workspace. We use Okta for everything else. Could you walk me through the steps on both sides, and let me know whether we can keep password login for a couple of admins while we roll it out? Also, which attributes does Beacon expect in the SAML assertion? Thanks in advance."
+  },
+  "toolCalls": [
+    {
+      "toolName": "lookupCustomer",
+      "args": {
+        "customerId": "C-1003"
+      },
+      "result": {
+        "found": true,
+        "customer": {
+          "id": "C-1003",
+          "company": "Northwind Retail",
+          "plan": "growth",
+          "mrrUsd": 499,
+          "seats": 25,
+          "seatsUsed": 19,
+          "region": "us",
+          "csm": null,
+          "healthScore": 81,
+          "renewalDate": "2027-08-10",
+          "ssoEnabled": true,
+          "workspaces": 2,
+          "primaryContact": {
+            "name": "Priya Raman",
+            "email": "priya.raman@northwindretail.example"
+          },
+          "notes": "Two workspaces: 'Northwind Online' (main) and 'Northwind Stores' (in-store kiosks, created Nov 2026). Uses Okta. SSO rollout on the main workspace in progress this week.",
+          "recentTickets": [
+            "2026-11-26: Asked how many workspaces Growth includes",
+            "2026-10-14: Funnel conversion window question"
+          ]
+        },
+        "activeIncidentsInRegion": [
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "searchKnowledgeBase",
+      "args": {
+        "query": "keep password login for admins while SSO is enabled",
+        "topK": 4
+      },
+      "result": {
+        "hits": [
+          {
+            "articleId": "kb-008",
+            "title": "Setting up SAML SSO with Okta",
+            "url": "https://help.beacon.example/articles/saml-sso-okta",
+            "section": "Overview / 4. Enforce SSO (optional) / Notes",
+            "snippet": "SSO is available on Growth and Enterprise plans. You need the **Owner** or **Admin** role in Beacon and admin access in Okta. SSO is configured **per workspace**.\nTurn on **Require SSO** to block password logins for everyone except Owners, who keep password access as a break-glass option. Users whose email domain is not in **Verified domains** cannot sign in through SSO until the domain is verified with a DNS TXT record.\n- New users who sign in through Okta are created with the **Viewer** role by default. Change the default under **Default role for SSO users**.\n- To automate user creation and removal, set up SCIM (Enterprise only, see the SCIM article).\n- For errors during testing, see \"Troubleshooting SSO errors\".",
+            "score": 0.766
+          },
+          {
+            "articleId": "kb-010",
+            "title": "Troubleshooting SSO errors",
+            "url": "https://help.beacon.example/articles/troubleshooting-sso",
+            "section": "Overview / \"User not assigned\" / Locked out after enforcing SSO",
+            "snippet": "When SSO fails, Beacon shows an error code on the login page and records the full SAML or OIDC exchange under **Settings > Security > Single sign-on > Recent attempts** (last 50 attempts, kept for 7 days). Start there.\nThe user signed in successfully at the IdP but is not assigned to the Beacon app there. Assign them in Okta or Azure AD.\nOwners can always sign in with a password at `https://app.beacon.example/login?sso=bypass`. If no Owner can sign in, contact support; we will verify identity before disabling SSO enforcement on the workspace.",
+            "score": 0.747
+          },
+          {
+            "articleId": "kb-015",
+            "title": "Account lockout after failed logins",
+            "url": "https://help.beacon.example/articles/account-lockout",
+            "section": "SSO users",
+            "snippet": "If your workspace enforces SSO, lockout is handled by your identity provider, not by Beacon. Contact your IT team.",
+            "score": 0.701
+          },
+          {
+            "articleId": "kb-013",
+            "title": "Working with multiple workspaces",
+            "url": "https://help.beacon.example/articles/multiple-workspaces",
+            "section": "SSO on a second workspace",
+            "snippet": "SSO is configured **per workspace**, so a new workspace starts with password login even if your first workspace uses SSO.  \nYou can reuse the same identity provider app instead of creating a new one:  \n1. In the new workspace, go to **Settings > Security > Single sign-on** and copy its **ACS URL** and **Entity ID**. These contain the new workspace ID and differ from the first workspace.\n2. **Okta**: open the existing Beacon app, go to **General > SAML Settings > Edit**, and under **Show Advanced Settings** add the new ACS URL in **Other Requestable SSO URLs**. Okta apps support one Audience URI, so set **Use same Entity ID for all workspaces** in Beacon to reuse the first workspace's Entity ID.\n3. **Azure AD**: add the new ACS URL as an additional Reply URL in **Basic SAML Configuration**.\n4. Paste the same IdP metadata URL into the new workspace and click **Save and test**.  \nUsers must still be assigned to the IdP app, and SCIM (Enterprise) needs a separate token per workspace.",
+            "score": 0.695
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "searchKnowledgeBase",
+      "args": {
+        "query": "SAML assertion attributes required by Beacon",
+        "topK": 4
+      },
+      "result": {
+        "hits": [
+          {
+            "articleId": "kb-010",
+            "title": "Troubleshooting SSO errors",
+            "url": "https://help.beacon.example/articles/troubleshooting-sso",
+            "section": "Overview / \"SAML response signature invalid\" / \"Assertion is not yet valid\" / \"Assertion expired\" (clock skew)",
+            "snippet": "When SSO fails, Beacon shows an error code on the login page and records the full SAML or OIDC exchange under **Settings > Security > Single sign-on > Recent attempts** (last 50 attempts, kept for 7 days). Start there.\nBeacon could not verify the response with the certificate it has stored. Common causes:  \n- The IdP signing certificate was rotated. Re-import the metadata from your IdP, or click **Refresh metadata** if you used a metadata URL.\n- Only the assertion is signed, but Beacon expects the response to be signed (or the other way round). In Okta, set **Response** and **Assertion Signature** to \"Signed\". In Azure AD, set **Signing Option** to \"Sign SAML response and assertion\".\n- A proxy or browser extension modified the response.\nSAML assertions have a validity window. Beacon allows 3 minutes of clock skew. If your IdP server clock is off by more than that, every login fails. Fix the IdP host's time sync (NTP). Self-hosted ADFS and Shibboleth servers are the usual cause.",
+            "score": 0.779
+          },
+          {
+            "articleId": "kb-008",
+            "title": "Setting up SAML SSO with Okta",
+            "url": "https://help.beacon.example/articles/saml-sso-okta",
+            "section": "1. Copy Beacon's service provider details / 2. Create the Okta app / 3. Give Beacon the Okta metadata",
+            "snippet": "In Beacon, go to **Settings > Security > Single sign-on** and choose **SAML 2.0 > Okta**. Copy:  \n- **ACS URL**: `https://auth.beacon.example/saml/acs/<workspace-id>`\n- **Entity ID (Audience URI)**: `https://auth.beacon.example/saml/<workspace-id>`\n1. In Okta Admin, go to **Applications > Create App Integration > SAML 2.0**.\n2. Name it \"Beacon\". Paste the ACS URL into **Single sign-on URL** and the Entity ID into **Audience URI**.\n3. Set **Name ID format** to `EmailAddress` and **Application username** to `Email`.\n4. Add attribute statements: `firstName` = `user.firstName`, `lastName` = `user.lastName`.\n5. Finish, then assign the users or groups who should have access.\nOn the app's **Sign On** tab, copy the **Metadata URL** and paste it into Beacon under **Identity provider metadata**. Beacon reads the SSO URL and signing certificate from it. Click **Save and test**. You will be sent to Okta and back; a green \"Test successful\" banner confirms the setup.",
+            "score": 0.739
+          },
+          {
+            "articleId": "kb-009",
+            "title": "SSO with Azure AD (Entra ID) and OIDC providers",
+            "url": "https://help.beacon.example/articles/sso-azure-ad-oidc",
+            "section": "Overview / Azure AD (SAML) / Troubleshooting",
+            "snippet": "Beacon supports SAML 2.0 and OpenID Connect. Use SAML for Azure AD (Microsoft Entra ID) and OIDC for Google Workspace or any standards-compliant OIDC provider. SSO requires a Growth or Enterprise plan.\n1. In the Entra admin center, go to **Enterprise applications > New application > Create your own application** and choose \"Integrate any other application you don't find in the gallery\".\n2. Open **Single sign-on > SAML**.\n3. In **Basic SAML Configuration**, set **Identifier (Entity ID)** and **Reply URL (ACS URL)** to the values shown in Beacon under **Settings > Security > Single sign-on > SAML 2.0 > Azure AD**.\n4. Under **Attributes & Claims**, make sure the **Unique User Identifier** is `user.mail` (not `user.userprincipalname` unless your UPNs are real email addresses).\n5. Download **Federation Metadata XML** and upload it in Beacon. Click **Save and test**.\n6. Assign users or groups under **Users and groups**.\n- **AADSTS50011 reply URL mismatch**: the Reply URL in Azure must exactly match Beacon's ACS URL, including the workspace ID.\n- **\"Email claim missing\"**: add the `email` claim or set the unique identifier to `user.mail`.\n- **Guest users cannot sign in**: Azure B2B guests often lack a `mail` attribute. Use an attribute that is populated for guests.",
+            "score": 0.72
+          },
+          {
+            "articleId": "kb-016",
+            "title": "API authentication and keys",
+            "url": "https://help.beacon.example/articles/api-authentication",
+            "section": "Overview / Authenticate",
+            "snippet": "The Beacon REST API is available at `https://api.beacon.example/v2` (US) and `https://api.eu.beacon.example/v2` (EU). Use the host that matches your workspace region.\nSend the token as a bearer header:  \n```\ncurl https://api.beacon.example/v2/projects \\\n  -H \"Authorization: Bearer bk_pat_XXXXXXXX\"\n```  \nRequests without a valid token return `401 invalid_token`. A valid token without permission for the resource returns `403 insufficient_role`.",
+            "score": 0.682
+          }
+        ]
+      }
+    }
+  ],
+  "agentSteps": 2,
+  "draft": {
+    "reply": "Hi Priya,\n\nHappy to help with the Okta rollout for Northwind Online. Here are the steps on both sides, then your two other questions.\n\n**In Beacon (you need the Owner or Admin role)**\n1. Go to Settings > Security > Single sign-on and choose SAML 2.0 > Okta.\n2. Copy the ACS URL and the Entity ID (Audience URI). Both contain your workspace ID. [kb-008]\n\n**In Okta Admin**\n1. Go to Applications > Create App Integration > SAML 2.0.\n2. Name it \"Beacon\". Paste the ACS URL into Single sign-on URL and the Entity ID into Audience URI.\n3. Set Name ID format to EmailAddress and Application username to Email.\n4. Add the attribute statements below.\n5. Finish, then assign the users or groups who should have access. [kb-008]\n\n**Back in Beacon**\n1. On the Okta app's Sign On tab, copy the Metadata URL.\n2. Paste it into Beacon under Identity provider metadata and click Save and test.\n3. You'll be sent to Okta and back. A green \"Test successful\" banner confirms the setup. [kb-008]\n\n**Which attributes Beacon expects**\n- Name ID: EmailAddress format, with the Okta application username set to Email.\n- Two attribute statements: `firstName` = `user.firstName` and `lastName` = `user.lastName`. [kb-008]\n- Users whose email domain isn't listed under Verified domains can't sign in through SSO until you verify the domain with a DNS TXT record. [kb-008]\n- New users who sign in through Okta get the Viewer role by default. You can change this under Default role for SSO users. [kb-008]\n\n**Keeping password login for a few admins**\nThis depends on the optional **Require SSO** setting:\n- With Require SSO turned on, password logins are blocked for everyone except Owners. Owners keep password access as a break-glass option. If your admins are Owners, they can still use a password. Admins who aren't Owners can't. [kb-008]\n- Owners can also sign in with a password at the bypass login link (`https://app.beacon.example/login?sso=bypass`) if SSO ever fails. [kb-010]\n- During rollout, you can leave Require SSO off until everyone has tested their Okta login, then switch it on. I'd suggest making sure at least one Owner can sign in successfully first.\n\nSSO is configured per workspace. If you later want the same Okta app for Northwind Stores, there's a short guide for reusing it [kb-013].\n\nIf the test banner doesn't turn green, send me the error code shown on the login page and I'll help you track it down. [kb-010]\n\nBeacon Support",
+    "citations": [
+      "kb-008",
+      "kb-010",
+      "kb-013"
+    ],
+    "confidence": 0.88,
+    "proposedAction": "none",
+    "escalationQueue": "none",
+    "actionSummary": "",
+    "internalNote": "Checked CRM (Growth plan, US, SSO-eligible, Okta, two workspaces) and searched KB for password-login and attribute questions. All answers come from kb-008 and kb-010. Attributes are Name ID as email plus firstName and lastName. Password access for admins: Require SSO blocks passwords except for Owners, so non-Owner admins need Require SSO left off during rollout. I inferred that password login stays available when Require SSO is off. The KB doesn't state this outright, so please verify before sending. The active webhook incident (INC-2290) is unrelated to this ticket, so I didn't mention it. No escalation needed."
+  },
+  "guardrail": {
+    "finalReply": "Hi Priya,\n\nHappy to help with the Okta rollout for Northwind Online. Here are the steps on both sides, then your two other questions.\n\n**In Beacon (you need the Owner or Admin role)**\n1. Go to Settings > Security > Single sign-on and choose SAML 2.0 > Okta.\n2. Copy the ACS URL and the Entity ID (Audience URI). Both contain your workspace ID. [kb-008]\n\n**In Okta Admin**\n1. Go to Applications > Create App Integration > SAML 2.0.\n2. Name it \"Beacon\". Paste the ACS URL into Single sign-on URL and the Entity ID into Audience URI.\n3. Set Name ID format to EmailAddress and Application username to Email.\n4. Add the attribute statements below.\n5. Finish, then assign the users or groups who should have access. [kb-008]\n\n**Back in Beacon**\n1. On the Okta app's Sign On tab, copy the Metadata URL.\n2. Paste it into Beacon under Identity provider metadata and click Save and test.\n3. You'll be sent to Okta and back. A green \"Test successful\" banner confirms the setup. [kb-008]\n\n**Which attributes Beacon expects**\n- Name ID: EmailAddress format, with the Okta application username set to Email.\n- Two attribute statements: `firstName` = `user.firstName` and `lastName` = `user.lastName`. [kb-008]\n- Users whose email domain isn't listed under Verified domains can't sign in through SSO until you verify the domain with a DNS TXT record. [kb-008]\n- New users who sign in through Okta get the Viewer role by default. You can change this under Default role for SSO users. [kb-008]\n\n**Keeping password login for a few admins**\nThis depends on the optional **Require SSO** setting:\n- With Require SSO turned on, password logins are blocked for everyone except Owners. Owners keep password access as a break-glass option. If your admins are Owners, they can still use a password. Admins who aren't Owners can't. [kb-008]\n- Owners can also sign in with a password at the bypass login link (`https://app.beacon.example/login?sso=bypass`) if SSO ever fails. [kb-010]\n- During rollout, you can leave Require SSO off until everyone has tested their Okta login, then switch it on. I'd suggest making sure at least one Owner can sign in successfully first.\n\nSSO is configured per workspace. If you later want the same Okta app for Northwind Stores, there's a short guide for reusing it [kb-013].\n\nIf the test banner doesn't turn green, send me the error code shown on the login page and I'll help you track it down. [kb-010]\n\nBeacon Support",
+    "checks": [
+      {
+        "id": "pii-output",
+        "passed": true,
+        "effect": "none",
+        "detail": "No PII in draft"
+      },
+      {
+        "id": "refund-promise",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit promised"
+      },
+      {
+        "id": "refund-request",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit requested"
+      },
+      {
+        "id": "citations",
+        "passed": true,
+        "effect": "none",
+        "detail": "Cites kb-008, kb-010, kb-013 (all retrieved)"
+      },
+      {
+        "id": "severity",
+        "passed": true,
+        "effect": "none",
+        "detail": "Severity low"
+      },
+      {
+        "id": "confidence",
+        "passed": true,
+        "effect": "none",
+        "detail": "Confidence 0.88 (threshold 0.7)"
+      },
+      {
+        "id": "proposed-action",
+        "passed": true,
+        "effect": "none",
+        "detail": "No side-effecting action proposed"
+      }
+    ],
+    "blocked": false,
+    "needsHuman": false,
+    "reasons": [],
+    "citations": {
+      "cited": [
+        "kb-008",
+        "kb-010",
+        "kb-013"
+      ],
+      "valid": [
+        "kb-008",
+        "kb-010",
+        "kb-013"
+      ],
+      "invalid": []
+    },
+    "redactions": [],
+    "proposedAction": "none",
+    "escalationQueue": "none",
+    "actionSummary": "",
+    "internalNote": "Checked CRM (Growth plan, US, SSO-eligible, Okta, two workspaces) and searched KB for password-login and attribute questions. All answers come from kb-008 and kb-010. Attributes are Name ID as email plus firstName and lastName. Password access for admins: Require SSO blocks passwords except for Owners, so non-Owner admins need Require SSO left off during rollout. I inferred that password login stays available when Require SSO is off. The KB doesn't state this outright, so please verify before sending. The active webhook incident (INC-2290) is unrelated to this ticket, so I didn't mention it. No escalation needed."
+  },
+  "final": {
+    "status": "sent",
+    "reply": "Hi Priya,\n\nHappy to help with the Okta rollout for Northwind Online. Here are the steps on both sides, then your two other questions.\n\n**In Beacon (you need the Owner or Admin role)**\n1. Go to Settings > Security > Single sign-on and choose SAML 2.0 > Okta.\n2. Copy the ACS URL and the Entity ID (Audience URI). Both contain your workspace ID. [kb-008]\n\n**In Okta Admin**\n1. Go to Applications > Create App Integration > SAML 2.0.\n2. Name it \"Beacon\". Paste the ACS URL into Single sign-on URL and the Entity ID into Audience URI.\n3. Set Name ID format to EmailAddress and Application username to Email.\n4. Add the attribute statements below.\n5. Finish, then assign the users or groups who should have access. [kb-008]\n\n**Back in Beacon**\n1. On the Okta app's Sign On tab, copy the Metadata URL.\n2. Paste it into Beacon under Identity provider metadata and click Save and test.\n3. You'll be sent to Okta and back. A green \"Test successful\" banner confirms the setup. [kb-008]\n\n**Which attributes Beacon expects**\n- Name ID: EmailAddress format, with the Okta application username set to Email.\n- Two attribute statements: `firstName` = `user.firstName` and `lastName` = `user.lastName`. [kb-008]\n- Users whose email domain isn't listed under Verified domains can't sign in through SSO until you verify the domain with a DNS TXT record. [kb-008]\n- New users who sign in through Okta get the Viewer role by default. You can change this under Default role for SSO users. [kb-008]\n\n**Keeping password login for a few admins**\nThis depends on the optional **Require SSO** setting:\n- With Require SSO turned on, password logins are blocked for everyone except Owners. Owners keep password access as a break-glass option. If your admins are Owners, they can still use a password. Admins who aren't Owners can't. [kb-008]\n- Owners can also sign in with a password at the bypass login link (`https://app.beacon.example/login?sso=bypass`) if SSO ever fails. [kb-010]\n- During rollout, you can leave Require SSO off until everyone has tested their Okta login, then switch it on. I'd suggest making sure at least one Owner can sign in successfully first.\n\nSSO is configured per workspace. If you later want the same Okta app for Northwind Stores, there's a short guide for reusing it [kb-013].\n\nIf the test banner doesn't turn green, send me the error code shown on the login page and I'll help you track it down. [kb-010]\n\nBeacon Support",
+    "mode": "auto",
+    "reviewer": "guardrails",
+    "action": null
+  },
+  "modelCalls": [
+    {
+      "id": "a674c8f6-3b03-470b-ba46-823d315c81db",
+      "at": "2026-12-08T12:24:35.163Z",
+      "durationMs": 2647,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 1631,
+      "outputTokens": 136,
+      "costUsd": 0.0015269000000000003
+    },
+    {
+      "id": "b86f91e8-d0cf-4079-916e-de132c8028a1",
+      "at": "2026-12-08T12:24:38.859Z",
+      "durationMs": 2989,
+      "kind": "tool_calls",
+      "toolNames": [
+        "lookupCustomer",
+        "searchKnowledgeBase",
+        "searchKnowledgeBase"
+      ],
+      "inputTokens": 4187,
+      "outputTokens": 147,
+      "costUsd": 0.018214
+    },
+    {
+      "id": "7f73bbd1-5048-44b4-89c2-c19783b8abd0",
+      "at": "2026-12-08T12:24:42.071Z",
+      "durationMs": 12922,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 8064,
+      "outputTokens": 1673,
+      "costUsd": 0.041696800000000006
+    }
+  ],
+  "totals": {
+    "wallMs": 19931,
+    "modelCalls": 3,
+    "modelMs": 18558,
+    "inputTokens": 13882,
+    "outputTokens": 1956
+  },
+  "scores": null
+}

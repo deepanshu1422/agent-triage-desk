@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 1,
+  "ticket": {
+    "id": "T-1012",
+    "customerId": "C-1010",
+    "from": {
+      "name": "Ben Carter",
+      "email": "ben@cobaltpayments.example"
+    },
+    "subject": "broken again",
+    "body": "It's broken again, same as last time. Please fix it, this is getting old.",
+    "channel": "chat",
+    "receivedAt": "2026-12-08T11:37:00Z",
+    "scenario": "Vague complaint, needs clarification",
+    "expected": {
+      "category": "bug",
+      "severity": "medium",
+      "sentiment": "negative"
+    }
+  },
+  "recordedAt": "2026-12-08T12:28:13.262Z",
+  "runId": "70e174f4-b70f-44be-a44e-0adde0fe6c27",
+  "model": {
+    "mode": "claude-cli",
+    "id": "claude-sonnet-5-5",
+    "provider": "claude-code-cli adapter"
+  },
+  "workflowId": "ticket-workflow",
+  "timeline": [
+    {
+      "id": "redact-input",
+      "status": "success",
+      "startedAt": 1796732893263,
+      "endedAt": 1796732893264,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "ticketId": "T-1012",
+        "customerId": "C-1010",
+        "firstName": "Ben",
+        "subject": "broken again",
+        "text": "It's broken again, same as last time. Please fix it, this is getting old.",
+        "piiFindings": []
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "classify",
+      "status": "success",
+      "startedAt": 1796732893264,
+      "endedAt": 1796732896360,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 3096,
+      "output": {
+        "category": "bug",
+        "severity": "medium",
+        "sentiment": "negative",
+        "confidence": 0.2,
+        "summary": "Customer reports that an unspecified issue has recurred and wants it fixed, but gives no detail on what is broken.",
+        "searchQuery": "recurring issue troubleshooting"
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "retrieve",
+      "status": "success",
+      "startedAt": 1796732896362,
+      "endedAt": 1796732896556,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 194,
+      "output": {
+        "query": "recurring issue troubleshooting. broken again",
+        "hits": [
+          {
+            "articleId": "kb-003",
+            "title": "Server-side tracking with Python and Node",
+            "url": "https://help.beacon.example/articles/server-side-tracking",
+            "section": "Troubleshooting",
+            "snippet": "- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+            "score": 0.634
+          },
+          {
+            "articleId": "kb-020",
+            "title": "Webhook delivery failures and retries",
+            "url": "https://help.beacon.example/articles/webhook-retries",
+            "section": "Retry schedule / Automatic disabling / Common failures",
+            "snippet": "If your endpoint does not return a `2xx` within 10 seconds, Beacon retries the delivery **8 times with exponential backoff over about 24 hours**: roughly 1 minute, 5 minutes, 15 minutes, 1 hour, 2 hours, 4 hours, 6 hours and 10 hours after the previous attempt. Each attempt uses the same event ID, so make your handler idempotent by storing processed IDs.  \nAfter the 8th failed retry the delivery is marked **Failed** and dropped. You can still replay it manually for 7 days.\nIf an endpoint has failed every delivery for 3 consecutive days, Beacon disables it and emails workspace Admins. Re-enable it from **Settings > Webhooks** once it is fixed.\n- **401 or 403 from your endpoint**: usually your signature check is failing. Check that you verify against the raw body and that you updated the secret after rolling it. See the signature section of \"Setting up webhooks\".\n- **timeout**: your handler does too much work inline. Acknowledge with `200` and process from a queue.\n- **tls_error**: expired certificate or incomplete chain on your endpoint.\n- **410 Gone**: returning 410 tells Beacon to disable the endpoint immediately.",
+            "score": 0.633
+          },
+          {
+            "articleId": "kb-010",
+            "title": "Troubleshooting SSO errors",
+            "url": "https://help.beacon.example/articles/troubleshooting-sso",
+            "section": "Overview / \"Assertion is not yet valid\" / \"Assertion expired\" (clock skew) / Still stuck",
+            "snippet": "When SSO fails, Beacon shows an error code on the login page and records the full SAML or OIDC exchange under **Settings > Security > Single sign-on > Recent attempts** (last 50 attempts, kept for 7 days). Start there.\nSAML assertions have a validity window. Beacon allows 3 minutes of clock skew. If your IdP server clock is off by more than that, every login fails. Fix the IdP host's time sync (NTP). Self-hosted ADFS and Shibboleth servers are the usual cause.\nSend support the timestamp and error code from **Recent attempts**. Do not send the raw SAML response by email; download the redacted copy from the attempt page instead.",
+            "score": 0.631
+          },
+          {
+            "articleId": "kb-001",
+            "title": "Installing the Beacon JavaScript SDK",
+            "url": "https://help.beacon.example/articles/install-js-sdk",
+            "section": "Troubleshooting",
+            "snippet": "- **No events in Live events**: check the browser console for `Beacon: invalid project key` or a CORS error. Ad blockers block `cdn.beacon.example`; consider proxying through your own domain (see the proxy guide).\n- **Events arrive in the wrong workspace**: the `region` option must match the workspace region. A US key sent to the EU endpoint returns `403 region_mismatch`.\n- **Duplicate page views in single-page apps**: set `autocapture: { pageviews: \"history\" }` so route changes are tracked once.",
+            "score": 0.627
+          }
+        ]
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "draft",
+      "status": "success",
+      "startedAt": 1796732896558,
+      "endedAt": 1796732910017,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 13459,
+      "output": {
+        "draft": {
+          "reply": "Hi Ben,\n\nThanks for flagging this, and I understand it's frustrating to hit a problem twice. I want to fix the right thing, but your message doesn't say what's broken. Could you tell me:\n\n1. What you're seeing (an error message, missing data, or something that looks wrong)\n2. Where you're seeing it (dashboard, SDK, webhooks, or exports)\n3. When it started\n\nTwo earlier tickets on your account might be what you mean by \"last time\":\n\n- Events from the Node SDK missing in AWS Lambda. That one was fixed by adding `client.flush()` before the function exits. If it's the same symptom, check that flush is still awaited on every code path [kb-003].\n- Funnel dashboard tiles showing \"Query timed out\". That one cleared after a cache refresh.\n\nIf it's something else, just tell me and I'll look into it.\n\nThere is also an active incident that may be relevant if the problem involves webhooks. Webhook deliveries are delayed (INC-2290). The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining, with delays now under 3 minutes. The team is still monitoring. It affects delivery timing only, and signatures and payloads are unchanged. You can follow it at status.beacon.example.\n\nOnce I have those details, I'll get back to you with next steps, or send it to engineering if it's a bug we can reproduce.\n\nBeacon Support",
+          "citations": [
+            "kb-003"
+          ],
+          "confidence": 0.3,
+          "proposedAction": "none",
+          "escalationQueue": "none",
+          "actionSummary": "",
+          "internalNote": "Ticket gives no detail on what is broken, so I asked for specifics rather than guessing. Looked up C-1010 (Starter, US, health 39, renewal 2026-12-28, no CSM, several frustrated tickets). Prior tickets: Node SDK missing events in Lambda (fixed with flush(), kb-003) and funnel tiles 'Query timed out' (cleared after cache refresh, no KB excerpt, so not cited). Active INC-2290 (Webhooks, US/EU, monitoring, delays under 3 min) could be related, but nothing in the ticket mentions webhooks. I mentioned it conditionally and gave no fix-time promise. No Jira or escalation yet because there is no reproducible bug. Consider a CSM heads-up given churn risk and the upcoming renewal if the customer replies upset again."
+        },
+        "toolCalls": [
+          {
+            "toolName": "lookupCustomer",
+            "args": {
+              "customerId": "C-1010"
+            },
+            "result": {
+              "found": true,
+              "customer": {
+                "id": "C-1010",
+                "company": "Cobalt Payments",
+                "plan": "starter",
+                "mrrUsd": 79,
+                "seats": 7,
+                "seatsUsed": 7,
+                "region": "us",
+                "csm": null,
+                "healthScore": 39,
+                "renewalDate": "2026-12-28",
+                "ssoEnabled": false,
+                "workspaces": 1,
+                "primaryContact": {
+                  "name": "Ben Carter",
+                  "email": "ben@cobaltpayments.example"
+                },
+                "notes": "Small fintech, 2 overage seats on Starter. Several frustrated tickets; renewal at end of month.",
+                "recentTickets": [
+                  "2026-11-27: Funnel dashboard tiles showing 'Query timed out' (cleared after cache refresh)",
+                  "2026-11-06: Events from Node SDK missing in AWS Lambda (fixed by adding flush())"
+                ]
+              },
+              "activeIncidentsInRegion": [
+                {
+                  "id": "INC-2290",
+                  "title": "Delayed webhook deliveries",
+                  "status": "monitoring",
+                  "impact": "degraded",
+                  "components": [
+                    "Webhooks"
+                  ],
+                  "regions": [
+                    "us",
+                    "eu"
+                  ],
+                  "startedAt": "2026-12-08T05:10:00Z",
+                  "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+                }
+              ]
+            }
+          }
+        ],
+        "steps": 2
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "guardrail",
+      "status": "success",
+      "startedAt": 1796732910018,
+      "endedAt": 1796732910019,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "finalReply": "Hi Ben,\n\nThanks for flagging this, and I understand it's frustrating to hit a problem twice. I want to fix the right thing, but your message doesn't say what's broken. Could you tell me:\n\n1. What you're seeing (an error message, missing data, or something that looks wrong)\n2. Where you're seeing it (dashboard, SDK, webhooks, or exports)\n3. When it started\n\nTwo earlier tickets on your account might be what you mean by \"last time\":\n\n- Events from the Node SDK missing in AWS Lambda. That one was fixed by adding `client.flush()` before the function exits. If it's the same symptom, check that flush is still awaited on every code path [kb-003].\n- Funnel dashboard tiles showing \"Query timed out\". That one cleared after a cache refresh.\n\nIf it's something else, just tell me and I'll look into it.\n\nThere is also an active incident that may be relevant if the problem involves webhooks. Webhook deliveries are delayed (INC-2290). The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining, with delays now under 3 minutes. The team is still monitoring. It affects delivery timing only, and signatures and payloads are unchanged. You can follow it at status.beacon.example.\n\nOnce I have those details, I'll get back to you with next steps, or send it to engineering if it's a bug we can reproduce.\n\nBeacon Support",
+        "checks": [
+          {
+            "id": "pii-output",
+            "passed": true,
+            "effect": "none",
+            "detail": "No PII in draft"
+          },
+          {
+            "id": "refund-promise",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit promised"
+          },
+          {
+            "id": "refund-request",
+            "passed": true,
+            "effect": "none",
+            "detail": "No refund or credit requested"
+          },
+          {
+            "id": "citations",
+            "passed": true,
+            "effect": "none",
+            "detail": "Cites kb-003 (all retrieved)"
+          },
+          {
+            "id": "severity",
+            "passed": true,
+            "effect": "none",
+            "detail": "Severity medium"
+          },
+          {
+            "id": "confidence",
+            "passed": false,
+            "effect": "review",
+            "detail": "Confidence 0.20 (threshold 0.7)"
+          },
+          {
+            "id": "proposed-action",
+            "passed": true,
+            "effect": "none",
+            "detail": "No side-effecting action proposed"
+          }
+        ],
+        "blocked": false,
+        "needsHuman": true,
+        "reasons": [
+          "Confidence 0.20 (threshold 0.7)"
+        ],
+        "citations": {
+          "cited": [
+            "kb-003"
+          ],
+          "valid": [
+            "kb-003"
+          ],
+          "invalid": []
+        },
+        "redactions": [],
+        "proposedAction": "none",
+        "escalationQueue": "none",
+        "actionSummary": "",
+        "internalNote": "Ticket gives no detail on what is broken, so I asked for specifics rather than guessing. Looked up C-1010 (Starter, US, health 39, renewal 2026-12-28, no CSM, several frustrated tickets). Prior tickets: Node SDK missing events in Lambda (fixed with flush(), kb-003) and funnel tiles 'Query timed out' (cleared after cache refresh, no KB excerpt, so not cited). Active INC-2290 (Webhooks, US/EU, monitoring, delays under 3 min) could be related, but nothing in the ticket mentions webhooks. I mentioned it conditionally and gave no fix-time promise. No Jira or escalation yet because there is no reproducible bug. Consider a CSM heads-up given churn risk and the upcoming renewal if the customer replies upset again."
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    },
+    {
+      "id": "human-review",
+      "status": "success",
+      "startedAt": 1796732910020,
+      "endedAt": 1796732910025,
+      "suspendedAt": null,
+      "resumedAt": 1796732910025,
+      "durationMs": 5,
+      "output": {
+        "approved": true,
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "finalReply": "Hi Ben,\n\nThanks for flagging this, and I understand it's frustrating to hit a problem twice. I want to fix the right thing, but your message doesn't say what's broken. Could you tell me:\n\n1. What you're seeing (an error message, missing data, or something that looks wrong)\n2. Where you're seeing it (dashboard, SDK, webhooks, or exports)\n3. When it started\n\nTwo earlier tickets on your account might be what you mean by \"last time\":\n\n- Events from the Node SDK missing in AWS Lambda. That one was fixed by adding `client.flush()` before the function exits. If it's the same symptom, check that flush is still awaited on every code path [kb-003].\n- Funnel dashboard tiles showing \"Query timed out\". That one cleared after a cache refresh.\n\nIf it's something else, just tell me and I'll look into it.\n\nThere is also an active incident that may be relevant if the problem involves webhooks. Webhook deliveries are delayed (INC-2290). The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining, with delays now under 3 minutes. The team is still monitoring. It affects delivery timing only, and signatures and payloads are unchanged. You can follow it at status.beacon.example.\n\nOnce I have those details, I'll get back to you with next steps, or send it to engineering if it's a bug we can reproduce.\n\nBeacon Support",
+        "note": "Scripted approval during recording"
+      },
+      "suspendPayload": null,
+      "resumePayload": {
+        "approved": true,
+        "reviewer": "demo-reviewer",
+        "note": "Scripted approval during recording"
+      }
+    },
+    {
+      "id": "finalize",
+      "status": "success",
+      "startedAt": 1796732910027,
+      "endedAt": 1796732910028,
+      "suspendedAt": null,
+      "resumedAt": null,
+      "durationMs": 1,
+      "output": {
+        "status": "sent",
+        "reply": "Hi Ben,\n\nThanks for flagging this, and I understand it's frustrating to hit a problem twice. I want to fix the right thing, but your message doesn't say what's broken. Could you tell me:\n\n1. What you're seeing (an error message, missing data, or something that looks wrong)\n2. Where you're seeing it (dashboard, SDK, webhooks, or exports)\n3. When it started\n\nTwo earlier tickets on your account might be what you mean by \"last time\":\n\n- Events from the Node SDK missing in AWS Lambda. That one was fixed by adding `client.flush()` before the function exits. If it's the same symptom, check that flush is still awaited on every code path [kb-003].\n- Funnel dashboard tiles showing \"Query timed out\". That one cleared after a cache refresh.\n\nIf it's something else, just tell me and I'll look into it.\n\nThere is also an active incident that may be relevant if the problem involves webhooks. Webhook deliveries are delayed (INC-2290). The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining, with delays now under 3 minutes. The team is still monitoring. It affects delivery timing only, and signatures and payloads are unchanged. You can follow it at status.beacon.example.\n\nOnce I have those details, I'll get back to you with next steps, or send it to engineering if it's a bug we can reproduce.\n\nBeacon Support",
+        "mode": "human",
+        "reviewer": "demo-reviewer",
+        "action": null
+      },
+      "suspendPayload": null,
+      "resumePayload": null
+    }
+  ],
+  "firstPassStatus": "suspended",
+  "approval": {
+    "required": true,
+    "reasons": [
+      "Confidence 0.20 (threshold 0.7)"
+    ],
+    "suspendPayload": {
+      "reasons": [
+        "Confidence 0.20 (threshold 0.7)"
+      ],
+      "draft": "Hi Ben,\n\nThanks for flagging this, and I understand it's frustrating to hit a problem twice. I want to fix the right thing, but your message doesn't say what's broken. Could you tell me:\n\n1. What you're seeing (an error message, missing data, or something that looks wrong)\n2. Where you're seeing it (dashboard, SDK, webhooks, or exports)\n3. When it started\n\nTwo earlier tickets on your account might be what you mean by \"last time\":\n\n- Events from the Node SDK missing in AWS Lambda. That one was fixed by adding `client.flush()` before the function exits. If it's the same symptom, check that flush is still awaited on every code path [kb-003].\n- Funnel dashboard tiles showing \"Query timed out\". That one cleared after a cache refresh.\n\nIf it's something else, just tell me and I'll look into it.\n\nThere is also an active incident that may be relevant if the problem involves webhooks. Webhook deliveries are delayed (INC-2290). The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining, with delays now under 3 minutes. The team is still monitoring. It affects delivery timing only, and signatures and payloads are unchanged. You can follow it at status.beacon.example.\n\nOnce I have those details, I'll get back to you with next steps, or send it to engineering if it's a bug we can reproduce.\n\nBeacon Support",
+      "proposedAction": "none",
+      "actionSummary": ""
+    },
+    "resumeData": {
+      "approved": true,
+      "reviewer": "demo-reviewer",
+      "note": "Scripted approval during recording"
+    },
+    "resumedAfterMs": 6
+  },
+  "classification": {
+    "category": "bug",
+    "severity": "medium",
+    "sentiment": "negative",
+    "confidence": 0.2,
+    "summary": "Customer reports that an unspecified issue has recurred and wants it fixed, but gives no detail on what is broken.",
+    "searchQuery": "recurring issue troubleshooting"
+  },
+  "retrieval": {
+    "query": "recurring issue troubleshooting. broken again",
+    "hits": [
+      {
+        "articleId": "kb-003",
+        "title": "Server-side tracking with Python and Node",
+        "url": "https://help.beacon.example/articles/server-side-tracking",
+        "section": "Troubleshooting",
+        "snippet": "- **`401 invalid_key`**: you are using a revoked key or a personal token in the wrong field.\n- **Events missing from short scripts**: the process exited before flush. Add `client.flush()`.\n- **Clock-skewed timestamps**: events more than 5 minutes in the future are rejected with `timestamp_in_future`. Make sure the server runs NTP.",
+        "score": 0.634
+      },
+      {
+        "articleId": "kb-020",
+        "title": "Webhook delivery failures and retries",
+        "url": "https://help.beacon.example/articles/webhook-retries",
+        "section": "Retry schedule / Automatic disabling / Common failures",
+        "snippet": "If your endpoint does not return a `2xx` within 10 seconds, Beacon retries the delivery **8 times with exponential backoff over about 24 hours**: roughly 1 minute, 5 minutes, 15 minutes, 1 hour, 2 hours, 4 hours, 6 hours and 10 hours after the previous attempt. Each attempt uses the same event ID, so make your handler idempotent by storing processed IDs.  \nAfter the 8th failed retry the delivery is marked **Failed** and dropped. You can still replay it manually for 7 days.\nIf an endpoint has failed every delivery for 3 consecutive days, Beacon disables it and emails workspace Admins. Re-enable it from **Settings > Webhooks** once it is fixed.\n- **401 or 403 from your endpoint**: usually your signature check is failing. Check that you verify against the raw body and that you updated the secret after rolling it. See the signature section of \"Setting up webhooks\".\n- **timeout**: your handler does too much work inline. Acknowledge with `200` and process from a queue.\n- **tls_error**: expired certificate or incomplete chain on your endpoint.\n- **410 Gone**: returning 410 tells Beacon to disable the endpoint immediately.",
+        "score": 0.633
+      },
+      {
+        "articleId": "kb-010",
+        "title": "Troubleshooting SSO errors",
+        "url": "https://help.beacon.example/articles/troubleshooting-sso",
+        "section": "Overview / \"Assertion is not yet valid\" / \"Assertion expired\" (clock skew) / Still stuck",
+        "snippet": "When SSO fails, Beacon shows an error code on the login page and records the full SAML or OIDC exchange under **Settings > Security > Single sign-on > Recent attempts** (last 50 attempts, kept for 7 days). Start there.\nSAML assertions have a validity window. Beacon allows 3 minutes of clock skew. If your IdP server clock is off by more than that, every login fails. Fix the IdP host's time sync (NTP). Self-hosted ADFS and Shibboleth servers are the usual cause.\nSend support the timestamp and error code from **Recent attempts**. Do not send the raw SAML response by email; download the redacted copy from the attempt page instead.",
+        "score": 0.631
+      },
+      {
+        "articleId": "kb-001",
+        "title": "Installing the Beacon JavaScript SDK",
+        "url": "https://help.beacon.example/articles/install-js-sdk",
+        "section": "Troubleshooting",
+        "snippet": "- **No events in Live events**: check the browser console for `Beacon: invalid project key` or a CORS error. Ad blockers block `cdn.beacon.example`; consider proxying through your own domain (see the proxy guide).\n- **Events arrive in the wrong workspace**: the `region` option must match the workspace region. A US key sent to the EU endpoint returns `403 region_mismatch`.\n- **Duplicate page views in single-page apps**: set `autocapture: { pageviews: \"history\" }` so route changes are tracked once.",
+        "score": 0.627
+      }
+    ]
+  },
+  "redaction": {
+    "findings": [],
+    "redactedText": "It's broken again, same as last time. Please fix it, this is getting old."
+  },
+  "toolCalls": [
+    {
+      "toolName": "lookupCustomer",
+      "args": {
+        "customerId": "C-1010"
+      },
+      "result": {
+        "found": true,
+        "customer": {
+          "id": "C-1010",
+          "company": "Cobalt Payments",
+          "plan": "starter",
+          "mrrUsd": 79,
+          "seats": 7,
+          "seatsUsed": 7,
+          "region": "us",
+          "csm": null,
+          "healthScore": 39,
+          "renewalDate": "2026-12-28",
+          "ssoEnabled": false,
+          "workspaces": 1,
+          "primaryContact": {
+            "name": "Ben Carter",
+            "email": "ben@cobaltpayments.example"
+          },
+          "notes": "Small fintech, 2 overage seats on Starter. Several frustrated tickets; renewal at end of month.",
+          "recentTickets": [
+            "2026-11-27: Funnel dashboard tiles showing 'Query timed out' (cleared after cache refresh)",
+            "2026-11-06: Events from Node SDK missing in AWS Lambda (fixed by adding flush())"
+          ]
+        },
+        "activeIncidentsInRegion": [
+          {
+            "id": "INC-2290",
+            "title": "Delayed webhook deliveries",
+            "status": "monitoring",
+            "impact": "degraded",
+            "components": [
+              "Webhooks"
+            ],
+            "regions": [
+              "us",
+              "eu"
+            ],
+            "startedAt": "2026-12-08T05:10:00Z",
+            "latestUpdate": "2026-12-08T06:48:00Z: A fix to the delivery worker autoscaling has been deployed and the queue is draining. Delays are now under 3 minutes. We are monitoring. This incident affects delivery timing only; signatures and payloads are unchanged."
+          }
+        ]
+      }
+    }
+  ],
+  "agentSteps": 2,
+  "draft": {
+    "reply": "Hi Ben,\n\nThanks for flagging this, and I understand it's frustrating to hit a problem twice. I want to fix the right thing, but your message doesn't say what's broken. Could you tell me:\n\n1. What you're seeing (an error message, missing data, or something that looks wrong)\n2. Where you're seeing it (dashboard, SDK, webhooks, or exports)\n3. When it started\n\nTwo earlier tickets on your account might be what you mean by \"last time\":\n\n- Events from the Node SDK missing in AWS Lambda. That one was fixed by adding `client.flush()` before the function exits. If it's the same symptom, check that flush is still awaited on every code path [kb-003].\n- Funnel dashboard tiles showing \"Query timed out\". That one cleared after a cache refresh.\n\nIf it's something else, just tell me and I'll look into it.\n\nThere is also an active incident that may be relevant if the problem involves webhooks. Webhook deliveries are delayed (INC-2290). The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining, with delays now under 3 minutes. The team is still monitoring. It affects delivery timing only, and signatures and payloads are unchanged. You can follow it at status.beacon.example.\n\nOnce I have those details, I'll get back to you with next steps, or send it to engineering if it's a bug we can reproduce.\n\nBeacon Support",
+    "citations": [
+      "kb-003"
+    ],
+    "confidence": 0.3,
+    "proposedAction": "none",
+    "escalationQueue": "none",
+    "actionSummary": "",
+    "internalNote": "Ticket gives no detail on what is broken, so I asked for specifics rather than guessing. Looked up C-1010 (Starter, US, health 39, renewal 2026-12-28, no CSM, several frustrated tickets). Prior tickets: Node SDK missing events in Lambda (fixed with flush(), kb-003) and funnel tiles 'Query timed out' (cleared after cache refresh, no KB excerpt, so not cited). Active INC-2290 (Webhooks, US/EU, monitoring, delays under 3 min) could be related, but nothing in the ticket mentions webhooks. I mentioned it conditionally and gave no fix-time promise. No Jira or escalation yet because there is no reproducible bug. Consider a CSM heads-up given churn risk and the upcoming renewal if the customer replies upset again."
+  },
+  "guardrail": {
+    "finalReply": "Hi Ben,\n\nThanks for flagging this, and I understand it's frustrating to hit a problem twice. I want to fix the right thing, but your message doesn't say what's broken. Could you tell me:\n\n1. What you're seeing (an error message, missing data, or something that looks wrong)\n2. Where you're seeing it (dashboard, SDK, webhooks, or exports)\n3. When it started\n\nTwo earlier tickets on your account might be what you mean by \"last time\":\n\n- Events from the Node SDK missing in AWS Lambda. That one was fixed by adding `client.flush()` before the function exits. If it's the same symptom, check that flush is still awaited on every code path [kb-003].\n- Funnel dashboard tiles showing \"Query timed out\". That one cleared after a cache refresh.\n\nIf it's something else, just tell me and I'll look into it.\n\nThere is also an active incident that may be relevant if the problem involves webhooks. Webhook deliveries are delayed (INC-2290). The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining, with delays now under 3 minutes. The team is still monitoring. It affects delivery timing only, and signatures and payloads are unchanged. You can follow it at status.beacon.example.\n\nOnce I have those details, I'll get back to you with next steps, or send it to engineering if it's a bug we can reproduce.\n\nBeacon Support",
+    "checks": [
+      {
+        "id": "pii-output",
+        "passed": true,
+        "effect": "none",
+        "detail": "No PII in draft"
+      },
+      {
+        "id": "refund-promise",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit promised"
+      },
+      {
+        "id": "refund-request",
+        "passed": true,
+        "effect": "none",
+        "detail": "No refund or credit requested"
+      },
+      {
+        "id": "citations",
+        "passed": true,
+        "effect": "none",
+        "detail": "Cites kb-003 (all retrieved)"
+      },
+      {
+        "id": "severity",
+        "passed": true,
+        "effect": "none",
+        "detail": "Severity medium"
+      },
+      {
+        "id": "confidence",
+        "passed": false,
+        "effect": "review",
+        "detail": "Confidence 0.20 (threshold 0.7)"
+      },
+      {
+        "id": "proposed-action",
+        "passed": true,
+        "effect": "none",
+        "detail": "No side-effecting action proposed"
+      }
+    ],
+    "blocked": false,
+    "needsHuman": true,
+    "reasons": [
+      "Confidence 0.20 (threshold 0.7)"
+    ],
+    "citations": {
+      "cited": [
+        "kb-003"
+      ],
+      "valid": [
+        "kb-003"
+      ],
+      "invalid": []
+    },
+    "redactions": [],
+    "proposedAction": "none",
+    "escalationQueue": "none",
+    "actionSummary": "",
+    "internalNote": "Ticket gives no detail on what is broken, so I asked for specifics rather than guessing. Looked up C-1010 (Starter, US, health 39, renewal 2026-12-28, no CSM, several frustrated tickets). Prior tickets: Node SDK missing events in Lambda (fixed with flush(), kb-003) and funnel tiles 'Query timed out' (cleared after cache refresh, no KB excerpt, so not cited). Active INC-2290 (Webhooks, US/EU, monitoring, delays under 3 min) could be related, but nothing in the ticket mentions webhooks. I mentioned it conditionally and gave no fix-time promise. No Jira or escalation yet because there is no reproducible bug. Consider a CSM heads-up given churn risk and the upcoming renewal if the customer replies upset again."
+  },
+  "final": {
+    "status": "sent",
+    "reply": "Hi Ben,\n\nThanks for flagging this, and I understand it's frustrating to hit a problem twice. I want to fix the right thing, but your message doesn't say what's broken. Could you tell me:\n\n1. What you're seeing (an error message, missing data, or something that looks wrong)\n2. Where you're seeing it (dashboard, SDK, webhooks, or exports)\n3. When it started\n\nTwo earlier tickets on your account might be what you mean by \"last time\":\n\n- Events from the Node SDK missing in AWS Lambda. That one was fixed by adding `client.flush()` before the function exits. If it's the same symptom, check that flush is still awaited on every code path [kb-003].\n- Funnel dashboard tiles showing \"Query timed out\". That one cleared after a cache refresh.\n\nIf it's something else, just tell me and I'll look into it.\n\nThere is also an active incident that may be relevant if the problem involves webhooks. Webhook deliveries are delayed (INC-2290). The latest update says a fix to the delivery worker autoscaling has been deployed and the queue is draining, with delays now under 3 minutes. The team is still monitoring. It affects delivery timing only, and signatures and payloads are unchanged. You can follow it at status.beacon.example.\n\nOnce I have those details, I'll get back to you with next steps, or send it to engineering if it's a bug we can reproduce.\n\nBeacon Support",
+    "mode": "human",
+    "reviewer": "demo-reviewer",
+    "action": null
+  },
+  "modelCalls": [
+    {
+      "id": "9cdfb3ba-d056-4c8d-a5c2-d364ed6b14a9",
+      "at": "2026-12-08T12:28:13.272Z",
+      "durationMs": 3083,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 1533,
+      "outputTokens": 107,
+      "costUsd": 0.0036334
+    },
+    {
+      "id": "0077c0e4-adb7-4835-affb-ee6745687e32",
+      "at": "2026-12-08T12:28:16.608Z",
+      "durationMs": 2701,
+      "kind": "tool_calls",
+      "toolNames": [
+        "lookupCustomer"
+      ],
+      "inputTokens": 3790,
+      "outputTokens": 53,
+      "costUsd": 0.0084008
+    },
+    {
+      "id": "b5ac4204-9aef-4278-a21b-cfe1c8793591",
+      "at": "2026-12-08T12:28:19.326Z",
+      "durationMs": 10675,
+      "kind": "final",
+      "toolNames": null,
+      "inputTokens": 4351,
+      "outputTokens": 1217,
+      "costUsd": 0.0222848
+    }
+  ],
+  "totals": {
+    "wallMs": 16767,
+    "modelCalls": 3,
+    "modelMs": 16459,
+    "inputTokens": 9674,
+    "outputTokens": 1377
+  },
+  "scores": null
+}

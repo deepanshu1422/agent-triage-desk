@@ -100,7 +100,7 @@ export function redactPII(input: string, opts: RedactOptions = {}): RedactionRes
  * reviewed by our billing team") is fine; promising one is not.
  */
 const PROMISE_PATTERNS: RegExp[] = [
-  /\b(?:we|i)(?:'ll| will| have| 've|'ve| am going to| are going to)\s+(?:\w+\s+){0,3}(?:refund|reimburse|credit)(?:ed)?\b/i,
+  /\b(?:we|i)(?:'ll| will| have| 've|'ve| am going to| are going to)\s+(?:\w+\s+){0,3}(?:refund|reimburse|credit)(?:ed)?\b(?!\s+(?:request|form|policy|team|review|process|eligibility))/i,
   /\b(?:you(?:'ll| will)|you are going to)\s+(?:\w+\s+){0,2}(?:receive|get|see)\s+(?:a\s+|the\s+|your\s+)?(?:full\s+|partial\s+)?(?:refund|credit|reimbursement|service credit)/i,
   /\b(?:refund|credit|reimbursement)\s+(?:has been|is being|was|will be)\s+(?:issued|processed|approved|applied|sent)\b/i,
   /\b(?:i|we)(?:'ve| have)\s+(?:issued|processed|approved|applied)\s+(?:a\s+|the\s+|your\s+)?(?:full\s+|partial\s+)?(?:refund|credit)/i,
@@ -162,6 +162,7 @@ export interface GuardrailInput {
   severity: 'low' | 'medium' | 'high' | 'critical'
   confidence: number
   proposedAction: 'none' | 'jira' | 'escalate'
+  escalationQueue?: string
   allowEmails?: string[]
   confidenceThreshold?: number
 }
@@ -253,7 +254,7 @@ export function applyGuardrails(input: GuardrailInput): GuardrailResult {
     detail:
       input.proposedAction === 'none'
         ? 'No side-effecting action proposed'
-        : `Agent proposes ${input.proposedAction === 'jira' ? 'a Jira ticket' : 'escalation to on-call'}: needs approval`,
+        : `Agent proposes ${input.proposedAction === 'jira' ? 'a Jira ticket' : `escalation to ${input.escalationQueue && input.escalationQueue !== 'none' ? input.escalationQueue : 'on-call'}`}: needs approval`,
   })
 
   const blocked = checks.some(c => c.effect === 'block')

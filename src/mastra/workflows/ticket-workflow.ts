@@ -173,6 +173,7 @@ const guardrail = createStep({
       severity: cls.severity,
       confidence: Math.min(cls.confidence, d.confidence),
       proposedAction: d.proposedAction,
+      escalationQueue: d.escalationQueue,
       allowEmails: [init.from.email],
     })
     return {
